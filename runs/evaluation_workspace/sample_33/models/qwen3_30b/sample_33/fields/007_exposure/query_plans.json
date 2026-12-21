@@ -1,0 +1,70 @@
+{
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "serum IGF-1 concentration",
+          "IGF-1 concentration",
+          "insulin-like growth factor-1",
+          "IGF-1",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover the full term (serum IGF-1 concentration) from title/abstract, common shorthand (IGF-1 concentration), full factor name (insulin-like growth factor-1) as used in abstract, and the standard abbreviation (IGF-1) appearing verbatim in abstract text.",
+        "search_dimensions": [
+          "exposure trait name"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure name appears in abstract (1 chunk), methods (2-3 chunks), results (2-3 chunks), and likely in a table listing exposures (1-2 tables × 2 chunks each). Budget ensures coverage of all verbatim mentions without over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "IGF-1 levels",
+          "insulin-like growth factor-1",
+          "serum IGF-1 concentration",
+          "circulating IGF-1 biomarker",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover semantic variations: 1) common synonym for concentration ('levels'), 2) full name without abbreviation, 3) specific serum matrix reference from abstract, 4) alternative biological context ('circulating') and measurement type ('biomarker'). Avoids lexical repetition of 'concentration' while capturing contextual synonyms.",
+        "search_dimensions": [
+          "exposure concentration synonym",
+          "exposure full nomenclature",
+          "exposure biological matrix specification",
+          "exposure measurement context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure names typically appear in methods narrative (7 chunks) and may be tabulated (4 table chunks); figures rarely contain exposure terminology. Budget prioritizes primary text where exposure definitions are established."
+        }
+      }
+    },
+    "queries": [
+      "serum IGF-1 concentration",
+      "IGF-1 concentration",
+      "insulin-like growth factor-1",
+      "IGF-1",
+      "exposure",
+      "exposure participants",
+      "IGF-1 levels",
+      "circulating IGF-1 biomarker"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposure names typically appear in methods narrative (7 chunks) and may be tabulated (4 table chunks); figures rarely contain exposure terminology. Budget prioritizes primary text where exposure definitions are established."
+    }
+  }
+}

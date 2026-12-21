@@ -1,0 +1,71 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "UK Biobank cohort",
+          "UK Biobank dataset",
+          "UK Biobank participants",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover the bare biobank name and three common role descriptors (cohort, dataset, participants) likely to appear verbatim when the paper describes the cohort's source or composition, avoiding semantic assumptions.",
+        "search_dimensions": [
+          "biobank name",
+          "cohort designation",
+          "dataset designation",
+          "participants designation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in narrative text (e.g., methods) and may be listed in tables; figures rarely contain exact cohort names in textual form."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "UKB",
+          "UK Biobank resource",
+          "UK Biobank dataset",
+          "cohort",
+          "cohort participants",
+          "cohort population"
+        ],
+        "query_rationale": "Queries target the cohort name through its standard abbreviation and two common contextual descriptors used in biobank literature (resource/dataset), avoiding direct lexical repetition of 'UK Biobank' while capturing how the source is referenced in methodological descriptions.",
+        "search_dimensions": [
+          "cohort_abbreviation",
+          "cohort_data_source_context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort name appears in main text (methods/results) and likely in population tables; figures rarely contain cohort identifiers. Budget prioritizes text over tables for primary name extraction."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "UK Biobank cohort",
+      "UK Biobank dataset",
+      "UK Biobank participants",
+      "cohort",
+      "cohort participants",
+      "UKB",
+      "UK Biobank resource"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort name appears in main text (methods/results) and likely in population tables; figures rarely contain cohort identifiers. Budget prioritizes text over tables for primary name extraction."
+    }
+  }
+}

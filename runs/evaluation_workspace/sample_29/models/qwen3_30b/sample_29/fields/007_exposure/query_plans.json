@@ -1,0 +1,69 @@
+{
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "copper",
+          "zinc",
+          "circulating copper",
+          "circulating zinc",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover base terms (copper/zinc) and title-derived descriptive phrases (circulating copper/zinc), ensuring retrieval of both simplified and contextually precise exposure names as reported in the paper without assuming additional terminology.",
+        "search_dimensions": [
+          "exposure trait names (e.g., 'copper', 'zinc')",
+          "exposure trait descriptions (e.g., 'circulating copper', 'circulating zinc')"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposures are typically named in narrative text (methods/results) and tabulated; figures rarely contain explicit exposure trait labels as standalone strings."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "circulating metal concentrations",
+          "trace element biomarker levels",
+          "Cu serum concentration metrics",
+          "Zn plasma concentration metrics",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries capture exposure traits through contextual biomarker terminology (circulating metal, trace element), alternative measurement terms (concentrations, metrics), and anatomical specificity (serum/plasma) to recover evidence where paper uses clinical/analytical phrasing instead of direct 'copper/zinc' references. Chemical symbols (Cu/Zn) are integrated with standard biomarker descriptors to cover table headers and methodological sections.",
+        "search_dimensions": [
+          "biomarker measurement context (serum/plasma, concentration metrics)",
+          "clinical terminology for trace elements (metal, biomarker, trace element)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure traits appear in methods narrative (7 chunks) for analytical descriptions and in tables (4 chunks) for instrument/exposure listings; avoids figure over-retrieval as tables contain primary exposure listings per MR study conventions."
+        }
+      }
+    },
+    "queries": [
+      "copper",
+      "zinc",
+      "circulating copper",
+      "circulating zinc",
+      "exposure",
+      "exposure participants",
+      "circulating metal concentrations",
+      "trace element biomarker levels"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposure traits appear in methods narrative (7 chunks) for analytical descriptions and in tables (4 chunks) for instrument/exposure listings; avoids figure over-retrieval as tables contain primary exposure listings per MR study conventions."
+    }
+  }
+}

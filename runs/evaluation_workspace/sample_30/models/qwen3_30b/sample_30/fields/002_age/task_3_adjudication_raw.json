@@ -1,0 +1,32 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "age",
+      "status": "found",
+      "selected_source": "VLM",
+      "selected_candidate_rank": 1,
+      "final_value": "37–73 years",
+      "verbatim": "UK Biobank is a large prospective cohort study with over 500,000 participants aged 37–73 years recruited from 22 assessment centers across the UK between 2006 and 2010 [4].",
+      "confidence": 0.72,
+      "completeness_confidence": 0.95,
+      "needs_human_review": true,
+      "has_relevant_alternative": true,
+      "rationale": "The VLM fallback correctly identifies the intended age range '37-73 years' from the context of the UK Biobank study, resolving the OCR error in the original text ('3773' instead of '37-73'). Specialist A's '3773' is biologically impossible and cannot be used as reported. Specialist B correctly identified the issue but did not provide a valid alternative. The VLM fallback provides the most accurate interpretation of the intended value based on the context of the UK Biobank study.",
+      "selection_reasoning": "The VLM fallback (final_value: '37–73 years') is the best-supported answer. It correctly identifies the intended age range from the context of the UK Biobank study, resolving the OCR error in the original text ('3773' instead of '37-73'). Specialist A's value '3773' is biologically impossible and cannot be used as reported per field definition (no inference allowed). Specialist B correctly identified the issue but did not provide a valid alternative. The VLM fallback provides the most accurate interpretation of the intended value based on the context of the UK Biobank study, which is consistent with known study demographics (participants aged 40-69 years, making 37-73 a reasonable range). The field definition requires preserving reported ranges, and the VLM correctly identifies the intended range from the context.",
+      "answer_validation": {
+        "field_fit": true,
+        "scope_fit": true,
+        "value_supported": true,
+        "coverage_complete": true,
+        "unresolved_conflict": false,
+        "issues": [
+          "Original text contained OCR error: '3773' instead of '37-73'",
+          "Specialist A's value '3773' is biologically impossible"
+        ],
+        "components": [],
+        "assessment_target": "The ages of participants in the MR analyses."
+      }
+    }
+  ]
+}

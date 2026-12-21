@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "2019.",
+          "June 2019",
+          "© 2019",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries cover all verbatim year representations in document context: standalone '2019', journal citation format '2019.', month-year context 'June 2019', and copyright '© 2019'. These capture the exact lexical forms used in bibliographic metadata without semantic interpretation.",
+        "search_dimensions": [
+          "publication_year",
+          "journal_issue_year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 3,
+          "table_chunks": 0,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is a document-level attribute concentrated in bibliographic header. Budget of 3 narrative chunks suffices to cover header metadata without scanning body text, aligning with journal citation conventions."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal citation year",
+          "online publication date",
+          "issue publication year",
+          "copyright notice year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "These queries target distinct bibliographic metadata sources where publication year is typically embedded: journal citation strings (primary source), online publication details (fallback), issue metadata (volume/issue context), and copyright notices (standard bibliographic element). Each query uses domain-appropriate terminology that may appear in the document without literal year references.",
+        "search_dimensions": [
+          "journal citation metadata",
+          "online publication metadata",
+          "issue date metadata",
+          "copyright metadata"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is a bibliographic attribute concentrated in header metadata. Moderate narrative chunk budget (7) covers header context without excessive search. Tables/figures rarely contain publication year metadata, so minimal table budget (4) suffices for completeness."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "2019.",
+      "June 2019",
+      "© 2019",
+      "year",
+      "year participants",
+      "journal citation year",
+      "online publication date"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is a bibliographic attribute concentrated in header metadata. Moderate narrative chunk budget (7) covers header context without excessive search. Tables/figures rarely contain publication year metadata, so minimal table budget (4) suffices for completeness."
+    }
+  }
+}

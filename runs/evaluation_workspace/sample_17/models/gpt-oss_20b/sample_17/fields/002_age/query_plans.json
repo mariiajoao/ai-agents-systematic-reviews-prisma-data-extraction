@@ -1,0 +1,69 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "\"mean age (years)\"",
+          "\"age range\"",
+          "\"participants aged\"",
+          "\"age (years) (median, IQR)\"",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "The queries target distinct, verbatim phrasings commonly used to report participant ages in MR studies: overall mean, explicit age ranges, descriptive wording of participant ages, and median/IQR summaries. Together they maximize coverage of narrative and tabular age reporting.",
+        "search_dimensions": [
+          "age",
+          "participant demographics"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age data are typically presented in both the main text and in tables; allocating 7 narrative and 4 table chunks ensures sufficient coverage while avoiding unnecessary figure retrieval."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "average age Malmö Diet and Cancer Study cohort",
+          "age span UK Biobank osteoarthritis participants",
+          "baseline age distribution MR participants",
+          "age of participants in abstract",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "The four queries probe distinct age descriptors (mean, range, distribution, and abstract mention) across different subpopulations (Malmö Diet and Cancer Study, UK Biobank osteoarthritis cohort, overall MR participants) and document sections, ensuring comprehensive retrieval of all reported age information.",
+        "search_dimensions": [
+          "age metric (mean, range, distribution)",
+          "population context (study cohort, subcohort, overall participants)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of methods, results, and discussion passages where age is described; four table chunks capture any tabulated age statistics; no figure chunks are needed as age data are unlikely to be presented graphically."
+        }
+      }
+    },
+    "queries": [
+      "\"mean age (years)\"",
+      "\"age range\"",
+      "\"participants aged\"",
+      "\"age (years) (median, IQR)\"",
+      "age",
+      "age participants",
+      "average age Malmö Diet and Cancer Study cohort",
+      "age span UK Biobank osteoarthritis participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of methods, results, and discussion passages where age is described; four table chunks capture any tabulated age statistics; no figure chunks are needed as age data are unlikely to be presented graphically."
+    }
+  }
+}

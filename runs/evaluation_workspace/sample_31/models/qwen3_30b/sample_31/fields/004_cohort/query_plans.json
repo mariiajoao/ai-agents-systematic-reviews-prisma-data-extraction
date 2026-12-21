@@ -1,0 +1,72 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "CHARGE consortium",
+          "MRC-IEU",
+          "FinnGen",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover the most common biobank/consortium names in MR literature (UK Biobank, CHARGE consortium, MRC-IEU) and a prominent biobank (FinnGen) as they would appear verbatim in the paper's methods or results sections, including full names and standard acronyms.",
+        "search_dimensions": [
+          "Cohort name",
+          "Biobank name",
+          "Consortium name"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in narrative text (methods/results) and tables; figures rarely contain explicit cohort identifiers."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "consortium",
+          "biobank",
+          "dataset",
+          "data source",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries target distinct terminology for data sources (consortium for collaborative groups, biobank for genetic repositories, dataset for structured collections, data source for contextual references) to capture alternative phrasing beyond literal 'cohort' while avoiding Planner A's lexical approach.",
+        "search_dimensions": [
+          "Collaborative research group identifiers",
+          "Genetic repository names",
+          "Structured data collection references",
+          "Source attribution phrases"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Large-scale MR studies typically list cohorts in methods narrative (7 chunks) and supplementary tables (4 chunks); figures rarely contain cohort identifiers. Budget accommodates multi-source reporting across primary text and tables."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "CHARGE consortium",
+      "MRC-IEU",
+      "FinnGen",
+      "cohort",
+      "cohort participants",
+      "consortium",
+      "biobank"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Large-scale MR studies typically list cohorts in methods narrative (7 chunks) and supplementary tables (4 chunks); figures rarely contain cohort identifiers. Budget accommodates multi-source reporting across primary text and tables."
+    }
+  }
+}

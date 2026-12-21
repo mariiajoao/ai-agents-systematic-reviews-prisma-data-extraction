@@ -1,0 +1,71 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "Malmö Diet and Cancer Study",
+          "UK Biobank",
+          "cohort",
+          "cohort participants",
+          "cohort population",
+          "cohort cohort"
+        ],
+        "query_rationale": "Queries target exact cohort names verbatim as reported in the article title, covering the two distinct cohorts (one cohort, one biobank) without assuming roles or abbreviations. Complementary as they represent the only named cohorts explicitly mentioned in the document context.",
+        "search_dimensions": [
+          "cohort name",
+          "biobank name"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods/narrative sections (7 chunks) and may be listed in tables (4 chunks). Figures are excluded as names are textual, not visual."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer cohort",
+          "UK Biobank data source",
+          "Swedish population study",
+          "biobank cohort UK",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover semantic variations: 1) Malmö cohort with 'cohort' role specification (avoids lexical repetition of full name), 2) UK Biobank referenced as 'data source' (contextual role), 3) Malmö study identified by geographic population (Swedish) instead of name, 4) UK Biobank phrased as 'biobank cohort' with location (avoids exact term). All target cohort identification through contextual relationships without assuming fixed terminology.",
+        "search_dimensions": [
+          "cohort role specification (exposure/outcome)",
+          "geographic population context",
+          "data source terminology",
+          "biobank cohort phrasing"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires thorough text coverage; narrative chunks cover main text mentions while table chunks capture structured cohort listings. Figures unlikely to contain cohort names per document context."
+        }
+      }
+    },
+    "queries": [
+      "Malmö Diet and Cancer Study",
+      "UK Biobank",
+      "cohort",
+      "cohort participants",
+      "cohort population",
+      "cohort cohort",
+      "Malmö Diet and Cancer cohort",
+      "UK Biobank data source"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires thorough text coverage; narrative chunks cover main text mentions while table chunks capture structured cohort listings. Figures unlikely to contain cohort names per document context."
+    }
+  }
+}

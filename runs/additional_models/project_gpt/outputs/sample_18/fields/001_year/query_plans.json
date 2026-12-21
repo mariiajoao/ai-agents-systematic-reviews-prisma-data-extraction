@@ -1,0 +1,69 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2021",
+          "\"29 (2021)\"",
+          "\"2021)\"",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "The first query captures any standalone mention of the year. The second targets the exact volume‑year format that appears in the journal citation. The third captures the year when it appears before a closing parenthesis, as in the citation line. Together they cover the most common literal presentations of the publication year.",
+        "search_dimensions": [
+          "publication year",
+          "journal citation year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The year is typically stated in the article’s opening paragraph or in the citation line; a few narrative chunks should suffice. Tables rarely contain the year, but a small allocation ensures any table‑based citation is captured."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "year the article appeared in Osteoarthritis and Cartilage",
+          "year of issue 29 (2021) containing the article",
+          "online release year of the article",
+          "year indicated by DOI 10.1016/j.joca.2020.12.015",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The queries cover distinct semantic angles: the journal citation year, the specific issue year, the online publication date, and the DOI‑derived year. This ensures retrieval of the publication year even if the article uses varied terminology or formats.",
+        "search_dimensions": [
+          "publication year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of title, abstract, methods, results, discussion, references, and footnotes, while four table chunks capture any year information embedded in tables. No figure chunks are needed for a year field."
+        }
+      }
+    },
+    "queries": [
+      "2021",
+      "\"29 (2021)\"",
+      "\"2021)\"",
+      "year",
+      "year participants",
+      "year population",
+      "year the article appeared in Osteoarthritis and Cartilage",
+      "year of issue 29 (2021) containing the article"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of title, abstract, methods, results, discussion, references, and footnotes, while four table chunks capture any year information embedded in tables. No figure chunks are needed for a year field."
+    }
+  }
+}

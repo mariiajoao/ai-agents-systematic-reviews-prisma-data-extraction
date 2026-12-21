@@ -1,0 +1,48 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "exposure",
+      "status": "found",
+      "selected_source": "A",
+      "selected_candidate_rank": 5,
+      "final_value": "coffee consumption",
+      "verbatim": "coffee consumption",
+      "confidence": 0.95,
+      "completeness_confidence": 0.95,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The abstract explicitly states 'coffee consumption' as the exposure trait in the most authoritative summary of the study. This term is consistently used throughout the paper (abstract, introduction, discussion, results), while 'coffee intake' is a secondary reference for one dataset. The table entries ('coffeeconsumption') are formatting artifacts and inconsistent with the text. The field definition requires preserving the primary reported name, and 'coffee consumption' is the unambiguous, consistent term used in the study's core description. The abstract is the strongest evidence as it defines the exposure for the entire analysis.",
+      "selection_reasoning": "The abstract (rank 5) explicitly states 'coffee consumption' as the exposure trait in the most authoritative summary of the study. This term is consistently used throughout the paper (abstract, introduction, discussion, results), while 'coffee intake' (rank 1) is a secondary reference for one dataset. The table entries ('coffeeconsumption') are formatting artifacts and inconsistent with the text. The field definition requires preserving the primary reported name, and 'coffee consumption' is the unambiguous, consistent term used in the study's core description. The abstract is the strongest evidence as it defines the exposure for the entire analysis. Specialist A's materialized answer correctly identifies this as the primary reported name with the highest confidence (0.95). Specialist B's answer, while correct, cites the methods section as the primary source, but the abstract is more authoritative for defining the study's exposure.",
+      "answer_validation": {
+        "field_fit": "The value 'coffee consumption' directly answers the field definition of 'the traits investigated as potentially causal variables in the MR analyses.'",
+        "scope_fit": "The value refers to the exposure trait investigated in the MR analysis, not a subgroup or other concept.",
+        "value_supported": "The abstract explicitly states 'coffee consumption' as the exposure trait in the most authoritative summary of the study. This is corroborated by the title of the paper and consistent usage throughout the paper.",
+        "coverage_complete": "The value fully represents the exposure trait without missing components.",
+        "unresolved_conflict": false,
+        "issues": [
+          "The methods section uses 'coffee intake' as a secondary reference, but this is not the primary reported name.",
+          "Tables use 'coffeeconsumption' (without space), which is a formatting artifact inconsistent with the text."
+        ],
+        "components": [],
+        "assessment_target": {
+          "field_name": "exposure",
+          "description": "The traits investigated as potentially causal variables in the MR analyses.",
+          "normalisation_rules": "Preserve reported names and include all investigated exposures. Distinguish exposure traits from genetic instruments.",
+          "validation_constraints": {
+            "type": "string",
+            "required": true,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "enum": null,
+            "items": null,
+            "properties": null
+          }
+        }
+      }
+    }
+  ]
+}

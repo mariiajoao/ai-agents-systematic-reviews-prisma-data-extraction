@@ -1,0 +1,32 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "mr_design",
+      "status": "not_found",
+      "selected_source": "none",
+      "selected_candidate_rank": null,
+      "final_value": null,
+      "verbatim": null,
+      "confidence": 0.0,
+      "completeness_confidence": 0.0,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The field requires explicit reporting of the MR design type (e.g., 'one-sample', 'two-sample'). The paper describes the analysis approach (e.g., 'Mendelian randomisation analysis', stratification) but never uses the specific terminology for study design. The VLM fallback incorrectly infers 'one-sample' based on the single cohort used, but the field definition prohibits inference: 'Do not substitute estimation methods for study design' and 'Do not infer a missing component merely because it is a logical complement'. The paper does not explicitly state the design type, so the field cannot be answered.",
+      "selection_reasoning": "The field requires explicit reporting of the MR design type. The paper uses 'Mendelian randomisation analysis' generally but never specifies 'one-sample' or 'two-sample'. The VLM fallback incorrectly infers 'one-sample' based on the single cohort used, but the field definition prohibits inference. The specialists correctly identified that no evidence explicitly states the design type. The field cannot be answered with the available evidence.",
+      "answer_validation": {
+        "field_fit": "The field asks for explicit reporting of the MR design type (one-sample, two-sample, etc.), which the paper does not provide.",
+        "scope_fit": "The field asks for the specific design type used in the study, not a general description of the analysis.",
+        "value_supported": "No evidence explicitly states the MR design type (one-sample, two-sample, etc.). The paper describes the analysis approach but does not use the specific terminology for study design.",
+        "coverage_complete": "The field cannot be answered with the available evidence.",
+        "unresolved_conflict": false,
+        "issues": [
+          "The paper does not explicitly state the MR design type (one-sample, two-sample, etc.)",
+          "The VLM fallback incorrectly infers 'one-sample' based on the single cohort used, which violates the field definition prohibiting inference"
+        ],
+        "components": [],
+        "assessment_target": "explicit reporting of the MR design type (e.g., 'one-sample', 'two-sample')"
+      }
+    }
+  ]
+}

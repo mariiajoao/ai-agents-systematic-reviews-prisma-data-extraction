@@ -1,0 +1,22 @@
+{
+  "agent_id": "RAG_Query_Planning_Specialist_A",
+  "field_name": "year",
+  "queries": [
+    "publication year",
+    "journal citation year",
+    "online publication year",
+    "© [0-9]{4}"
+  ],
+  "query_rationale": "These queries target the explicit terminology likely to be used in the document for the publication year, including alternative phrases and a regex pattern for the year itself. They are designed to capture the year from various sections of the document, including metadata and the main text.",
+  "search_dimensions": [
+    "publication year",
+    "journal citation year",
+    "online publication year"
+  ],
+  "evidence_budget": {
+    "narrative_chunks": 7,
+    "table_chunks": 4,
+    "figure_chunks": 0,
+    "budget_rationale": "The evidence budget prioritizes narrative chunks for the main text and table chunks for any tabulated data, as the publication year is likely to be found in these sections. Figure chunks are not prioritized as they are less likely to contain the publication year."
+  }
+}

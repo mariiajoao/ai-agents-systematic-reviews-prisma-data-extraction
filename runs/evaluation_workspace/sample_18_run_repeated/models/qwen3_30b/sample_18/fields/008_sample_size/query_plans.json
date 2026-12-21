@@ -1,0 +1,73 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "n =",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries cover all three sample types (exposure/outcome/replication) with standard terminology, plus the most common statistical notation 'n ='. This ensures coverage of both explicit labeling and compact evidence-bearing phrases without assuming fixed field structures.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "sample size notation (n =)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires exhaustive search of narrative text (methods/results) and tables where sample sizes are typically reported. Figure chunks excluded as sample sizes are not visualized in figures."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "number of participants in exposure analysis",
+          "number of participants in outcome analysis",
+          "number of participants in replication analysis",
+          "cohort size for mendelian randomization analyses",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries 1-3 target the three required components (exposure/outcome/replication) using semantic alternatives to 'sample size' while preserving standard MR terminology. Query 4 uses 'cohort size' as a common scientific synonym for participant count in genetic studies, avoiding literal terms like 'n' or 'sample size' while capturing potential table-based reporting of all analysis types together.",
+        "search_dimensions": [
+          "exposure analysis participant count",
+          "outcome analysis participant count",
+          "replication analysis participant count",
+          "general mendelian randomization cohort size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "MR sample sizes are typically reported in methods narratives (7 chunks cover detailed cohort descriptions) and summary tables (4 chunks accommodate multiple cohort tables). This budget prioritizes narrative coverage for component-specific reporting while allowing table search for consolidated data, avoiding over-reliance on metadata or untrusted source data."
+        }
+      }
+    },
+    "queries": [
+      "exposure sample size",
+      "outcome sample size",
+      "replication sample size",
+      "n =",
+      "sample size",
+      "sample size participants",
+      "number of participants in exposure analysis",
+      "number of participants in outcome analysis"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "MR sample sizes are typically reported in methods narratives (7 chunks cover detailed cohort descriptions) and summary tables (4 chunks accommodate multiple cohort tables). This budget prioritizes narrative coverage for component-specific reporting while allowing table search for consolidated data, avoiding over-reliance on metadata or untrusted source data."
+    }
+  }
+}

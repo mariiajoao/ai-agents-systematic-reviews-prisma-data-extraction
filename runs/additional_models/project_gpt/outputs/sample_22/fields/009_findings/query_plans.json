@@ -1,0 +1,69 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "genetically predicted higher blood levels of iron and copper are associated with lower risks of iron deficiency anemia (odds ratio (OR) = 0.75, 95% confidence interval (CI): 0.67–0.85, p = 1.90 10-6 for iron; OR = 0.88, 95% CI: 0.78–0.98, p = 0.032 for copper)",
+          "hyperlipidemia (OR = 0.90, 95% CI:",
+          "lower risks of lipid metabolism disorders",
+          "lower risks of iron deficiency anemia",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "The first query captures the full, verbatim MR effect estimate for iron and copper on iron deficiency anemia, including odds ratios, confidence intervals, and p‑values. The second query targets the specific hyperlipidemia result, ensuring the OR and CI are retrieved. The third query seeks any broader mention of lipid metabolism disorders, which may appear without numeric detail. The fourth query provides a fallback for any additional statements about iron deficiency anemia risk that might be phrased differently.",
+        "search_dimensions": [
+          "effect estimates",
+          "MR findings"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The findings are reported both in the main text and in tables; allocating 7 narrative chunks and 4 table chunks maximises coverage of all explicit effect estimates while avoiding unnecessary figure retrieval."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "genetically predicted higher iron OR copper lower risk anemia",
+          "MR OR 0.90 hyperlipidemia 95% CI",
+          "no association genetically predicted iron copper cardiovascular",
+          "observational evidence inconsistent confounding reverse causation",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "The four queries target complementary evidence dimensions: (1) captures the primary MR direction and outcome (lower risk of anemia), (2) retrieves specific effect estimates with uncertainty for a key lipid outcome, (3) seeks statements of null findings to distinguish lack of evidence from evidence of no effect, and (4) pulls observational context that explains why MR results may differ from epidemiological studies.",
+        "search_dimensions": [
+          "effect direction and magnitude with uncertainty",
+          "observational vs Mendelian randomization evidence and null findings"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative excerpts will provide context for multiple outcomes and methodological notes; four table excerpts will capture the numeric MR estimates and confidence intervals; no figures are expected to contain primary findings in this article."
+        }
+      }
+    },
+    "queries": [
+      "genetically predicted higher blood levels of iron and copper are associated with lower risks of iron deficiency anemia (odds ratio (OR) = 0.75, 95% confidence interval (CI): 0.67–0.85, p = 1.90 10-6 for iron; OR = 0.88, 95% CI: 0.78–0.98, p = 0.032 for copper)",
+      "hyperlipidemia (OR = 0.90, 95% CI:",
+      "lower risks of lipid metabolism disorders",
+      "lower risks of iron deficiency anemia",
+      "findings",
+      "findings participants",
+      "genetically predicted higher iron OR copper lower risk anemia",
+      "MR OR 0.90 hyperlipidemia 95% CI"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative excerpts will provide context for multiple outcomes and methodological notes; four table excerpts will capture the numeric MR estimates and confidence intervals; no figures are expected to contain primary findings in this article."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "\"Malmö Diet and Cancer Study\"",
+          "\"UK Biobank\"",
+          "\"Malmö Diet and Cancer Study (MDCS)\"",
+          "\"UK Biobank (UKB)\"",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "The queries target the exact cohort names and their common abbreviations as they are likely to appear verbatim in the manuscript’s methods, results, and tables. Each query is distinct: the first two capture the full names, while the latter two include the parenthetical abbreviations, ensuring retrieval of all possible mentions.",
+        "search_dimensions": [
+          "cohort name",
+          "cohort abbreviation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort information is typically reported in the narrative and in tables; allocating 7 narrative and 4 table chunks maximizes coverage while keeping the search focused."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer Study",
+          "UK Biobank",
+          "Malmö Diet and Cancer Study and UK Biobank",
+          "biobank resource for MR",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "The first two queries target the explicit cohort names likely listed in the methods or results. The third query captures any combined mention that may appear in a single sentence or table. The fourth query uses a generic phrase that can retrieve alternative wording such as \"genetic epidemiology cohort\" or \"population-based dataset\" that the authors might use when describing the data source for Mendelian randomization.",
+        "search_dimensions": [
+          "cohort names",
+          "role in MR analysis"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort information is typically presented in the text and in tables; figures are unlikely to contain cohort names. Allocating more narrative and table chunks maximizes the chance of capturing all relevant mentions."
+        }
+      }
+    },
+    "queries": [
+      "\"Malmö Diet and Cancer Study\"",
+      "\"UK Biobank\"",
+      "\"Malmö Diet and Cancer Study (MDCS)\"",
+      "\"UK Biobank (UKB)\"",
+      "cohort",
+      "cohort participants",
+      "Malmö Diet and Cancer Study",
+      "UK Biobank"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort information is typically presented in the text and in tables; figures are unlikely to contain cohort names. Allocating more narrative and table chunks maximizes the chance of capturing all relevant mentions."
+    }
+  }
+}

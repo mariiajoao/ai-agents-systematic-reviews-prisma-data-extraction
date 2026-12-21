@@ -1,0 +1,69 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size:",
+          "n =",
+          "cohort size:",
+          "UK Biobank n=",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries cover common verbatim sample size reporting patterns (sample size: , n = ), a cohort-specific variant (cohort size: ), and the UK Biobank identifier as a compact evidence-bearing phrase likely to appear with the sample size in the MR context.",
+        "search_dimensions": [
+          "Explicit sample size label phrases",
+          "Cohort identifier with sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size typically appears in narrative text (methods/results) and may be table-embedded; 7 narrative chunks cover standard text reporting, 4 table chunks account for potential table-based presentation without over-allocating."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank Mendelian randomization participants",
+          "causal analysis size for blood iron copper",
+          "lipid metabolism outcome cohort size",
+          "replication sample size in independent MR",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target main analysis (UK Biobank), outcome-specific context (iron/copper, lipid metabolism), and replication sample without literal terms. Avoids 'sample size' while covering exposure (genetic instruments), outcome (lipid disorders), and replication dimensions per normalisation rules.",
+        "search_dimensions": [
+          "Primary MR analysis cohort (UK Biobank)",
+          "Replication cohort for causal inference"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires methodological detail coverage; narrative for methods/results descriptions, tables for structured cohort reporting. Figures unlikely to contain explicit participant counts."
+        }
+      }
+    },
+    "queries": [
+      "sample size:",
+      "n =",
+      "cohort size:",
+      "UK Biobank n=",
+      "sample size",
+      "sample size participants",
+      "UK Biobank Mendelian randomization participants",
+      "causal analysis size for blood iron copper"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires methodological detail coverage; narrative for methods/results descriptions, tables for structured cohort reporting. Figures unlikely to contain explicit participant counts."
+    }
+  }
+}

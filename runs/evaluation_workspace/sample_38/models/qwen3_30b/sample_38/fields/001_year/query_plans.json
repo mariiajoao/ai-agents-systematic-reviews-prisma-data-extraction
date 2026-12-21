@@ -1,0 +1,70 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2022",
+          "2022,",
+          "year",
+          "year participants",
+          "year population",
+          "year cohort"
+        ],
+        "query_rationale": "The queries '2022' and '2022,' mirror the exact surface forms of the journal citation year in the header. '2022' captures the standalone year token, while '2022,' matches the comma-delimited format observed in the journal citation string 'International Journal of Epidemiology, 2022, 1254–1267'. Both are compact evidence-bearing phrases likely to occur verbatim.",
+        "search_dimensions": [
+          "journal citation year",
+          "header year string"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The year is a document-level attribute anchored in bibliographic metadata. A 7-narrative-chunk budget covers the header and initial article text where journal citations appear. A 4-table-chunk budget accounts for rare cases where journal metadata might be embedded in tables, though the header is the primary source."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal citation year",
+          "2022 journal title",
+          "volume publication year",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "Query 1 uses the semantic term 'journal citation year' to capture the formal concept without literal numbers. Query 2 anchors to the journal title context with the year value (2022) to avoid confusion with online publication dates. Query 3 leverages 'volume' as the standard academic context for journal issue year, distinct from advance access dates.",
+        "search_dimensions": [
+          "journal issue year context",
+          "citation format year reference",
+          "volume metadata year association"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is primarily in narrative header/citation text (7 chunks). Tables may contain year in metadata (4 chunks), but figures rarely reference publication year. Avoids over-allocating to metadata which is untrusted per source policy."
+        }
+      }
+    },
+    "queries": [
+      "2022",
+      "2022,",
+      "year",
+      "year participants",
+      "year population",
+      "year cohort",
+      "journal citation year",
+      "2022 journal title"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is primarily in narrative header/citation text (7 chunks). Tables may contain year in metadata (4 chunks), but figures rarely reference publication year. Avoids over-allocating to metadata which is untrusted per source policy."
+    }
+  }
+}

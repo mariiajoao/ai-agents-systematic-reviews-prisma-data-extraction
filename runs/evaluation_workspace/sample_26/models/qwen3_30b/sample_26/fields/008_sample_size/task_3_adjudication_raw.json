@@ -1,0 +1,54 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "sample_size",
+      "status": "found",
+      "selected_source": "A",
+      "selected_candidate_rank": 4,
+      "final_value": "54,898",
+      "verbatim": "In total, 54,898 participants were genotyped for rs1051730 and had data on smoking status.",
+      "confidence": 0.95,
+      "completeness_confidence": 0.95,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The field requires the sample size specifically for the MR analysis, which necessitates both SNP data (rs1051730) and smoking status. The value 54,898 is explicitly stated in the Results section as the number of participants with both SNP data and smoking status, matching the field definition exactly. The 55,745 value refers to the total study sample after exclusions, which includes participants without smoking status data (847 missing), making it unsuitable for the MR analysis. The table data (Never: 22,843; Former: 15,350; Current: 16,705) sums to 54,898, confirming this value. Both specialists A and B agree on 54,898, providing strong corroboration.",
+      "selection_reasoning": "The value 54,898 directly matches the field definition of the sample size for the MR analysis (requiring both SNP data and smoking status), as explicitly stated in the Results section. The 55,745 value refers to the total study sample after exclusions, which includes participants without smoking status data (847 missing), making it unsuitable for the MR analysis. The table data sums to 54,898, confirming this value. Both specialists A and B provide the correct value with strong evidence, while the fallback value of 55,745 is incorrect for the requested scope. The evidence is direct, explicit, and matches the field definition without inference.",
+      "answer_validation": {
+        "field_fit": "The value explicitly states the number of participants with both SNP data and smoking status, matching the field definition exactly.",
+        "scope_fit": "The value refers to the specific MR analysis sample (participants with both SNP data and smoking status), not the total study sample.",
+        "value_supported": "Directly supported by the evidence excerpt from the Results section: 'In total, 54,898 participants were genotyped for rs1051730 and had data on smoking status.'",
+        "coverage_complete": "The value fully answers the field definition without missing components.",
+        "unresolved_conflict": false,
+        "issues": [],
+        "components": [],
+        "assessment_target": {
+          "field_name": "sample_size",
+          "description": "The numbers of participants in the MR analyses.",
+          "normalisation_rules": "Label exposure, outcome and replication samples, including cases and controls when reported. Do not use SNP counts, substitute cohort totals or calculate missing values.",
+          "validation_constraints": {
+            "type": "string",
+            "required": true,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "enum": null,
+            "items": null,
+            "properties": null
+          },
+          "priority_level": "critical",
+          "evidence_preference": "auto",
+          "depends_on": [],
+          "dependency_context": [],
+          "schema_context": {
+            "schema_name": "Mendelian_Randomization_Study_Extraction",
+            "schema_version": "1.1",
+            "scope": "Extract explicitly reported characteristics of the MR analyses conducted in the article."
+          }
+        }
+      }
+    }
+  ]
+}

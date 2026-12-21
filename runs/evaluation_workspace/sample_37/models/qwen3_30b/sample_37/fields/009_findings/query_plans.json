@@ -1,0 +1,69 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "no causal effect",
+          "no significant causal effect",
+          "effect estimate (95% CI",
+          "causal effect",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries 1-2 capture negative findings with explicit wording (distinguishing 'no effect' from 'lack of evidence'), Query 3 targets the exact phrase pattern for effect estimates with uncertainty, Query 4 covers positive findings directionality. All mirror verbatim MR reporting conventions without assuming numerical values.",
+        "search_dimensions": [
+          "direction of effect (positive/negative/no effect)",
+          "effect estimate with confidence interval"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "MR findings are predominantly summarized in narrative text (results/discussion) and tabulated effect estimates; figures typically contain visualizations not primary findings. Budget prioritizes text for directionality and tables for numerical estimates."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "MR no causal association between type 2 diabetes and osteoarthritis",
+          "Mendelian randomization null effect estimate for glycemic traits on osteoarthritis",
+          "statistically non-significant causal link in MR analysis for T2D and OA",
+          "effect estimate confidence interval includes null for diabetes exposure osteoarthritis",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover distinct semantic angles: (1) relationship absence phrasing, (2) statistical null effect for glycemic traits (broader exposure), (3) statistical non-significance focus, (4) confidence interval evidence. All include 'MR' to distinguish from observational findings and avoid literal terminology.",
+        "search_dimensions": [
+          "Causal relationship absence for diabetes-related exposures",
+          "Statistical evidence of no effect via confidence intervals"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Main findings likely stated in narrative (abstract/results) and supported by tabled effect estimates; confidence intervals require table verification. No figures expected for causal relationship reporting."
+        }
+      }
+    },
+    "queries": [
+      "no causal effect",
+      "no significant causal effect",
+      "effect estimate (95% CI",
+      "causal effect",
+      "findings",
+      "findings participants",
+      "MR no causal association between type 2 diabetes and osteoarthritis",
+      "Mendelian randomization null effect estimate for glycemic traits on osteoarthritis"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Main findings likely stated in narrative (abstract/results) and supported by tabled effect estimates; confidence intervals require table verification. No figures expected for causal relationship reporting."
+    }
+  }
+}

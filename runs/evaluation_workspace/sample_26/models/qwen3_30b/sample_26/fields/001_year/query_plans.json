@@ -1,0 +1,69 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2017",
+          "(2017)",
+          "2017)",
+          "2017.",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The first query captures the standalone four-digit year as it appears in the journal citation. The second query mirrors the exact parenthesized format used in the citation. The third query accounts for potential closing parenthesis without space, and the fourth query covers period-terminated year notation common in bibliographic contexts.",
+        "search_dimensions": [
+          "journal citation year format",
+          "parenthesized year notation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is exclusively found in bibliographic headers (narrative), not tables/figures. Allocating 7 narrative chunks covers header variations while avoiding over-retrieval of irrelevant text."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal citation volume 25",
+          "Osteoarthritis and Cartilage 25 (",
+          "publication year volume 25 page 817",
+          "citation volume 25 817-823",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries avoid direct year references by focusing on journal citation structure (volume, page range, parentheses), surrounding bibliographic elements, and standard citation patterns. Each targets distinct contextual anchors: volume-number relationships, punctuation markers, page-range context, and full citation syntax.",
+        "search_dimensions": [
+          "Journal citation structural elements",
+          "Volume-page reference context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in standard journal citation within narrative text (7 chunks). Tables may contain citation metadata (4 chunks). Figures lack publication year context."
+        }
+      }
+    },
+    "queries": [
+      "2017",
+      "(2017)",
+      "2017)",
+      "2017.",
+      "year",
+      "year participants",
+      "journal citation volume 25",
+      "Osteoarthritis and Cartilage 25 ("
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year appears in standard journal citation within narrative text (7 chunks). Tables may contain citation metadata (4 chunks). Figures lack publication year context."
+    }
+  }
+}

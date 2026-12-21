@@ -1,0 +1,72 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "participants",
+          "subjects",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "These queries target the most common verbatim phrases for reporting participant counts in epidemiological MR studies: direct terminology ('sample size'), statistical notation ('n ='), and standard participant descriptors ('participants', 'subjects'). They avoid domain-specific terms like 'cohort' (excluded per normalisation rules) and SNP-related terms (excluded per normalisation rules).",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is typically reported in narrative text (methods/results) and tables. 7 narrative chunks cover full text coverage for dynamic context, 4 table chunks target common table structures for study characteristics without over-retrieving figures (not relevant for participant counts)."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "exposure participants",
+          "outcome subjects",
+          "replication individuals",
+          "multivariable MR analysis cohort",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target distinct analytical components (exposure/outcome/replication) using epidemiological synonyms (participants/subjects/individuals) and contextual phrasing ('multivariable MR analysis') to capture non-literal reporting. Avoids lexical repetition of 'sample size' while aligning with normalisation rules for participant-based reporting.",
+        "search_dimensions": [
+          "exposure analysis participants",
+          "outcome analysis subjects",
+          "replication analysis individuals",
+          "multivariable MR cohort size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires exhaustive text coverage (methods/results sections) and table examination (study characteristics tables). Narrative chunks prioritize full text analysis for contextual reporting; table chunks target structured data presentation. Figures excluded as sample sizes are numerical data not visualized."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "participants",
+      "subjects",
+      "sample size participants",
+      "sample size population",
+      "exposure participants",
+      "outcome subjects"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires exhaustive text coverage (methods/results sections) and table examination (study characteristics tables). Narrative chunks prioritize full text analysis for contextual reporting; table chunks target structured data presentation. Figures excluded as sample sizes are numerical data not visualized."
+    }
+  }
+}

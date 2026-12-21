@@ -1,0 +1,71 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover the four most common verbatim phrases for age reporting in biomedical studies: explicit range notation, mean summary statistic, median summary statistic, and standard variable label in tables. Each targets distinct evidence dimensions without overlap.",
+        "search_dimensions": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in methods narrative (7 chunks) and participant characteristic tables (4 chunks); figures rarely contain explicit age statistics."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank cohort age distribution",
+          "European ancestry participant mean age",
+          "PheWAS demographic age range",
+          "MR study population age characteristics",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries target cohort source (UK Biobank), demographic focus (European ancestry), study design context (PheWAS), and analysis framework (MR) using alternative age reporting terms (distribution, mean, range, characteristics) to capture potential paraphrasing beyond literal 'age' mentions.",
+        "search_dimensions": [
+          "Cohort source and demographic population",
+          "Age reporting format"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and demographic tables (4 chunks); prioritizes text descriptions of age distribution and table-based summary statistics over figure-based data."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "median age",
+      "age (years)",
+      "age",
+      "age participants",
+      "UK Biobank cohort age distribution",
+      "European ancestry participant mean age"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and demographic tables (4 chunks); prioritizes text descriptions of age distribution and table-based summary statistics over figure-based data."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+services:
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    container_name: site_ollama
+    runtime: nvidia
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    volumes:
+      - thesis_ollama_data:/root/.ollama
+    command: serve
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - thesis_network
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: thesis_backend
+    stop_grace_period: 30s
+    depends_on:
+      ollama:
+        condition: service_healthy
+    runtime: nvidia
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+      DATA_DIR: /data
+      REPO_ROOT: /app
+      OLLAMA_MODEL: "qwen2.5:14b"
+      OLLAMA_BASE_URL: "http://ollama:11434"
+      OLLAMA_VLM_MODEL: "qwen3-vl:30b"
+      PDF_COLLECTION_DIR: "${PDF_COLLECTION_DIR:-documents}"
+      CORS_ORIGINS: "http://localhost:8080,http://127.0.0.1:8080"
+      MAX_UPLOAD_MB: "150"
+      MAX_UPLOAD_TOTAL_MB: "512"
+      MAX_IMPORT_ZIP_MB: "500"
+
+      PIPELINE_STEP_TIMEOUT_SECONDS: ""
+    volumes:
+      - ./data:/data
+      - ./nemotron-page-elements-v3:/app/nemotron-page-elements-v3:ro
+    networks:
+      - thesis_network
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: thesis_frontend
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - thesis_network
+    restart: unless-stopped
+
+volumes:
+  thesis_ollama_data:
+    name: thesis_ollama_data
+
+networks:
+  thesis_network:
+    name: thesis_network

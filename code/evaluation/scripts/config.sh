@@ -1,0 +1,11 @@
+# Defaults can be overridden with environment variables or script options.
+PDF="${PDF:-}"
+WORK="${WORK:-}"
+SCHEMA="${SCHEMA:-extract.json}"
+GOLD="${GOLD:-evaluation/gold_values.csv}"
+MAPPING="${MAPPING:-evaluation/gold_mapping.json}"
+REFERENCE_SOURCE="${REFERENCE_SOURCE:-evaluation/reference_source.json}"
+MODEL="${MODEL:-}"
+LABEL="${LABEL:-}"
+COMPOSE="${COMPOSE:-docker-compose.yaml}"
+BASE_URL="${BASE_URL:-http://ollama:11434}"

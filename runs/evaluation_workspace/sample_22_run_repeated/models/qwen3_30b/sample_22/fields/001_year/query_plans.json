@@ -1,0 +1,69 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "year",
+          "published in",
+          "online publication year",
+          "journal citation year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "These queries target verbatim phrases likely to precede or describe the publication year in bibliographic contexts. 'year' may directly precede the value; 'published in' commonly introduces the year in text; 'online publication year' and 'journal citation year' are explicit metadata labels matching the field's evidence preference.",
+        "search_dimensions": [
+          "year value in direct textual context",
+          "bibliographic metadata labels"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year typically appears in narrative text (title, header, metadata) rather than tables/figures. A moderate narrative budget covers title, header, and metadata sections; table budget accounts for potential citation details in tables."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal issue year",
+          "citation year reference",
+          "article release year",
+          "online publication date",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target bibliographic year through distinct contextual anchors: journal issue (print citation context), citation reference (academic citation style), article release (publication event), and online publication (digital source). This covers both print and digital publication contexts specified in the field contract without lexical repetition.",
+        "search_dimensions": [
+          "bibliographic citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year typically appears in bibliographic headers or metadata. 7 narrative chunks cover header/footer context and surrounding text; tables/figures are unlikely to contain year data per document context."
+        }
+      }
+    },
+    "queries": [
+      "year",
+      "published in",
+      "online publication year",
+      "journal citation year",
+      "year participants",
+      "year population",
+      "journal issue year",
+      "citation year reference"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year typically appears in bibliographic headers or metadata. 7 narrative chunks cover header/footer context and surrounding text; tables/figures are unlikely to contain year data per document context."
+    }
+  }
+}

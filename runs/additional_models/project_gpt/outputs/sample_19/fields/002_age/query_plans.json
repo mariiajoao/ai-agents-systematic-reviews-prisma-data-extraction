@@ -1,0 +1,69 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "\"age (years) (mean ± SD)\"",
+          "\"age range\"",
+          "\"participants aged\"",
+          "\"age (median (IQR))\"",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "The queries target literal phrases that are commonly used to report age statistics in MR studies. The first and fourth queries capture summary statistics with standard notation. The second query seeks any explicit age range, while the third captures narrative descriptions of participant ages.",
+        "search_dimensions": [
+          "age terminology and notation",
+          "participant demographic reporting"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The field is textual and may appear in both narrative and tabular form. Allocating 7 narrative chunks allows coverage of multiple paragraphs, while 4 table chunks cover potential age columns in study tables. No figure chunks are expected for age data."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "mean age of participants in the MR analysis",
+          "age range of the study population used in the Mendelian randomization",
+          "participants aged in the exposure GWAS",
+          "age distribution of the outcome cohort in the MR study",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Each query targets a distinct way the manuscript might report participant ages: summary statistics (mean), bounds (range), exposure‑specific ages, and outcome‑specific age distribution. This diversity increases the chance of retrieving all age information even if terminology varies.",
+        "search_dimensions": [
+          "age terminology and summary statistics",
+          "population context within MR analyses"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of multiple sections (methods, results, tables), while four table chunks focus on any tabulated age data. No figure chunks are needed as age is unlikely to be presented graphically."
+        }
+      }
+    },
+    "queries": [
+      "\"age (years) (mean ± SD)\"",
+      "\"age range\"",
+      "\"participants aged\"",
+      "\"age (median (IQR))\"",
+      "age",
+      "age participants",
+      "mean age of participants in the MR analysis",
+      "age range of the study population used in the Mendelian randomization"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of multiple sections (methods, results, tables), while four table chunks focus on any tabulated age data. No figure chunks are needed as age is unlikely to be presented graphically."
+    }
+  }
+}

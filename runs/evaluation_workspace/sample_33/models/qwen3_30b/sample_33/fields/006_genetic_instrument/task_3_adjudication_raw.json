@@ -1,0 +1,70 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "genetic_instrument",
+      "status": "found",
+      "selected_source": "A",
+      "selected_candidate_rank": 5,
+      "final_value": "8 independent SNPs from CHARGE meta-analysis associated with IGF-1 at genome-wide significance and unweighted IGF-1 genetic risk score",
+      "verbatim": "unweighted IGF-1 genetic risk score",
+      "confidence": 0.77,
+      "completeness_confidence": 0.9,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "Materialised A correctly identifies both the SNPs and the GRS as instruments, while Materialised B only identifies the GRS. The paper explicitly states both instruments were used: 'Eight independent single nucleotide polymorphisms (SNPs) associated with IGF-1 at genome-wide significance, in the Cohorts for Heart and Aging Research in Genetic Epidemiology (CHARGE) meta-analysis, instrumented IGF-1 [23] (Table 1)' and 'One-sample MR (1SMR) was performed using two-stage least-squares regression, with an unweighted IGF-1 genetic risk score as an instrument.' Materialised B's answer is incomplete as it misses the SNPs, which are explicitly stated in the Methods section.",
+      "selection_reasoning": "Materialised A correctly identifies both the SNPs and the GRS as instruments, which is required by the field definition. The paper explicitly states both instruments were used: the 8 SNPs from the CHARGE meta-analysis and the unweighted IGF-1 genetic risk score. Materialised B only identifies the GRS, which is incomplete. Fallback A is a shortened version of the GRS, and Fallback B only identifies the SNPs. Materialised A's answer is the only one that fully and explicitly supports the field definition by reporting both instruments used in the analysis.",
+      "answer_validation": {
+        "field_fit": true,
+        "scope_fit": true,
+        "value_supported": true,
+        "coverage_complete": true,
+        "unresolved_conflict": false,
+        "issues": [],
+        "components": [
+          {
+            "source": "A",
+            "source_id": "A",
+            "candidate_rank": 5,
+            "original_candidate_rank": 5,
+            "value": "8 independent SNPs from CHARGE meta-analysis associated with IGF-1 at genome-wide significance",
+            "context": "Causal inference using MR | One-sample MR",
+            "evidence_excerpt": "Eight independent single nucleotide polymorphisms (SNPs) associated with IGF-1 at genome-wide significance, in the Cohorts for Heart and Aging Research in Genetic Epidemiology (CHARGE) meta-analysis, instrumented IGF-1 [23] (Table 1).",
+            "location": {
+              "page": 3,
+              "section": "Causal inference using MR | One-sample MR",
+              "source_file": "text.txt",
+              "chunk_index": 7,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          },
+          {
+            "source": "A",
+            "source_id": "A",
+            "candidate_rank": 6,
+            "original_candidate_rank": 6,
+            "value": "unweighted IGF-1 genetic risk score",
+            "context": "Original article | Abstract",
+            "evidence_excerpt": "unweighted IGF-1 genetic risk score",
+            "location": {
+              "page": 1,
+              "section": "Original article | Abstract",
+              "source_file": "text.txt",
+              "chunk_index": 0,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          }
+        ],
+        "assessment_target": "The genetic variants or scores used as instruments for each exposure."
+      }
+    }
+  ]
+}

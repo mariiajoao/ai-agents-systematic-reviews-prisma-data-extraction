@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "year",
+          "year participants",
+          "year population",
+          "year cohort",
+          "year results"
+        ],
+        "query_rationale": "The string '2019' appears verbatim in the publication dates (Received: 14 May 2019, Accepted: 30 July 2019, Published online: 8 August 2019) and matches the four-digit integer requirement. This direct lexical match targets the year without contextual noise, aligning with the normalisation rule's focus on explicit textual representation.",
+        "search_dimensions": [
+          "publication year",
+          "four-digit integer"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The year is consistently embedded in header metadata (dates) and abstract context. A moderate narrative budget (7) covers header, abstract, and early text where publication year typically appears. Tables/figures rarely contain publication years, so minimal budget (4/0) avoids unnecessary retrieval."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "online publication date year",
+          "doi publication year component",
+          "copyright notice year",
+          "journal citation year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target distinct publication metadata sources: online publication date (capturing 'published online' contexts), DOI structure (extracting year from DOI string), copyright notice (identifying copyright year), and journal citation (locating year in formal citation format). Each avoids literal terminology while covering standard publication metadata channels.",
+        "search_dimensions": [
+          "online publication timestamp",
+          "DOI year encoding",
+          "copyright attribution year",
+          "journal citation year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year resides in bibliographic metadata (header/abstract), requiring moderate narrative coverage (7 chunks) to capture date strings across document sections. Tables/figures rarely contain publication metadata, so table_chunks set to 4 as minimal precaution without over-allocating."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "year",
+      "year participants",
+      "year population",
+      "year cohort",
+      "year results",
+      "online publication date year",
+      "doi publication year component"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year resides in bibliographic metadata (header/abstract), requiring moderate narrative coverage (7 chunks) to capture date strings across document sections. Tables/figures rarely contain publication metadata, so table_chunks set to 4 as minimal precaution without over-allocating."
+    }
+  }
+}

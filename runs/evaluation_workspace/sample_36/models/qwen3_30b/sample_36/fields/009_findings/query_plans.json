@@ -1,0 +1,70 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "MR analysis found",
+          "MR analysis showed",
+          "MR analysis revealed",
+          "MR results",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover common verbs for reporting MR findings in main text (found, showed, revealed) and the table heading 'MR results' to capture tabular data, avoiding observational language and focusing on verbatim phrasing.",
+        "search_dimensions": [
+          "Verbatim phrases introducing MR findings in main text",
+          "Table captions or headings for MR results"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Main findings typically span 1-2 paragraphs (7 narrative chunks max) and are summarized in a results table (4 table chunks max for multiple exposure-outcome relationships)."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "causal effect estimate SHBG arthritis",
+          "no significant association SHBG arthritis",
+          "SHBG arthritis Mendelian randomization results table",
+          "SHBG arthritis effect estimate confidence interval",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover causal direction (Query 1), absence of association (Query 2), table structure for results (Query 3), and numerical estimate with uncertainty (Query 4). Each targets distinct evidence dimensions without overlapping terminology.",
+        "search_dimensions": [
+          "effect estimate with confidence interval",
+          "association significance status",
+          "results table structure"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Primary findings appear in descriptive text (narrative) and results table. Narrative budget covers contextual descriptions of effect direction and significance; table budget targets numerical estimates. Figures unlikely to contain core MR results."
+        }
+      }
+    },
+    "queries": [
+      "MR analysis found",
+      "MR analysis showed",
+      "MR analysis revealed",
+      "MR results",
+      "findings",
+      "findings participants",
+      "causal effect estimate SHBG arthritis",
+      "no significant association SHBG arthritis"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Primary findings appear in descriptive text (narrative) and results table. Narrative budget covers contextual descriptions of effect direction and significance; table budget targets numerical estimates. Figures unlikely to contain core MR results."
+    }
+  }
+}

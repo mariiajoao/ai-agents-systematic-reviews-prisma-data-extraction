@@ -1,0 +1,71 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "FinnGen",
+          "CHARGE",
+          "GIANT",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover the most common biobank names (UK Biobank, FinnGen) and consortium acronyms (CHARGE, GIANT) explicitly used in MR literature. Each query targets a distinct evidence dimension: biobanks (2 queries) and consortia (2 queries), avoiding redundant phrasing like 'the' or 'consortium' to mirror compact verbatim usage.",
+        "search_dimensions": [
+          "biobank names",
+          "consortium acronyms"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohorts are typically named in methods narrative (7 chunks) and listed in tables (4 chunks). Figures rarely contain cohort names; metadata is irrelevant per source safety rules."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "biobank",
+          "dataset",
+          "consortium",
+          "population",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover distinct evidence dimensions for cohort references using common scientific alternatives to 'cohort' (biobank, dataset, consortium, population). Each term targets different terminology patterns in epidemiological literature while avoiding lexical repetition of 'cohort' to capture paraphrased descriptions of data sources.",
+        "search_dimensions": [
+          "biobank datasets",
+          "dataset references",
+          "consortium names",
+          "population cohorts"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires comprehensive text coverage (narrative) for methods descriptions and table checks for structured data source listings. Figures rarely contain cohort names; moderate narrative budget ensures context around dataset mentions without over-retrieval."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "FinnGen",
+      "CHARGE",
+      "GIANT",
+      "cohort",
+      "cohort participants",
+      "biobank",
+      "dataset"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires comprehensive text coverage (narrative) for methods descriptions and table checks for structured data source listings. Figures rarely contain cohort names; moderate narrative budget ensures context around dataset mentions without over-retrieval."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover core verbatim phrases for age reporting: range specification, mean/median statistics, and table header format. Complementary as they target distinct reporting conventions without overlap.",
+        "search_dimensions": [
+          "age value",
+          "population context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age typically appears in narrative text (methods/results) and participant tables; figures unlikely to contain age data. Budget prioritizes text for range/summary stats and tables for structured data."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "aged",
+          "years old",
+          "mean years",
+          "median years",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover semantic alternatives to 'age' in participant description: 'aged' (e.g., 'participants aged 40-70'), 'years old' (e.g., '55 years old'), and statistical phrasings 'mean years'/'median years' (e.g., 'mean 55 years') to capture reported values without direct lexical terms. Avoids Planner A's literal approach while targeting contextually relevant phrasing.",
+        "search_dimensions": [
+          "participant age description via 'aged' construction",
+          "participant age description via 'years old' construction",
+          "mean age statistic in years",
+          "median age statistic in years"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in methods/results narratives (7 chunks) and may appear in tables (4 chunks). Figures are unlikely to contain age statistics. Budget prioritizes narrative coverage for contextual phrasing and table checks for structured statistics."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "median age",
+      "age (years)",
+      "age",
+      "age participants",
+      "aged",
+      "years old"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age is typically reported in methods/results narratives (7 chunks) and may appear in tables (4 chunks). Figures are unlikely to contain age statistics. Budget prioritizes narrative coverage for contextual phrasing and table checks for structured statistics."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "2018",
+          "journal citation year",
+          "online publication year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The queries target the explicit mention of the publication year in the document context, including both the journal citation year and the online publication year as specified in the normalisation rules. The queries are designed to capture the exact years mentioned in the document.",
+        "search_dimensions": [
+          "publication year",
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The evidence budget focuses on narrative chunks to capture the publication year mentioned in the text and table chunks to ensure any tabular data containing the year is also considered. Figure chunks are not relevant for this field."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "What is the date of initial online publication for this article?",
+          "When was this study first made available to the public?",
+          "In what year was this research article released for citation?",
+          "What is the temporal context of this publication's first appearance?",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "These queries explore different aspects of publication timing and alternative phrasing for the release date, ensuring comprehensive coverage of potential semantic variations and contextual clues.",
+        "search_dimensions": [
+          "Publication timing",
+          "Online release date",
+          "Citation availability",
+          "Temporal context of publication"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Prioritize narrative chunks for publication date information, with additional table chunks to cover potential data-driven evidence. Figures are unlikely to contain relevant information."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "2018",
+      "journal citation year",
+      "online publication year",
+      "year",
+      "year participants",
+      "What is the date of initial online publication for this article?",
+      "When was this study first made available to the public?"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Prioritize narrative chunks for publication date information, with additional table chunks to cover potential data-driven evidence. Figures are unlikely to contain relevant information."
+    }
+  }
+}

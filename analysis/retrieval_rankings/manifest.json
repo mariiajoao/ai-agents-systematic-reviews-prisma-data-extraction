@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "created_date": "2026-12-20",
+  "operation": "Selected structural export of six saved retrieval rankings; no new retrieval, inference, assessment or change of grade.",
+  "assessment": {
+    "path": "assessments/supplementary/AVALIACAO_RECUPERACAO_6_ARTIGOS.csv",
+    "sha256": "d6909d471f34de2075a0642ca6fed13ba12e5cadd61feb3a19aee9d678b585eb",
+    "delimiter": ";",
+    "rows": 324,
+    "case_key_fields": [
+      "article",
+      "field",
+      "agent",
+      "mode"
+    ],
+    "case_id_field": "case_id",
+    "grade_field": "coverage_1_0.5_0_or_not_reported"
+  },
+  "totals": {
+    "source_files": 6,
+    "assessment_cases": 324,
+    "seed_records": 3847,
+    "evidence_window_records": 7431,
+    "generated_fallback_identifiers": 0
+  },
+  "case_index": {
+    "path": "analysis/retrieval_rankings/case_index.csv",
+    "published_sha256": "8a857e76a8827d103e6e43b8341a8dada61bd372becae4cd4dc036efa3847f9f",
+    "rows": 324,
+    "grade_field": "coverage_1_0.5_0_or_not_reported",
+    "grade_note": "The coverage column is copied from the canonical assessment for joining only; it is not a new rating."
+  },
+  "included_source_fields": [
+    "agent",
+    "chunk_id",
+    "document_id",
+    "evidence_window",
+    "field_name",
+    "lexical_reserve",
+    "location",
+    "mode",
+    "rank",
+    "retrieval_score",
+    "score"
+  ],
+  "included_seed_identity_fields": [
+    "document_id",
+    "field_name",
+    "agent",
+    "mode",
+    "rank",
+    "chunk_id"
+  ],
+  "included_score_fields": [
+    "score",
+    "retrieval_score",
+    "lexical_reserve"
+  ],
+  "included_location_fields": [
+    "char_count",
+    "chunk_index",
+    "confidence",
+    "content_type",
+    "detector",
+    "fig_id",
+    "figure_number",
+    "fragment_end",
+    "fragment_index",
+    "fragment_start",
+    "needs_vlm",
+    "num_tokens",
+    "page",
+    "paper_id",
+    "parent_chunk_id",
+    "section",
+    "source_file",
+    "sub_chunk",
+    "table_column",
+    "table_column_index",
+    "table_granularity",
+    "table_id",
+    "table_row",
+    "table_row_index",
+    "table_section",
+    "total_sub_chunks",
+    "transcription_suspect",
+    "word_count"
+  ],
+  "included_evidence_window_fields": [
+    "id",
+    "location"
+  ],
+  "omitted_source_fields": [
+    "/text",
+    "/evidence_window/*/text",
+    "/location/table_headers",
+    "/location/table_notes",
+    "/evidence_window/*/location/table_headers",
+    "/evidence_window/*/location/table_notes"
+  ],
+  "omission_reason": "Chunk/article text and table-header/note content are not redistributed. No images are included.",
+  "added_fields": [
+    "case_id",
+    "original_line_number",
+    "original_record_sha256",
+    "text_sha256",
+    "text_characters",
+    "text_bytes",
+    "text_omitted",
+    "table_headers_sha256",
+    "table_headers_value_type",
+    "table_notes_sha256",
+    "table_notes_value_type"
+  ],
+  "hash_definitions": {
+    "source_sha256": "SHA256 of exact original rankings.jsonl bytes; matches rankings_sha256 in the canonical assessment.",
+    "original_record_sha256": "SHA256 of the exact source line bytes, including its original newline if present.",
+    "text_sha256": "SHA256 of the original decoded text encoded as UTF-8, without whitespace, case or Unicode normalization.",
+    "omitted_location_sha256": "SHA256 of the omitted value serialized as UTF-8 JSON with ensure_ascii=False, sort_keys=True, separators=(comma,colon), allow_nan=False."
+  },
+  "preservation_rules": [
+    "Original source row order is retained in each exported JSONL.",
+    "Evidence-window item order and identifiers are retained, including any repeated seed/neighbour references.",
+    "Ranks, scores, lexical-reserve flags, locations and identifiers are copied without recomputation.",
+    "No query score, missing evidence, grade or ancestry judgement is inferred.",
+    "All source seed_count values match the exported case counts."
+  ],
+  "omitted_location_occurrences": {
+    "table_notes": 555,
+    "table_headers": 555
+  },
+  "exports": [
+    {
+      "article": "18",
+      "source": "source://thesis/testes_adicionais/recuperacao_ampliada_2026-10-27/recebido/retrieval_adicional_18_24_26/evaluation_workspace/sample_18/retrieval_comparison_k12/rankings.jsonl",
+      "source_sha256": "f7487cf57c420916c6fbdcea5575e4d10a8d0a4a69164ad9423011b6ac17a465",
+      "source_bytes": 2851748,
+      "canonical_rankings_paths": [
+        "source://thesis/testes_adicionais/recuperacao_ampliada_2026-10-27/recebido/retrieval_adicional_18_24_26/evaluation_workspace/sample_18/retrieval_comparison_k12/rankings.jsonl"
+      ],
+      "path": "analysis/retrieval_rankings/sample_18.rankings.jsonl",
+      "published_sha256": "213613cda8c1c75805ae918b9e10ad3dbd3dd8a10cd56e6e87f094bdc93ddc47",
+      "published_bytes": 775296,
+      "assessment_cases": 54,
+      "seed_records": 646,
+      "evidence_window_records": 696,
+      "case_key_fields": [
+        "article/document_id",
+        "field/field_name",
+        "agent",
+        "mode"
+      ]
+    },
+    {
+      "article": "19",
+      "source": "source://thesis/rascunhos/pacotes/retrieval_portatil/evaluation_workspace/sample_19/retrieval_comparison_k12/rankings.jsonl",
+      "source_sha256": "1941db03e3f9437d6138c4fec32f95eb3de751b446e3be69dce51dfdd796cf4d",
+      "source_bytes": 2435995,
+      "canonical_rankings_paths": [
+        "evaluation_workspace/sample_19/retrieval_comparison_k12/rankings.jsonl"
+      ],
+      "path": "analysis/retrieval_rankings/sample_19.rankings.jsonl",
+      "published_sha256": "29e94dfcc67adfdf1f1b9c698f417172fbab867317343d13e10cbcc5924f91bf",
+      "published_bytes": 761992,
+      "assessment_cases": 54,
+      "seed_records": 619,
+      "evidence_window_records": 802,
+      "case_key_fields": [
+        "article/document_id",
+        "field/field_name",
+        "agent",
+        "mode"
+      ]
+    },
+    {
+      "article": "22",
+      "source": "source://thesis/rascunhos/pacotes/retrieval_portatil/evaluation_workspace/sample_22/retrieval_comparison_k12/rankings.jsonl",
+      "source_sha256": "35e7919a16050d50256113942d6cf16414bb7393480e3c337799a37351f21d90",
+      "source_bytes": 3056847,
+      "canonical_rankings_paths": [
+        "evaluation_workspace/sample_22/retrieval_comparison_k12/rankings.jsonl"
+      ],
+      "path": "analysis/retrieval_rankings/sample_22.rankings.jsonl",
+      "published_sha256": "95b0014ab41c8d8ef654885469d550f080d2a733a68adfab095097e673386c85",
+      "published_bytes": 1059778,
+      "assessment_cases": 54,
+      "seed_records": 648,
+      "evidence_window_records": 1438,
+      "case_key_fields": [
+        "article/document_id",
+        "field/field_name",
+        "agent",
+        "mode"
+      ]
+    },
+    {
+      "article": "24",
+      "source": "source://thesis/testes_adicionais/recuperacao_ampliada_2026-10-27/recebido/retrieval_adicional_18_24_26/evaluation_workspace/sample_24/retrieval_comparison_k12/rankings.jsonl",
+      "source_sha256": "c3fce9b728c8744e86d0b15c1f312b1474f98f6d2894faeff48b13b2856fe2a2",
+      "source_bytes": 2386538,
+      "canonical_rankings_paths": [
+        "source://thesis/testes_adicionais/recuperacao_ampliada_2026-10-27/recebido/retrieval_adicional_18_24_26/evaluation_workspace/sample_24/retrieval_comparison_k12/rankings.jsonl"
+      ],
+      "path": "analysis/retrieval_rankings/sample_24.rankings.jsonl",
+      "published_sha256": "8d2ec2793470f608f417542d445aa61b20739d23e983e4656dd9aff4f3e86c6b",
+      "published_bytes": 1235742,
+      "assessment_cases": 54,
+      "seed_records": 638,
+      "evidence_window_records": 1806,
+      "case_key_fields": [
+        "article/document_id",
+        "field/field_name",
+        "agent",
+        "mode"
+      ]
+    },
+    {
+      "article": "26",
+      "source": "source://thesis/testes_adicionais/recuperacao_ampliada_2026-10-27/recebido/retrieval_adicional_18_24_26/evaluation_workspace/sample_26/retrieval_comparison_k12/rankings.jsonl",
+      "source_sha256": "f40c45ef85d315d1ac74aa3e0f050ec98a8c50fc59fd407bd1ef700043f99b07",
+      "source_bytes": 3528440,
+      "canonical_rankings_paths": [
+        "source://thesis/testes_adicionais/recuperacao_ampliada_2026-10-27/recebido/retrieval_adicional_18_24_26/evaluation_workspace/sample_26/retrieval_comparison_k12/rankings.jsonl"
+      ],
+      "path": "analysis/retrieval_rankings/sample_26.rankings.jsonl",
+      "published_sha256": "0ea9c8618724acd8849fd195e90942af3e42df32f8a45810d67f14d016ebf3c4",
+      "published_bytes": 1359825,
+      "assessment_cases": 54,
+      "seed_records": 648,
+      "evidence_window_records": 1885,
+      "case_key_fields": [
+        "article/document_id",
+        "field/field_name",
+        "agent",
+        "mode"
+      ]
+    },
+    {
+      "article": "35",
+      "source": "source://thesis/rascunhos/pacotes/retrieval_portatil/evaluation_workspace/sample_35/retrieval_comparison_k12/rankings.jsonl",
+      "source_sha256": "14f84232ce20fad68d0747f608904217d887e26fa0a4d76953305e5a0ebc3e13",
+      "source_bytes": 3059421,
+      "canonical_rankings_paths": [
+        "evaluation_workspace/sample_35/retrieval_comparison_k12/rankings.jsonl"
+      ],
+      "path": "analysis/retrieval_rankings/sample_35.rankings.jsonl",
+      "published_sha256": "1ad5c9e8d4d37f0ecc8bc66a62ec806a4c2effb4eafe306799b5428c013427be",
+      "published_bytes": 806446,
+      "assessment_cases": 54,
+      "seed_records": 648,
+      "evidence_window_records": 804,
+      "case_key_fields": [
+        "article/document_id",
+        "field/field_name",
+        "agent",
+        "mode"
+      ]
+    }
+  ]
+}

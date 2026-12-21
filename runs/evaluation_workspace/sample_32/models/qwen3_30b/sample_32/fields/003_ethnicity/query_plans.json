@@ -1,0 +1,71 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "ethnicity",
+          "ancestry",
+          "ethnic group",
+          "ethnic background",
+          "ethnicity participants",
+          "ethnicity population"
+        ],
+        "query_rationale": "Queries cover direct terminology (ethnicity, ancestry) and common phrase variants (ethnic group, ethnic background) used verbatim in biomedical literature to report population characteristics, ensuring lexical coverage without semantic assumptions.",
+        "search_dimensions": [
+          "ethnicity terminology",
+          "ancestry terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in methods narrative and population tables; moderate budget prioritizes text-based evidence over figures where population descriptors rarely appear."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "population ancestry",
+          "ethnic group",
+          "race descriptor",
+          "descent origin",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries target distinct semantic variants: 'population ancestry' (direct genetic study synonym), 'ethnic group' (common population categorization phrase), 'race descriptor' (historical terminology in genetic literature), and 'descent origin' (frequent contextual phrasing for population background). Each avoids literal terminology while covering likely scientific paraphrases used in methods sections.",
+        "search_dimensions": [
+          "population ancestry descriptor",
+          "ethnic group categorization",
+          "race terminology usage",
+          "descent origin phrasing"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Population characteristics typically appear in methods text (7 narrative chunks) and may be tabulated (4 table chunks); figures rarely contain ethnicity descriptors. Budget prioritizes text where population descriptions are most commonly reported."
+        }
+      }
+    },
+    "queries": [
+      "ethnicity",
+      "ancestry",
+      "ethnic group",
+      "ethnic background",
+      "ethnicity participants",
+      "ethnicity population",
+      "population ancestry",
+      "race descriptor"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Population characteristics typically appear in methods text (7 narrative chunks) and may be tabulated (4 table chunks); figures rarely contain ethnicity descriptors. Budget prioritizes text where population descriptions are most commonly reported."
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "sample size participants",
+          "sample size population",
+          "sample size cohort",
+          "sample size results",
+          "numbers participants"
+        ],
+        "query_rationale": "LLM-generated diversified search plan.",
+        "search_dimensions": [],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Balanced evidence budget with structured evidence available when present."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "number of participants in the Mendelian randomization analysis",
+          "total cohort size for the smoking exposure and osteoarthritis outcome",
+          "sample size of cases and controls reported in the MR study",
+          "participant count for exposure and outcome groups in the causal analysis",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "The first query targets explicit participant counts in the narrative; the second seeks cohort totals that may be reported in tables; the third focuses on case/control breakdowns often listed separately; the fourth captures any mention of exposure/outcome group sizes that could be phrased differently.",
+        "search_dimensions": [
+          "participant count",
+          "cohort size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of multiple paragraphs that may describe sample sizes, while four table chunks provide sufficient depth to capture any tabulated participant numbers. No figure chunks are needed as sample size is rarely illustrated graphically."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "sample size participants",
+      "sample size population",
+      "sample size cohort",
+      "sample size results",
+      "numbers participants",
+      "number of participants in the Mendelian randomization analysis",
+      "total cohort size for the smoking exposure and osteoarthritis outcome"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of multiple paragraphs that may describe sample sizes, while four table chunks provide sufficient depth to capture any tabulated participant numbers. No figure chunks are needed as sample size is rarely illustrated graphically."
+    }
+  }
+}

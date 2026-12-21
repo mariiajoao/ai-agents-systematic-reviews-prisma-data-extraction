@@ -1,0 +1,71 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "age:",
+          "participants aged",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover core verbatim phrases for age reporting: 'age range' (for range descriptions), 'mean age' (for summary statistics), 'age: ' (colon-delimited format), and 'participants aged' (common participant description phrasing). Each targets distinct lexical patterns without assuming numerical values.",
+        "search_dimensions": [
+          "age range reporting",
+          "mean age summary",
+          "colon-delimited age format",
+          "participant age description"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Prioritize narrative sections (methods/results) where age is typically described textually and tables containing participant demographics; figures unlikely to report age data directly."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank participant age range",
+          "cohort baseline age distribution",
+          "mean age of study population",
+          "age strata in MR analyses",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover distinct reporting formats: 1) explicit range description with UK Biobank context, 2) cohort-level age distribution (avoiding 'mean' lexical repetition), 3) population-centric summary statistic phrasing, 4) age grouping terminology common in epidemiological studies. All leverage UK Biobank as contextual anchor without assuming fixed terminology.",
+        "search_dimensions": [
+          "age range reporting",
+          "population age summary statistics"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age may appear in methods narrative (7 chunks for multi-section coverage) and demographic tables (4 chunks for potential age columns across supplementary tables). Budget accounts for UK Biobank's standard reporting patterns without over-retrieval."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "age:",
+      "participants aged",
+      "age",
+      "age participants",
+      "UK Biobank participant age range",
+      "cohort baseline age distribution"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age may appear in methods narrative (7 chunks for multi-section coverage) and demographic tables (4 chunks for potential age columns across supplementary tables). Budget accounts for UK Biobank's standard reporting patterns without over-retrieval."
+    }
+  }
+}

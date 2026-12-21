@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2021",
+          "(2021)",
+          "2021.",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "Queries cover bare year string (2021), journal citation format ( (2021)), and DOI format (2021.) to capture publication year from primary source (journal citation) and fallback source (DOI) without assuming context.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in title/header (narrative) and DOI (narrative). Moderate narrative budget covers title block and header. Tables may contain citation metadata but are low-priority. Figures irrelevant for year."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "(20",
+          "doi:20",
+          "journal citation year",
+          "online publication date",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target journal citation pattern (parenthesized year after volume), DOI identifier structure, and semantic equivalents of publication year concepts to cover bibliographic metadata and fallback sources without relying on literal year strings.",
+        "search_dimensions": [
+          "journal citation volume-year format",
+          "DOI identifier year component",
+          "bibliographic metadata terminology",
+          "online publication context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Primary year source (journal citation) resides in narrative header; DOI and metadata require minimal table/figure scanning. Budget prioritizes narrative for core evidence with table fallback for metadata."
+        }
+      }
+    },
+    "queries": [
+      "2021",
+      "(2021)",
+      "2021.",
+      "year",
+      "year participants",
+      "year population",
+      "(20",
+      "doi:20"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Primary year source (journal citation) resides in narrative header; DOI and metadata require minimal table/figure scanning. Budget prioritizes narrative for core evidence with table fallback for metadata."
+    }
+  }
+}

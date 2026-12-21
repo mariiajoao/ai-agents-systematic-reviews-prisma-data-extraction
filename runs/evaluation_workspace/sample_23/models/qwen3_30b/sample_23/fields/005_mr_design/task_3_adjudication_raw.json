@@ -1,0 +1,70 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "mr_design",
+      "status": "found",
+      "selected_source": "A",
+      "selected_candidate_rank": 3,
+      "final_value": "2-sample, 1-sample",
+      "verbatim": "Our primary MR method was the 2-sample inverse-variance weighting... When the exposure parameter was available (for BMI, type 2 diabetes, and systolic BP), we also performed 1-sample MR methods.",
+      "confidence": 0.9,
+      "completeness_confidence": 0.9,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The document explicitly states both the primary 2-sample method and the additional 1-sample method for specific exposures (BMI, type 2 diabetes, systolic BP) in the 'SUBJECTS AND METHODS' section. This directly satisfies the field definition requiring all reported designs. Specialist A's materialized answer correctly identifies both methods, while Specialist B's fallback incorrectly omits the 1-sample method. The evidence is direct, specific to the target study, and fully supports the complete answer.",
+      "selection_reasoning": "The document explicitly states: 'Our primary MR method was the 2-sample inverse-variance weighting... When the exposure parameter was available (for BMI, type 2 diabetes, and systolic BP), we also performed 1-sample MR methods.' This directly supports '2-sample, 1-sample' as the complete answer. Specialist A's materialized answer (rank 3) correctly identifies both methods, while Specialist B's fallback (rank 1) only states '2-sample' and omits the 1-sample method. The evidence is direct, specific to the target study, and fully supports the complete answer. Specialist B's materialized answer also correctly states '2-sample, 1-sample' but Specialist A's materialized answer is the first to provide the complete answer. The field definition requires including all reported designs, and the document explicitly reports both methods.",
+      "answer_validation": {
+        "field_fit": "The answer directly matches the field definition asking for the MR design, including all reported designs.",
+        "scope_fit": "The evidence is from the 'SUBJECTS AND METHODS' section of the target study, not background work or other studies.",
+        "value_supported": "The document explicitly states both the primary 2-sample method and the additional 1-sample method for specific exposures.",
+        "coverage_complete": "The answer includes both reported designs (2-sample primary, 1-sample for specific exposures), fully covering the requested scope.",
+        "unresolved_conflict": false,
+        "issues": [],
+        "components": [
+          {
+            "value": "2-sample",
+            "source": "A",
+            "source_id": "materialised",
+            "candidate_rank": 3,
+            "original_candidate_rank": 3,
+            "context": "primary MR method",
+            "evidence_excerpt": "Our primary MR method was the 2-sample inverse-variance weighting",
+            "location": {
+              "page": 2,
+              "section": "SUBJECTS AND METHODS",
+              "source_file": "text.txt",
+              "chunk_index": 7,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          },
+          {
+            "value": "1-sample",
+            "source": "A",
+            "source_id": "materialised",
+            "candidate_rank": 3,
+            "original_candidate_rank": 3,
+            "context": "for specific exposures (BMI, type 2 diabetes, systolic BP)",
+            "evidence_excerpt": "When the exposure parameter was available (for BMI, type 2 diabetes, and systolic BP), we also performed 1-sample MR methods",
+            "location": {
+              "page": 2,
+              "section": "SUBJECTS AND METHODS",
+              "source_file": "text.txt",
+              "chunk_index": 7,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          }
+        ],
+        "assessment_target": "mr_design"
+      }
+    }
+  ]
+}

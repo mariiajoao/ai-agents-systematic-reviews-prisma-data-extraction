@@ -1,0 +1,422 @@
+{
+  "date": "2026-10-28",
+  "assessment": "Source-based grading during this thesis revision at the author's request; original primary grades preserved.",
+  "targets_retried": 15,
+  "articles_retried": 11,
+  "unaffected_checkpoint_hashes_verified": 84,
+  "retry_outcomes": {
+    "full_credit": 4,
+    "partial_credit": 1,
+    "incorrect": 1,
+    "failed": 9,
+    "returned": 6
+  },
+  "original_171": {
+    "returned": 156,
+    "full_credit": 144,
+    "partial_credit": 10,
+    "incorrect": 2,
+    "failed": 15
+  },
+  "combined_after_retry_171": {
+    "returned": 162,
+    "full_credit": 148,
+    "partial_credit": 11,
+    "incorrect": 3,
+    "failed": 9,
+    "answer_coverage_percent": 94.73684210526315,
+    "full_credit_task_coverage_percent": 86.54970760233918,
+    "full_credit_returned_percent": 91.35802469135803,
+    "mean_credit_returned": 0.9475308641975309
+  },
+  "conditions": {
+    "timeout_seconds": 3600,
+    "original_timeout_seconds": 1800,
+    "context_tokens": 16384,
+    "missing_result_guard_applied_in_memory": true,
+    "initial_context_diagnostic_skipped": true,
+    "same_conditions_ablation": false
+  },
+  "historical_assessment_sha256": "296e410f1a048ce15b5963d9d8ee249dfed0dd1c043a54856398502f4a44546b",
+  "manifest_sha256": "d713c648989d2a2af2245d57788ab34469bb2956ddcd39c6feb1d1f08125e05f",
+  "records": [
+    {
+      "article": "sample_17",
+      "field": "cohort",
+      "gold": "Malmo diet and cancer study, replicated UK Biobank",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A nova tentativa terminou por timeout numa chamada ao serviço local do modelo.",
+      "source_pdf_pages": "",
+      "retry_error": "Failed to connect to OpenAI API: Request timed out.",
+      "checkpoint": "runs/retry/sample_17/fields/004_cohort/field_final.json",
+      "checkpoint_sha256": "adb0a5fbde14a7142cf307b5c02f4404fa091011d691bf2f33f1addb472fe05f"
+    },
+    {
+      "article": "sample_17",
+      "field": "mr_design",
+      "gold": "Two sample. Sample size and cohort from exposure study.",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "found",
+      "retry_value": "two-sample",
+      "retry_source": "A",
+      "retry_grade": 1,
+      "assessment_reason": "A resposta two-sample coincide com o gold e é explicitamente suportada pela Tabela 2 (página física 6). A fonte também descreve outras análises na página 3; manteve-se a regra histórica de aceitar a correspondência ao gold, sem introduzir um critério novo apenas na retoma.",
+      "source_pdf_pages": "3;6",
+      "retry_error": null,
+      "checkpoint": "runs/retry/sample_17/fields/005_mr_design/field_final.json",
+      "checkpoint_sha256": "65246d8614dfb8cb7a3dbbdbfb18831d9d99464c494a12b336080f0dbcd7aa45"
+    },
+    {
+      "article": "sample_17",
+      "field": "genetic_instrument",
+      "gold": "185 lipid associated SNPs. 31 SNPs for BMI. Trait-specific polygenic risk scores for LDL, HDL, cholesterol, triglyceride, BMI, FPG and SBP.",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "found",
+      "retry_value": "polygenic risk score (52 SNPs for LDL, 41 for HDL, 26 for triglycerides, 31 for BMI, 15 for FPG, 29 for systolic BP)",
+      "retry_source": "fallback_A",
+      "retry_grade": 1,
+      "assessment_reason": "Nota revista para 1 por decisão explícita da autora em 29/10/2026. A resposta foi aceite pela descrição correta dos scores poligénicos específicos de cada característica e das respetivas contagens, incluindo 31 variantes para BMI. O valor devolvido permanece inalterado; não enumera separadamente os 185 SNPs associados a lípidos mencionados no gold. Esta revisão altera a aceitação da resposta, não o conteúdo do output.",
+      "source_pdf_pages": "2;3",
+      "retry_error": null,
+      "checkpoint": "runs/retry/sample_17/fields/006_genetic_instrument/field_final.json",
+      "checkpoint_sha256": "76f2accb38503bf08777ced2469e8c77fe9af2f56c65bd13547cca70c9500b3d",
+      "assessment_revisions": [
+        {
+          "date": "2026-10-29",
+          "decision_by": "thesis author",
+          "previous_grade": 0.5,
+          "new_grade": 1,
+          "previous_reason": "Os seis grupos de scores e contagens apresentados são suportados nas páginas 2–3. A resposta omite o conjunto de 185 SNPs lipídicos usado no UK Biobank e os instrumentos específicos de genes descritos na página 3 e incluídos no âmbito do campo. É informação correta mas incompleta, não um instrumento inventado.",
+          "reason": "Nota revista para 1 por decisão explícita da autora em 29/10/2026. A resposta foi aceite pela descrição correta dos scores poligénicos específicos de cada característica e das respetivas contagens, incluindo 31 variantes para BMI. O valor devolvido permanece inalterado; não enumera separadamente os 185 SNPs associados a lípidos mencionados no gold. Esta revisão altera a aceitação da resposta, não o conteúdo do output."
+        }
+      ]
+    },
+    {
+      "article": "sample_17",
+      "field": "findings",
+      "gold": "Causal role of higher LDL cholesterol level in lower risk of diagnosis and higher BMI gives higher risk of OA diagnosis.",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "found",
+      "retry_value": "Genetically predicted higher LDL cholesterol associated with lower OA risk (OR 0.83–0.87, 95% CI); genetically predicted higher BMI associated with higher OA risk (OR 1.65, 95% CI 1.14–2.41); no association for HDL, triglycerides, FPG, or systolic BP",
+      "retry_source": "fallback_A",
+      "retry_grade": 1,
+      "assessment_reason": "O resumo confirma a direção das associações de LDL e BMI, os ORs indicados e a ausência de associações para HDL, triglicéridos, FPG e pressão sistólica. A síntese preserva os achados principais aceites pela referência.",
+      "source_pdf_pages": "1",
+      "retry_error": null,
+      "checkpoint": "runs/retry/sample_17/fields/009_findings/field_final.json",
+      "checkpoint_sha256": "e496a19d3b7d1aa97359da4800d3b55b53b70edc75ad8dc9995e41c7760976da"
+    },
+    {
+      "article": "sample_19",
+      "field": "age",
+      "gold": "43–75",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "'NoneType' object has no attribute 'completeness_confidence'",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A resolução não reteve uma idade nem uma prova validada de ausência. Os resultados do deep scan não disponibilizaram decisões estruturadas aceites; o estado failed foi preservado, sem converter ausência não verificada em not_reported.",
+      "source_pdf_pages": "",
+      "retry_error": "Deterministic adjudication selected from materialised specialist outputs, then explicit fallback outputs when the materialised outputs were unavailable.",
+      "checkpoint": "runs/retry/sample_19/fields/002_age/field_final.json",
+      "checkpoint_sha256": "f7a09b1563a3a1da22b65601f33a8cf48629088c21bddcfc220c84bf6a279b86",
+      "deep_scan_diagnostics": {
+        "fallback_A": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 6,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        },
+        "fallback_B": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 6,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        }
+      }
+    },
+    {
+      "article": "sample_23",
+      "field": "ethnicity",
+      "gold": "European",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "found",
+      "retry_value": "white European descent",
+      "retry_source": "tie",
+      "retry_grade": 1,
+      "assessment_reason": "White European descent é suportado explicitamente na descrição dos 384,838 participantes e é semanticamente equivalente à referência European.",
+      "source_pdf_pages": "2",
+      "retry_error": null,
+      "checkpoint": "runs/retry/sample_23/fields/003_ethnicity/field_final.json",
+      "checkpoint_sha256": "420aad7ed7b49045a5b6c30e9448752720e5660e5b7ed6074c875bfbb78bef07"
+    },
+    {
+      "article": "sample_24",
+      "field": "age",
+      "gold": "40–69",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "'NoneType' object has no attribute 'completeness_confidence'",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A resolução não reteve uma idade nem uma prova validada de ausência. Os resultados do deep scan não disponibilizaram decisões estruturadas aceites; o estado failed foi preservado, sem converter ausência não verificada em not_reported.",
+      "source_pdf_pages": "",
+      "retry_error": "Deterministic adjudication selected from materialised specialist outputs, then explicit fallback outputs when the materialised outputs were unavailable.",
+      "checkpoint": "runs/retry/sample_24/fields/002_age/field_final.json",
+      "checkpoint_sha256": "f7a09b1563a3a1da22b65601f33a8cf48629088c21bddcfc220c84bf6a279b86",
+      "deep_scan_diagnostics": {
+        "fallback_A": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 10,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        },
+        "fallback_B": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 10,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        }
+      }
+    },
+    {
+      "article": "sample_30",
+      "field": "findings",
+      "gold": "Decreased risk of osteoarthrosis with increased serum calcium.",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "inferred",
+      "retry_value": "Calcium-GS was associated with increased risk of urinary calculus (OR 3.5, 95%CI 1.3–9.2), renal colic (OR 9.1, 95%CI 2.5–33.5), and allergy/adverse effect of penicillin (OR 2.2, 95%CI 1.5–3.3), all with P ≤ 6.2E-05",
+      "retry_source": "VLM",
+      "retry_grade": 0.5,
+      "assessment_reason": "Os três resultados e estimativas são suportados nas páginas 1 e 3. A resposta não inclui o menor risco de osteoartrose destacado pelo gold e a replicação secundária, apresentada nas páginas 3–4. A resposta recebe crédito parcial pela informação correta com cobertura incompleta dos achados relevantes.",
+      "source_pdf_pages": "1;3;4",
+      "retry_error": null,
+      "checkpoint": "runs/retry/sample_30/fields/009_findings/field_final.json",
+      "checkpoint_sha256": "c310b614951cc667a5b36c8afed12a16bc9d55808987a2d17889f6a8f20d3523"
+    },
+    {
+      "article": "sample_31",
+      "field": "age",
+      "gold": "20–90",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "'NoneType' object has no attribute 'completeness_confidence'",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A resolução não reteve uma idade nem uma prova validada de ausência. Os resultados do deep scan não disponibilizaram decisões estruturadas aceites; o estado failed foi preservado, sem converter ausência não verificada em not_reported.",
+      "source_pdf_pages": "",
+      "retry_error": "Deterministic adjudication selected from materialised specialist outputs, then explicit fallback outputs when the materialised outputs were unavailable.",
+      "checkpoint": "runs/retry/sample_31/fields/002_age/field_final.json",
+      "checkpoint_sha256": "f7a09b1563a3a1da22b65601f33a8cf48629088c21bddcfc220c84bf6a279b86",
+      "deep_scan_diagnostics": {
+        "fallback_A": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 19,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        },
+        "fallback_B": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 19,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        }
+      }
+    },
+    {
+      "article": "sample_32",
+      "field": "age",
+      "gold": "43–75",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "'NoneType' object has no attribute 'completeness_confidence'",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A resolução não reteve uma idade nem uma prova validada de ausência. Os resultados do deep scan não disponibilizaram decisões estruturadas aceites; o estado failed foi preservado, sem converter ausência não verificada em not_reported.",
+      "source_pdf_pages": "",
+      "retry_error": "Deterministic adjudication selected from materialised specialist outputs, then explicit fallback outputs when the materialised outputs were unavailable.",
+      "checkpoint": "runs/retry/sample_32/fields/002_age/field_final.json",
+      "checkpoint_sha256": "f7a09b1563a3a1da22b65601f33a8cf48629088c21bddcfc220c84bf6a279b86",
+      "deep_scan_diagnostics": {
+        "fallback_A": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 6,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        },
+        "fallback_B": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 6,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        }
+      }
+    },
+    {
+      "article": "sample_33",
+      "field": "sample_size",
+      "gold": "N = 332,092",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Failed to connect to OpenAI API: Request timed out.",
+      "retry_status": "found",
+      "retry_value": "5332059",
+      "retry_source": "B",
+      "retry_grade": 0,
+      "assessment_reason": "O valor 5332059 não corresponde ao PDF. O resumo (página 1) refere 332,092 e a narrativa/Tabela 2 (página 5) refere 332,059; nenhuma fonte sustenta 5,332,059. A representação ingerida contém MR sub-population (N | 5332059), compatível com um erro de transcrição.",
+      "source_pdf_pages": "1;5",
+      "retry_error": null,
+      "checkpoint": "runs/retry/sample_33/fields/008_sample_size/field_final.json",
+      "checkpoint_sha256": "08567d9bb017cbdbd6c97987223b632f20aa16f9a8f623bd09db339cad0dc123"
+    },
+    {
+      "article": "sample_35",
+      "field": "sample_size",
+      "gold": "N = 452,264",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Invalid response from LLM call - None or empty.",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A nova tentativa terminou sem uma resposta utilizável do modelo (None ou vazia).",
+      "source_pdf_pages": "",
+      "retry_error": "Invalid response from LLM call - None or empty.",
+      "checkpoint": "runs/retry/sample_35/fields/008_sample_size/field_final.json",
+      "checkpoint_sha256": "292b0b255124caed57c268fa757034258fcd269c05a4935c3f6fe8b19edf82f3"
+    },
+    {
+      "article": "sample_35",
+      "field": "findings",
+      "gold": "Positive causal effect between childhood BMI and adult osteoarthritis, especially in knee and hip pain",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "Invalid response from LLM call - None or empty.",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A nova tentativa terminou por timeout numa chamada ao serviço local do modelo.",
+      "source_pdf_pages": "",
+      "retry_error": "Failed to connect to OpenAI API: Request timed out.",
+      "checkpoint": "runs/retry/sample_35/fields/009_findings/field_final.json",
+      "checkpoint_sha256": "3eb3abde89f983649ec0ab1880d6afbad1f5ce67191664122c67b3f345426d87"
+    },
+    {
+      "article": "sample_36",
+      "field": "age",
+      "gold": "40–69",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "'NoneType' object has no attribute 'completeness_confidence'",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A resolução não reteve uma idade nem uma prova validada de ausência. Os resultados do deep scan não disponibilizaram decisões estruturadas aceites; o estado failed foi preservado, sem converter ausência não verificada em not_reported.",
+      "source_pdf_pages": "",
+      "retry_error": "Deterministic adjudication selected from materialised specialist outputs, then explicit fallback outputs when the materialised outputs were unavailable.",
+      "checkpoint": "runs/retry/sample_36/fields/002_age/field_final.json",
+      "checkpoint_sha256": "f7a09b1563a3a1da22b65601f33a8cf48629088c21bddcfc220c84bf6a279b86",
+      "deep_scan_diagnostics": {
+        "fallback_A": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 6,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        },
+        "fallback_B": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 6,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        }
+      }
+    },
+    {
+      "article": "sample_37",
+      "field": "age",
+      "gold": "40–69",
+      "original_status": "failed",
+      "original_grade": null,
+      "original_error": "'NoneType' object has no attribute 'completeness_confidence'",
+      "retry_status": "failed",
+      "retry_value": null,
+      "retry_source": "none",
+      "retry_grade": null,
+      "assessment_reason": "A resolução não reteve uma idade nem uma prova validada de ausência. Os resultados do deep scan não disponibilizaram decisões estruturadas aceites; o estado failed foi preservado, sem converter ausência não verificada em not_reported.",
+      "source_pdf_pages": "",
+      "retry_error": "Deterministic adjudication selected from materialised specialist outputs, then explicit fallback outputs when the materialised outputs were unavailable.",
+      "checkpoint": "runs/retry/sample_37/fields/002_age/field_final.json",
+      "checkpoint_sha256": "f7a09b1563a3a1da22b65601f33a8cf48629088c21bddcfc220c84bf6a279b86",
+      "deep_scan_diagnostics": {
+        "fallback_A": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 9,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        },
+        "fallback_B": {
+          "deep_scan": true,
+          "verified_all_slices": false,
+          "slice_count": 9,
+          "valid_slice_count": 0,
+          "verified_absent_slice_count": 0,
+          "tables_covered": true
+        }
+      }
+    }
+  ],
+  "assessment_updated": "2026-10-29",
+  "published_assessment_sha256": "852ed389cbd0b6b9d1cc4ff9a287723ffefd7b60af02d20d5ffd36bca030529e",
+  "published_assessment_transformations": [
+    "Local paths normalised for the public package; initial-assessment labels clarified. Grades, field identities and scientific decisions unchanged."
+  ]
+}

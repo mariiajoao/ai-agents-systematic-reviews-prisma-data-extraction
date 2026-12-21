@@ -1,0 +1,621 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2018",
+          "Published online: 2018",
+          "doi:10.1007/s10067-018",
+          "2018 online",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The query '2018' directly retrieves the year token from the publication date. 'Published online: 2018' targets the exact phrase structure containing the year. 'doi:10.1007/s10067-018' matches the DOI's year representation (018) as a bibliographic identifier. '2018 online' captures the year in the online publication context, covering all verbatim year representations in the document context.",
+        "search_dimensions": [
+          "publication date",
+          "DOI year component",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The evidence budget follows schema defaults to ensure comprehensive coverage of document-level attributes, including bibliographic metadata and publication details, without over-allocating for a single token."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "copyright notice year",
+          "online publication timestamp",
+          "journal citation year",
+          "publication event year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "These queries target distinct contextual anchors for the publication year: copyright notice (standardized in academic metadata), online publication timestamp (technical event context), journal citation year (formal citation reference), and publication event year (broad temporal context). Each avoids literal terminology while covering evidence dimensions where the year might be embedded without explicit 'year' labeling.",
+        "search_dimensions": [
+          "Copyright metadata",
+          "Publication event timeline"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 0,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is consistently embedded in narrative metadata (e.g., copyright notices, online publication timestamps) rather than tables/figures. Narrative chunks cover abstract, metadata, and header/footer contexts where year appears. Zero table/figure chunks are allocated as these rarely contain publication year context in this schema."
+        }
+      }
+    },
+    "queries": [
+      "2018",
+      "Published online: 2018",
+      "doi:10.1007/s10067-018",
+      "2018 online",
+      "year",
+      "year participants",
+      "copyright notice year",
+      "online publication timestamp"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is consistently embedded in narrative metadata (e.g., copyright notices, online publication timestamps) rather than tables/figures. Narrative chunks cover abstract, metadata, and header/footer contexts where year appears. Zero table/figure chunks are allocated as these rarely contain publication year context in this schema."
+    }
+  },
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "Age",
+          "age:",
+          "age participants",
+          "age population"
+        ],
+        "query_rationale": "Queries cover core verbatim phrases: 'age range' for range reporting, 'mean age' for summary statistics, 'Age' for table headers (common in participant tables), and 'age:' for colon-delimited text formatting. All are compact, literal, and reflect standard medical reporting conventions without semantic assumptions.",
+        "search_dimensions": [
+          "Age range reporting",
+          "Mean age summary statistics",
+          "Age table header",
+          "Age colon-delimited text"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in methods narrative (7 chunks) and participant tables (4 chunks). Figures rarely contain demographic age data; budget prioritizes high-probability locations while avoiding over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "years of age participants",
+          "mean years participants",
+          "age range cohort",
+          "demographic age statistics",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries avoid literal 'age' by leveraging unit-based phrasing ('years of age'), statistical context ('mean years'), cohort-specific descriptors ('age range cohort'), and demographic framing ('demographic age statistics'). Each targets distinct evidence dimensions: unit-based reporting, statistical presentation, cohort characterization, and demographic categorization without assuming fixed terminology.",
+        "search_dimensions": [
+          "unit-based age reporting (years)",
+          "statistical presentation of age (mean/median)",
+          "cohort characterization (age range)",
+          "demographic context (age statistics)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in narrative methods sections (7 chunks) and baseline tables (4 chunks). Figures rarely contain age statistics. Budget prioritizes narrative for direct textual evidence and tables for structured demographic data."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "Age",
+      "age:",
+      "age participants",
+      "age population",
+      "years of age participants",
+      "mean years participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age is typically reported in narrative methods sections (7 chunks) and baseline tables (4 chunks). Figures rarely contain age statistics. Budget prioritizes narrative for direct textual evidence and tables for structured demographic data."
+    }
+  },
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "ethnicity",
+          "ancestry",
+          "ethnic group",
+          "ethnic background",
+          "ethnicity participants",
+          "ethnicity population"
+        ],
+        "query_rationale": "Queries cover direct terminology (ethnicity, ancestry) and common phrase variants (ethnic group, ethnic background) used verbatim in biomedical literature to report population characteristics, ensuring lexical coverage without semantic assumptions.",
+        "search_dimensions": [
+          "ethnicity terminology",
+          "ancestry terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in methods narrative and population tables; moderate budget prioritizes text-based evidence over figures where population descriptors rarely appear."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "population ancestry",
+          "ethnic group",
+          "race descriptor",
+          "descent origin",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries target distinct semantic variants: 'population ancestry' (direct genetic study synonym), 'ethnic group' (common population categorization phrase), 'race descriptor' (historical terminology in genetic literature), and 'descent origin' (frequent contextual phrasing for population background). Each avoids literal terminology while covering likely scientific paraphrases used in methods sections.",
+        "search_dimensions": [
+          "population ancestry descriptor",
+          "ethnic group categorization",
+          "race terminology usage",
+          "descent origin phrasing"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Population characteristics typically appear in methods text (7 narrative chunks) and may be tabulated (4 table chunks); figures rarely contain ethnicity descriptors. Budget prioritizes text where population descriptions are most commonly reported."
+        }
+      }
+    },
+    "queries": [
+      "ethnicity",
+      "ancestry",
+      "ethnic group",
+      "ethnic background",
+      "ethnicity participants",
+      "ethnicity population",
+      "population ancestry",
+      "race descriptor"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Population characteristics typically appear in methods text (7 narrative chunks) and may be tabulated (4 table chunks); figures rarely contain ethnicity descriptors. Budget prioritizes text where population descriptions are most commonly reported."
+    }
+  },
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "FinnGen",
+          "CHARGE",
+          "GIANT",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover the most common biobank names (UK Biobank, FinnGen) and consortium acronyms (CHARGE, GIANT) explicitly used in MR literature. Each query targets a distinct evidence dimension: biobanks (2 queries) and consortia (2 queries), avoiding redundant phrasing like 'the' or 'consortium' to mirror compact verbatim usage.",
+        "search_dimensions": [
+          "biobank names",
+          "consortium acronyms"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohorts are typically named in methods narrative (7 chunks) and listed in tables (4 chunks). Figures rarely contain cohort names; metadata is irrelevant per source safety rules."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "biobank",
+          "dataset",
+          "consortium",
+          "population",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover distinct evidence dimensions for cohort references using common scientific alternatives to 'cohort' (biobank, dataset, consortium, population). Each term targets different terminology patterns in epidemiological literature while avoiding lexical repetition of 'cohort' to capture paraphrased descriptions of data sources.",
+        "search_dimensions": [
+          "biobank datasets",
+          "dataset references",
+          "consortium names",
+          "population cohorts"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires comprehensive text coverage (narrative) for methods descriptions and table checks for structured data source listings. Figures rarely contain cohort names; moderate narrative budget ensures context around dataset mentions without over-retrieval."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "FinnGen",
+      "CHARGE",
+      "GIANT",
+      "cohort",
+      "cohort participants",
+      "biobank",
+      "dataset"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires comprehensive text coverage (narrative) for methods descriptions and table checks for structured data source listings. Figures rarely contain cohort names; moderate narrative budget ensures context around dataset mentions without over-retrieval."
+    }
+  },
+  "mr_design": {
+    "field_name": "mr_design",
+    "plans": {
+      "A": {
+        "field_name": "mr_design",
+        "agent_id": "A",
+        "queries": [
+          "two-sample",
+          "one-sample",
+          "multivariable",
+          "bidirectional",
+          "mr design",
+          "mr design participants"
+        ],
+        "query_rationale": "Queries cover all standard MR design types explicitly listed in the field description, ensuring coverage of observed 'two-sample' in abstract and other potential designs without assuming domain-specific substitutions. Each query targets verbatim terminology likely to appear in methods sections.",
+        "search_dimensions": [
+          "two-sample",
+          "one-sample",
+          "multivariable",
+          "bidirectional"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Design types are typically described in narrative methods sections (7 chunks) and may appear in study characteristic tables (4 chunks). Figures rarely contain design terminology, hence 0 figure chunks."
+        }
+      },
+      "B": {
+        "field_name": "mr_design",
+        "agent_id": "B",
+        "queries": [
+          "two independent cohorts",
+          "summary statistics from two different studies",
+          "two separate samples",
+          "mr design",
+          "mr design participants",
+          "mr design population"
+        ],
+        "query_rationale": "Queries use distinct scientific phrasings for two-sample MR design: independent cohorts (methodological context), summary statistics source (data structure), and separate samples (population description), avoiding lexical repetition of 'two-sample' while covering common alternative descriptions in MR literature.",
+        "search_dimensions": [
+          "methodological description of sample independence",
+          "data source specification for summary statistics",
+          "population sampling structure"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Design description typically appears in methods narrative (7 chunks). Minimal table allocation (4) covers potential methodological tables. Figures unlikely to contain design specifications."
+        }
+      }
+    },
+    "queries": [
+      "two-sample",
+      "one-sample",
+      "multivariable",
+      "bidirectional",
+      "mr design",
+      "mr design participants",
+      "two independent cohorts",
+      "summary statistics from two different studies"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Design description typically appears in methods narrative (7 chunks). Minimal table allocation (4) covers potential methodological tables. Figures unlikely to contain design specifications."
+    }
+  },
+  "genetic_instrument": {
+    "field_name": "genetic_instrument",
+    "plans": {
+      "A": {
+        "field_name": "genetic_instrument",
+        "agent_id": "A",
+        "queries": [
+          "genetic instruments",
+          "instrumental variables",
+          "rs",
+          "polygenic risk score",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "Queries cover direct terminology for instruments (genetic instruments, instrumental variables), variant identifiers (rs), and standard score description (polygenic risk score). Each targets distinct lexical patterns likely to appear verbatim in methods or tables.",
+        "search_dimensions": [
+          "genetic variant identifiers (e.g., rs numbers)",
+          "genetic score descriptions"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Genetic instruments are typically described in methods narrative (7 chunks) and listed in tables (4 chunks). Figures rarely contain instrument lists; budget prioritizes text-based evidence per field scope."
+        }
+      },
+      "B": {
+        "field_name": "genetic_instrument",
+        "agent_id": "B",
+        "queries": [
+          "instrumental variables coffee consumption",
+          "genetic markers MR analysis instruments",
+          "genetic variants coffee intake association",
+          "polygenic risk score coffee consumption",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "Queries use alternative MR terminology (instrumental variables), genetic variant synonyms (genetic markers, genetic variants), exposure synonym (coffee intake), and score-specific term (polygenic risk score) to capture instrument descriptions without lexical repetition. Each query targets distinct conceptual angles: standard MR terminology, marker-based description, association context, and score-based implementation.",
+        "search_dimensions": [
+          "instrumental variables terminology",
+          "genetic marker synonym context",
+          "exposure synonym association phrasing",
+          "score-based implementation description"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires comprehensive coverage of methods narrative (7 chunks) and potential SNP tables (4 chunks). Figures unlikely to contain instrument specifications; budget avoids over-allocating to unproductive sources."
+        }
+      }
+    },
+    "queries": [
+      "genetic instruments",
+      "instrumental variables",
+      "rs",
+      "polygenic risk score",
+      "genetic instrument",
+      "genetic instrument participants",
+      "instrumental variables coffee consumption",
+      "genetic markers MR analysis instruments"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires comprehensive coverage of methods narrative (7 chunks) and potential SNP tables (4 chunks). Figures unlikely to contain instrument specifications; budget avoids over-allocating to unproductive sources."
+    }
+  },
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "coffee consumption",
+          "coffee",
+          "exposure: coffee consumption",
+          "exposure variables",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Query 1 matches the abstract's exact terminology. Query 2 captures potential table abbreviations. Query 3 targets structured labeling in methods sections. Query 4 covers table headers listing exposure variables, ensuring all verbatim contexts are covered without semantic expansion.",
+        "search_dimensions": [
+          "exposure trait name",
+          "exposure variable labeling"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure names appear in narrative text (abstract/methods) and tables; figures unlikely to contain trait names. Narrative allocation prioritizes primary text where trait names are defined."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "coffee consumption OR coffee intake OR coffee drinking",
+          "table AND (variable OR trait OR factor OR phenotype)",
+          "independent variable OR predictor OR risk factor",
+          "exposure",
+          "exposure participants",
+          "exposure population"
+        ],
+        "query_rationale": "Query 1 captures the specific exposure term with common synonyms (e.g., 'intake' instead of 'consumption'). Query 2 targets table structures listing exposure variables using methodological synonyms. Query 3 identifies methodological descriptions of the exposure as a causal factor without using 'exposure' terminology.",
+        "search_dimensions": [
+          "specific exposure term with lexical variations",
+          "table structure for variable listings",
+          "methodological terminology for causal factors"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure is expected in narrative (methods/results) and tables; figures unlikely to contain variable listings. 7 narrative chunks cover full methods section, 4 table chunks accommodate potential multiple tables."
+        }
+      }
+    },
+    "queries": [
+      "coffee consumption",
+      "coffee",
+      "exposure: coffee consumption",
+      "exposure variables",
+      "exposure",
+      "exposure participants",
+      "coffee consumption OR coffee intake OR coffee drinking",
+      "table AND (variable OR trait OR factor OR phenotype)"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposure is expected in narrative (methods/results) and tables; figures unlikely to contain variable listings. 7 narrative chunks cover full methods section, 4 table chunks accommodate potential multiple tables."
+    }
+  },
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "exposure sample",
+          "outcome sample",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "Queries target literal terminology: 'sample size' for direct labeling, 'n =' for common statistical notation, and 'exposure sample'/'outcome sample' for dimension-specific labels per normalisation rules. Avoids redundant terms like 'cohort' or 'replication' to prevent irrelevant matches.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size typically appears in text descriptions and tables; figures rarely contain explicit numerical sample size labels. Budget prioritizes text (7) and tables (4) over figures (0) based on standard MR reporting patterns."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "coffee consumption cohort size",
+          "osteoarthritis number of subjects",
+          "exposure cohort size",
+          "outcome cohort number",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries 1-2 target disease-specific contexts (coffee consumption/osteoarthritis) using epidemiological synonyms for sample size. Queries 3-4 use standard MR methodology terms ('exposure cohort', 'outcome cohort') to capture methodological context without lexical repetition. All queries avoid 'sample size' while covering exposure/outcome dimensions through distinct conceptual angles.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample sizes typically appear in methods narrative (7 chunks) and tables (4 chunks). Figures rarely contain raw participant counts in MR studies. Budget avoids over-retrieval of SNP-related metrics by focusing on disease/methodology contexts."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "exposure sample",
+      "outcome sample",
+      "sample size participants",
+      "sample size population",
+      "coffee consumption cohort size",
+      "osteoarthritis number of subjects"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample sizes typically appear in methods narrative (7 chunks) and tables (4 chunks). Figures rarely contain raw participant counts in MR studies. Budget avoids over-retrieval of SNP-related metrics by focusing on disease/methodology contexts."
+    }
+  },
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "MR findings",
+          "Mendelian randomization findings",
+          "causal association",
+          "95% CI",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover primary terminology for findings section (MR/Mendelian randomization), causal context from abstract, and confidence interval notation as key indicator of uncertainty reporting required by field description.",
+        "search_dimensions": [
+          "Section titles for MR findings",
+          "Causal association context",
+          "Confidence interval notation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Findings typically reported in narrative text (7 chunks) for descriptive statements and tables (4 chunks) for effect estimates with confidence intervals; figures unlikely to contain primary numerical findings per standard MR reporting."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "effect size caffeine intake degenerative joint disease",
+          "causal link daily coffee consumption osteoarthritic condition",
+          "no significant association coffee drinking joint degeneration",
+          "confidence interval habitual caffeine exposure OA risk",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover quantitative effect (1), causal relationship phrasing (2), absence of effect (3), and uncertainty metrics (4) using semantic alternatives: 'caffeine intake' for coffee consumption, 'degenerative joint disease' and 'osteoarthritic condition' for osteoarthritis, and 'joint degeneration' as contextual synonym. Avoids literal terms while targeting distinct evidence dimensions.",
+        "search_dimensions": [
+          "quantitative effect estimate with direction",
+          "statistical significance and uncertainty metrics"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Primary findings likely in results narrative (7 chunks) and summary tables (4 chunks). No figures expected for standard MR analysis. Budget prioritizes narrative for contextual interpretation of effect direction and uncertainty."
+        }
+      }
+    },
+    "queries": [
+      "MR findings",
+      "Mendelian randomization findings",
+      "causal association",
+      "95% CI",
+      "findings",
+      "findings participants",
+      "effect size caffeine intake degenerative joint disease",
+      "causal link daily coffee consumption osteoarthritic condition"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Primary findings likely in results narrative (7 chunks) and summary tables (4 chunks). No figures expected for standard MR analysis. Budget prioritizes narrative for contextual interpretation of effect direction and uncertainty."
+    }
+  }
+}

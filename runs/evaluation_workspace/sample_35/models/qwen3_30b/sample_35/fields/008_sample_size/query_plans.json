@@ -1,0 +1,72 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "cases and controls",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "These queries cover all evidence dimensions required by normalisation rules: exposure, outcome, replication, and cases/controls. Each targets distinct verbatim phrases likely to appear in MR methodology sections, avoiding generic terms like 'n =' that risk SNP count contamination.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "cases and controls"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure/outcome sizes typically appear in Methods narrative (7 chunks), while replication/cases/controls may be table-embedded (4 table chunks). Budget avoids over-reliance on metadata or untrusted sources per schema safety rules."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "childhood BMI cohort size",
+          "adult trait cohort participants",
+          "replication cohort participants",
+          "n for MR analysis",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target exposure (childhood BMI), outcome (adult traits), and replication samples using semantic alternatives to 'sample size' (cohort size/participants) and standard MR abbreviation 'n'. Avoids literal terms while covering all required sample types per normalization rules.",
+        "search_dimensions": [
+          "exposure sample size (childhood BMI cohort)",
+          "outcome sample size (adult trait cohort)",
+          "replication sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample sizes typically appear in methods narrative (7 chunks) and result tables (4 chunks); figures rarely contain participant counts. Prioritizes text-based evidence over visual data."
+        }
+      }
+    },
+    "queries": [
+      "exposure sample size",
+      "outcome sample size",
+      "replication sample size",
+      "cases and controls",
+      "sample size",
+      "sample size participants",
+      "childhood BMI cohort size",
+      "adult trait cohort participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample sizes typically appear in methods narrative (7 chunks) and result tables (4 chunks); figures rarely contain participant counts. Prioritizes text-based evidence over visual data."
+    }
+  }
+}

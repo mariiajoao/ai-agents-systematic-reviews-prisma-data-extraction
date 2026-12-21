@@ -1,0 +1,69 @@
+{
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "exposures included",
+          "exposure traits",
+          "investigated exposures",
+          "exposure variables",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "These queries cover core verbatim phrases used to introduce exposure lists in MR papers: pluralized terms ('exposures included'), domain-specific labels ('exposure traits'), methodological context ('investigated exposures'), and standard terminology ('exposure variables'). Each targets distinct lexical patterns without semantic interpretation.",
+        "search_dimensions": [
+          "exposure trait names",
+          "exposure list context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "MR studies typically list exposures in tables; narrative chunks capture textual descriptions of the list, table chunks target the primary exposure table(s), and figures are irrelevant as exposures are not visualized."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "phenotype mendelian randomization analysis",
+          "cardiometabolic factor mendelian randomization",
+          "polygenic risk score cardiometabolic condition",
+          "risk factor mendelian randomization study",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover distinct semantic angles: 1) General phenotype terminology in MR context (avoids 'exposure' and 'trait'), 2) Cardiometabolic context with 'factor' synonym (avoids literal terms), 3) PRS methodology linking to condition names (captures trait via instrument description), 4) Risk factor synonym for causal variable (avoids 'exposure' and 'trait'). All leverage study-specific context without repeating Planner A's lexical approach.",
+        "search_dimensions": [
+          "Phenotype-based exposure terminology in MR methodology",
+          "Cardiometabolic context with factor/condition synonyms"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposures typically appear in methods narrative (list descriptions) and dedicated tables; figures unlikely to contain trait listings. Budget prioritizes text sections where traits are explicitly enumerated as causal variables."
+        }
+      }
+    },
+    "queries": [
+      "exposures included",
+      "exposure traits",
+      "investigated exposures",
+      "exposure variables",
+      "exposure",
+      "exposure participants",
+      "phenotype mendelian randomization analysis",
+      "cardiometabolic factor mendelian randomization"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposures typically appear in methods narrative (list descriptions) and dedicated tables; figures unlikely to contain trait listings. Budget prioritizes text sections where traits are explicitly enumerated as causal variables."
+    }
+  }
+}

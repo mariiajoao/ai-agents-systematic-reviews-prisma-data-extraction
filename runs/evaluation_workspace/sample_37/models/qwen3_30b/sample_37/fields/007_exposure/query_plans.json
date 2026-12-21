@@ -1,0 +1,69 @@
+{
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "type 2 diabetes",
+          "T2D",
+          "glycemic traits",
+          "exposure",
+          "exposure participants",
+          "exposure population"
+        ],
+        "query_rationale": "Queries 1 and 2 capture the two surface forms of the primary exposure (full name and abbreviation), while Query 3 targets the distinct exposure category explicitly named in the paper's title. These cover the only verbatim terms identified in the provided context without assuming additional traits.",
+        "search_dimensions": [
+          "type 2 diabetes",
+          "glycemic traits"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposures are expected in narrative text (methods/results) and tables listing MR analyses. Figures unlikely to contain exact trait names as they represent visual data, not textual descriptions."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "causal factor",
+          "investigated trait",
+          "tested effect",
+          "glycemic trait",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries capture causal relationship description (causal factor), investigation context (investigated trait), MR methodology phrasing (tested effect), and specific glycemic category from background (glycemic trait). Each query targets distinct semantic angles without overlapping terminology.",
+        "search_dimensions": [
+          "causal relationship description",
+          "investigation context for traits"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposures are typically documented in narrative methods sections (7 chunks) and tabular listings (4 chunks); figures rarely contain trait lists. Budget avoids over-retrieval of untrusted metadata."
+        }
+      }
+    },
+    "queries": [
+      "type 2 diabetes",
+      "T2D",
+      "glycemic traits",
+      "exposure",
+      "exposure participants",
+      "exposure population",
+      "causal factor",
+      "investigated trait"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposures are typically documented in narrative methods sections (7 chunks) and tabular listings (4 chunks); figures rarely contain trait lists. Budget avoids over-retrieval of untrusted metadata."
+    }
+  }
+}

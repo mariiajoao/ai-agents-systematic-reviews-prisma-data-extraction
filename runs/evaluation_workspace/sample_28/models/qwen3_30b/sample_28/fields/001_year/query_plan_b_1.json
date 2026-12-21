@@ -1,0 +1,23 @@
+{
+  "agent_id": "B",
+  "field_name": "year",
+  "queries": [
+    "volume (\\d{4})",
+    "journal citation year",
+    "doi:20",
+    "online publication date"
+  ],
+  "query_rationale": "Query 1 targets the standard journal citation pattern (volume followed by year in parentheses) without using the term 'year', addressing potential paraphrasing of the citation format. Query 2 uses the scientific term 'journal citation year' to recover evidence when the year is embedded in formal citation context. Query 3 searches for DOI year patterns as a fallback for online publication year per normalisation rules. Query 4 uses 'online publication date' to capture temporal metadata when journal citation is absent, avoiding literal year terms.",
+  "search_dimensions": [
+    "journal citation format",
+    "DOI temporal metadata",
+    "online publication metadata",
+    "citation context"
+  ],
+  "evidence_budget": {
+    "narrative_chunks": 7,
+    "table_chunks": 4,
+    "figure_chunks": 0,
+    "budget_rationale": "The year is typically embedded in journal headers or DOI metadata. A moderate narrative chunk budget (7) covers header context and adjacent text. Tables may contain publication years in metadata rows (4 chunks), while figures rarely contain temporal data (0)."
+  }
+}

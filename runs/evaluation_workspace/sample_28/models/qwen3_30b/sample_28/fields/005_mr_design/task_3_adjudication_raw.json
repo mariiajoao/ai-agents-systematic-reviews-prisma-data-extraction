@@ -1,0 +1,32 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "mr_design",
+      "status": "not_found",
+      "selected_source": "none",
+      "selected_candidate_rank": null,
+      "final_value": null,
+      "verbatim": null,
+      "confidence": 0.0,
+      "completeness_confidence": 0.0,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The field requires explicit reporting of the MR design type (one-sample, two-sample, multivariable, or bidirectional), not just the method name. The evidence consistently mentions 'mendelian randomisation approach' or 'mendelian randomisation study' but never specifies the design type. The VLM fallback infers 'two-sample' based on methodology description, but the field definition prohibits substituting inference for explicit reporting. The field definition explicitly states: 'Do not substitute estimation methods for study design.'",
+      "selection_reasoning": "The field definition requires explicit reporting of the MR design type. The evidence mentions 'mendelian randomisation approach' (ranks 1,4,7) and 'mendelian randomisation study' (rank 2) but never specifies the design type (one-sample, two-sample, etc.). The VLM fallback makes an inference based on the description of using 'combined summary statistics in a meta-analysis framework' and 'data from multiple independent cohorts,' but the field definition prohibits substituting inference for explicit reporting. The normalisation rules state: 'Do not substitute estimation methods for study design.' Therefore, the field cannot be answered from the evidence and should be marked as 'not_found'.",
+      "answer_validation": {
+        "field_fit": "The field asks for the explicit MR design type (one-sample, two-sample, etc.), but the evidence only describes the method ('mendelian randomisation approach') without specifying the design type.",
+        "scope_fit": "The evidence is about the study's methodology, but does not explicitly state the MR design type.",
+        "value_supported": "No specific design type is explicitly supported by the evidence; the evidence mentions the method but not the design type.",
+        "coverage_complete": "The field is not covered by the evidence as the required explicit design type is absent.",
+        "unresolved_conflict": false,
+        "issues": [
+          "The evidence mentions 'mendelian randomisation approach' but does not specify the design type (one-sample, two-sample, etc.)",
+          "The VLM fallback makes an inference ('two-sample') based on methodology description, which violates the field definition requiring explicit reporting"
+        ],
+        "components": [],
+        "assessment_target": "The field definition requires explicit reporting of the MR design type (one-sample, two-sample, multivariable, or bidirectional), not just the method name."
+      }
+    }
+  ]
+}

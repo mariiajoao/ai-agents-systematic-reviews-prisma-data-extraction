@@ -1,0 +1,69 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "European ancestry",
+          "African ancestry",
+          "Asian ancestry",
+          "Hispanic ethnicity",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover the four most prevalent ancestry terms in genetic epidemiology studies. Each uses verbatim phrasing common in methods sections (e.g., 'European ancestry' not 'European population'). 'Hispanic ethnicity' reflects standard usage where 'ethnicity' is explicitly paired with the term.",
+        "search_dimensions": [
+          "ethnicity terminology",
+          "ancestry terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in methods narrative (7 chunks for multi-mention coverage) and population tables (4 chunks for cohort listings). Figures rarely contain explicit ethnicity descriptions."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "ancestry",
+          "race",
+          "descent",
+          "ethnic group",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover distinct lexical variants used in genetic epidemiology to report population characteristics: 'ancestry' (standard in MR literature), 'race' (common in social science contexts), 'descent' (as in 'European descent' phrases), and 'ethnic group' (explicit alternative to 'ethnicity'). Each targets different terminology without overlapping with Planner A's literal approach.",
+        "search_dimensions": [
+          "genetic population descriptors in methods sections",
+          "contextual phrases linking population to ancestry terms"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Two-sample MR studies typically describe populations in methods (narrative) and tables; 7 narrative chunks cover methods sections where ethnicity is reported, 4 table chunks address potential population tables (e.g., sample characteristics). Budget avoids over-retrieval of non-relevant contexts like country names."
+        }
+      }
+    },
+    "queries": [
+      "European ancestry",
+      "African ancestry",
+      "Asian ancestry",
+      "Hispanic ethnicity",
+      "ethnicity",
+      "ethnicity participants",
+      "ancestry",
+      "race"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Two-sample MR studies typically describe populations in methods (narrative) and tables; 7 narrative chunks cover methods sections where ethnicity is reported, 4 table chunks address potential population tables (e.g., sample characteristics). Budget avoids over-retrieval of non-relevant contexts like country names."
+    }
+  }
+}

@@ -1,0 +1,647 @@
+{
+  "version": 2,
+  "created_at": "2026-10-26T23:16:31.090058+00:00",
+  "model": "qwen3:30b",
+  "expected_model_digest": "ad815644918f0eaab341c12b67837cc6dd4562342cdaf118f83d5d554cb37226",
+  "options": {
+    "temperature": 0,
+    "num_ctx": 65536
+  },
+  "think": null,
+  "timeout_seconds": 3600,
+  "script_sha256": "367145d39e79889286a2d2f2753bc0d49243dda6bb2139decbb5fa63f80fc5d3",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "schema": {
+    "schema_name": "Mendelian_Randomization_Study_Extraction",
+    "version": "1.1",
+    "model": "qwen3:30b",
+    "description": "Extract explicitly reported characteristics of the MR analyses conducted in the article.",
+    "fields": [
+      {
+        "field_name": "year",
+        "description": "The publication year of the article.",
+        "normalisation_rules": "Return a four-digit integer. Use the journal citation year; if unavailable, use the online publication year.",
+        "validation_constraints": {
+          "type": "integer",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      },
+      {
+        "field_name": "age",
+        "description": "The ages of participants in the MR analyses.",
+        "normalisation_rules": "Preserve reported ranges or summary statistics. Identify the population when ages differ; do not infer missing ages.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "standard",
+        "depends_on": []
+      },
+      {
+        "field_name": "ethnicity",
+        "description": "The reported ethnicity or ancestry of the analysed populations.",
+        "normalisation_rules": "Preserve source terminology and distinguish populations. Do not infer ancestry from country or affiliation.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "standard",
+        "depends_on": []
+      },
+      {
+        "field_name": "cohort",
+        "description": "The named cohorts, biobanks, consortia or datasets used in the MR analyses.",
+        "normalisation_rules": "Preserve names and identify their exposure, outcome or replication role when reported.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      },
+      {
+        "field_name": "mr_design",
+        "description": "The MR design, such as one-sample, two-sample, multivariable or bidirectional MR.",
+        "normalisation_rules": "Include all reported designs and distinguish analyses when needed. Do not substitute estimation methods for study design.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      },
+      {
+        "field_name": "genetic_instrument",
+        "description": "The genetic variants or scores used as instruments for each exposure.",
+        "normalisation_rules": "Preserve reported identifiers, counts and score descriptions. Distinguish instruments used from variants merely available or initially selected.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      },
+      {
+        "field_name": "exposure",
+        "description": "The traits investigated as potentially causal variables in the MR analyses.",
+        "normalisation_rules": "Preserve reported names and include all investigated exposures. Distinguish exposure traits from genetic instruments.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      },
+      {
+        "field_name": "sample_size",
+        "description": "The numbers of participants in the MR analyses.",
+        "normalisation_rules": "Label exposure, outcome and replication samples, including cases and controls when reported. Do not use SNP counts, substitute cohort totals or calculate missing values.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      },
+      {
+        "field_name": "findings",
+        "description": "The main MR findings for the investigated exposure-outcome relationships.",
+        "normalisation_rules": "Summarise direction and reported effect estimates with uncertainty when available. Distinguish MR from observational findings and lack of evidence from evidence of no effect.",
+        "validation_constraints": {
+          "type": "string",
+          "required": true
+        },
+        "priority_level": "critical",
+        "depends_on": []
+      }
+    ]
+  },
+  "schema_sha256": "86c9e60d43e649866831ba69f765559ba852ae5cb604c9f5f2bc909b2bc41dbf",
+  "documents": [
+    {
+      "article": 16,
+      "document_id": "sample_16",
+      "source_pdf": "external_inputs/sample_16.pdf",
+      "source_pdf_sha256": "21096f53ac6614262d1e86f37725f3bcc58965613043d7575b3e05092165f8af",
+      "pages": 10,
+      "text": "inputs/sample_16.txt",
+      "text_sha256": "6bf790cf3e375e7434c096b6c87cd9668d27b7f287f147b08e05652279dc0de1",
+      "text_characters": 81176,
+      "historical_run": "runs/evaluation_workspace/sample_16/reference/sample_16",
+      "historical_contract_fingerprint": "141d2daa9cffa04b517d24bde503a65a2d97d78bd73836b28d9c166accf68333",
+      "historical_contract_snapshot": "inputs/sample_16_contract.json",
+      "historical_contract_sha256": "59470ad97f7852ed10ab6d8dc52429b47d95170e36585275451f5fd069c33d2e",
+      "ingestion_dir": "external_inputs/sample_16",
+      "artefacts": {
+        "text.txt": {
+          "snapshot": "inputs/sample_16_artefacts/text.txt",
+          "sha256": "62d2c7c368937f4ffb3d4dbfc3b2054625251e35f364049fb2f540d4deaa36a1",
+          "bytes": 52148
+        },
+        "metadata.json": {
+          "snapshot": "inputs/sample_16_artefacts/metadata.json",
+          "sha256": "cfeb39be823b7049f187850a4ae181aeb89343f6d1669dfd1c3245632d772799",
+          "bytes": 590
+        },
+        "sections.json": {
+          "snapshot": "inputs/sample_16_artefacts/sections.json",
+          "sha256": "c9c7bfdf92ca90873b2f36e019434cb7648805bcc01f9327c0456b51e176046d",
+          "bytes": 5845
+        },
+        "tables/index.json": {
+          "snapshot": "inputs/sample_16_artefacts/tables/index.json",
+          "sha256": "cd7ffa3342763ba7e6ee936cc3fd78a27b5bffe12939c8b0f7f2823df09ae97c",
+          "bytes": 521
+        },
+        "tables/table_001_nemotron.json": {
+          "snapshot": "inputs/sample_16_artefacts/tables/table_001_nemotron.json",
+          "sha256": "bb3ad11be7dc781befc6699eb024e44e3867def39637d74ed1a6d334cd90fef4",
+          "bytes": 12886
+        },
+        "tables/table_002_nemotron.json": {
+          "snapshot": "inputs/sample_16_artefacts/tables/table_002_nemotron.json",
+          "sha256": "0b15fe945cfe88a60ce96cffa05cce8f3ae568c9d128ab2853296d3726ed982e",
+          "bytes": 9008
+        }
+      },
+      "saved_schema_checked": true
+    },
+    {
+      "article": 17,
+      "document_id": "sample_17",
+      "source_pdf": "external_inputs/sample_17.pdf",
+      "source_pdf_sha256": "14a872024612a03c7b7b0e856fc622b936622c74a3c2e13725439cae92359e3b",
+      "pages": 10,
+      "text": "inputs/sample_17.txt",
+      "text_sha256": "c169476cb7c8ca1cc6e23f206b676f3d370a14d3fed850ce72f77c8f03330d3c",
+      "text_characters": 69201,
+      "historical_run": "runs/evaluation_workspace/sample_17/models/qwen3_30b/sample_17",
+      "historical_contract_fingerprint": "16f15402adf84aaac24bee284a2407f76930440dbbd04bad46755981af2dba03",
+      "historical_contract_snapshot": "inputs/sample_17_contract.json",
+      "historical_contract_sha256": "f9104edf2c8accd313a37894419547703b4561cee7db02b539815a9f3d8d6652",
+      "ingestion_dir": "external_inputs/sample_17",
+      "artefacts": {
+        "text.txt": {
+          "snapshot": "inputs/sample_17_artefacts/text.txt",
+          "sha256": "435c05ae747adc5dbf19774e158f5dc4abf53be51c4acb94033f980856c1c564",
+          "bytes": 57505
+        },
+        "metadata.json": {
+          "snapshot": "inputs/sample_17_artefacts/metadata.json",
+          "sha256": "e03e7311db979d1c3dc1cf9c6b523da5fca1609e582e8de5df5aaad54d7eaaf2",
+          "bytes": 586
+        },
+        "sections.json": {
+          "snapshot": "inputs/sample_17_artefacts/sections.json",
+          "sha256": "d82d46a310be5e1a326a0c27c87ac9c12183a397250fd6da561160e2ad9ccaea",
+          "bytes": 1613
+        },
+        "tables/index.json": {
+          "snapshot": "inputs/sample_17_artefacts/tables/index.json",
+          "sha256": "cc4fe06de04acdfe88777136c47c6343f4aaef5f46e205b3c9353cd7d5d0591c",
+          "bytes": 577
+        },
+        "tables/table_001_nemotron.json": {
+          "snapshot": "inputs/sample_17_artefacts/tables/table_001_nemotron.json",
+          "sha256": "239d2ef651ea1775f78ae5213a9a8b8b2f51ff1beeec2e7e6d05c7dae5985bd3",
+          "bytes": 4684
+        },
+        "tables/table_002_nemotron.json": {
+          "snapshot": "inputs/sample_17_artefacts/tables/table_002_nemotron.json",
+          "sha256": "8128d330667a5ce16da0b92788eed87a08d8f31db9774b78c750acbcc9a58653",
+          "bytes": 5001
+        }
+      },
+      "saved_schema_checked": true
+    },
+    {
+      "article": 18,
+      "document_id": "sample_18",
+      "source_pdf": "external_inputs/sample_18.pdf",
+      "source_pdf_sha256": "588a476329d2637e27e56de44a414b40fb68ae6e9ef17663ef075850a019b470",
+      "pages": 7,
+      "text": "inputs/sample_18.txt",
+      "text_sha256": "f0e3af8bafc5ac5f652782e139fd5c32eecb5391cf93c0459a9744f586821b0c",
+      "text_characters": 46182,
+      "historical_run": "runs/evaluation_workspace/sample_18/models/qwen3_30b/sample_18",
+      "historical_contract_fingerprint": "08f9d0e70adb2ad3da78b2f239b9a945cfd97dcc33db98395273882587cd7942",
+      "historical_contract_snapshot": "inputs/sample_18_contract.json",
+      "historical_contract_sha256": "3d8aa5f8f1aa5a72c69b4b5db042cd0bf275a47f90e9edb49e0003be49b677a8",
+      "ingestion_dir": "external_inputs/sample_18",
+      "artefacts": {
+        "text.txt": {
+          "snapshot": "inputs/sample_18_artefacts/text.txt",
+          "sha256": "7e2350cdcd76a916d963bbaad57dbc40c00be0ce8486101c1643a4e1c359b0d0",
+          "bytes": 38770
+        },
+        "metadata.json": {
+          "snapshot": "inputs/sample_18_artefacts/metadata.json",
+          "sha256": "e33b2a6ad06a8ed45a9e74ebd3372a35d0c96efb8da2ef946daf2e804216bd4c",
+          "bytes": 548
+        },
+        "sections.json": {
+          "snapshot": "inputs/sample_18_artefacts/sections.json",
+          "sha256": "7c64881f5e277e5ed1322cf7cac94818e33b3b03b4e280f18d3179c259ed597e",
+          "bytes": 3581
+        },
+        "tables/index.json": {
+          "snapshot": "inputs/sample_18_artefacts/tables/index.json",
+          "sha256": "7c5c406f76668719fe0a80a38c5fcee5e4677a12bb5a6fb797345ae3dde8d028",
+          "bytes": 288
+        },
+        "tables/table_001_nemotron.json": {
+          "snapshot": "inputs/sample_18_artefacts/tables/table_001_nemotron.json",
+          "sha256": "bbf8c8663c46432b064c4892021c381ee4b94bb690456b9306dfe1a25a92493a",
+          "bytes": 2813
+        }
+      },
+      "saved_schema_checked": true
+    },
+    {
+      "article": 19,
+      "document_id": "sample_19",
+      "source_pdf": "external_inputs/sample_19.pdf",
+      "source_pdf_sha256": "6ac798f104770d57efbcce8267920dfd566b296bb9dc44fdaa7bf66dd827027c",
+      "pages": 6,
+      "text": "inputs/sample_19.txt",
+      "text_sha256": "f0fcdf814204f296d8ea05006a1a52fd9675baf9462650e5d247c72b44ce3944",
+      "text_characters": 35840,
+      "historical_run": "runs/evaluation_workspace/sample_19/models/qwen3_30b/sample_19",
+      "historical_contract_fingerprint": "13c2815ee2c0be309941cd6f1bda1f22ff4d4b522b96eee7c51203aaa9b89270",
+      "historical_contract_snapshot": "inputs/sample_19_contract.json",
+      "historical_contract_sha256": "20964285cffa72f8735c8963c1b61e17b6b11557b527294018a512a85051dfa4",
+      "ingestion_dir": "external_inputs/sample_19",
+      "artefacts": {
+        "text.txt": {
+          "snapshot": "inputs/sample_19_artefacts/text.txt",
+          "sha256": "68c1b9a28aeb4484c0a83488a7cda92147e7c1b9309361b2283a83c17089b19e",
+          "bytes": 26418
+        },
+        "metadata.json": {
+          "snapshot": "inputs/sample_19_artefacts/metadata.json",
+          "sha256": "d4ee72006fff17de7a5b202202dd099eddd135f17b744ec2d51b502d250d8e26",
+          "bytes": 456
+        },
+        "sections.json": {
+          "snapshot": "inputs/sample_19_artefacts/sections.json",
+          "sha256": "7e7da79739f829d1e458d5217b08f492d946d48996b2795e35c363247fa3e5ad",
+          "bytes": 4518
+        },
+        "tables/index.json": {
+          "snapshot": "inputs/sample_19_artefacts/tables/index.json",
+          "sha256": "afaf852c948756c87d2ed4e6fee099c7977c492c96611a27d1ac8250200bb37d",
+          "bytes": 623
+        },
+        "tables/table_001_nemotron.json": {
+          "snapshot": "inputs/sample_19_artefacts/tables/table_001_nemotron.json",
+          "sha256": "82857191e1d0c8304868b7c3e1c15abca2114e828d046b6303979a326afb6af1",
+          "bytes": 2142
+        },
+        "tables/table_002_nemotron.json": {
+          "snapshot": "inputs/sample_19_artefacts/tables/table_002_nemotron.json",
+          "sha256": "2922df9273d1348e7fe597b53169938f77e396f12abb7e493b2e86fc3efe5d73",
+          "bytes": 1621
+        }
+      },
+      "saved_schema_checked": true
+    },
+    {
+      "article": 22,
+      "document_id": "sample_22",
+      "source_pdf": "external_inputs/sample_22.pdf",
+      "source_pdf_sha256": "4b2bdf29efbe9b7890ed397cb3efde0e6c86a6c4f766cb1a7e5d3218c0d0c5ee",
+      "pages": 17,
+      "text": "inputs/sample_22.txt",
+      "text_sha256": "0b4670eee970d2ad25d55d9cddc2d190ae29aea7e62765c58db02816230045c0",
+      "text_characters": 79230,
+      "historical_run": "runs/evaluation_workspace/sample_22/models/qwen3_30b/sample_22",
+      "historical_contract_fingerprint": "8a2e787384c7d214ad0c6e956f897d4d08485b60599719a34b825da23104c012",
+      "historical_contract_snapshot": "inputs/sample_22_contract.json",
+      "historical_contract_sha256": "3fc356ab266f79371dfffc99e7175fe7782f29c5d673396c03d9d47f6a260126",
+      "ingestion_dir": "external_inputs/sample_22",
+      "artefacts": {
+        "text.txt": {
+          "snapshot": "inputs/sample_22_artefacts/text.txt",
+          "sha256": "0f771064f5a336c30ead57410214ebe4d923c86f3d9bb8462ceb747baa55707d",
+          "bytes": 59881
+        },
+        "metadata.json": {
+          "snapshot": "inputs/sample_22_artefacts/metadata.json",
+          "sha256": "b4e4c4773d15a9e6c3a5925f7b403ab51b8aa3f1103ae6f46bfa57a7a97216b3",
+          "bytes": 3173
+        },
+        "sections.json": {
+          "snapshot": "inputs/sample_22_artefacts/sections.json",
+          "sha256": "c8a0e462448c0b62caa5df799da11257e01d0e1c997676ef984e6806de2ea216",
+          "bytes": 3618
+        },
+        "tables/index.json": {
+          "snapshot": "inputs/sample_22_artefacts/tables/index.json",
+          "sha256": "db8f00406bbec795e2e4c423a1d8109006a868f905e5068975d4635d0af1947a",
+          "bytes": 872
+        },
+        "tables/table_001_nemotron.json": {
+          "snapshot": "inputs/sample_22_artefacts/tables/table_001_nemotron.json",
+          "sha256": "f6cbff9d9b3f0e1ca8fa44aaff663fbd93046563b416baa6dc02c11c6765b6cb",
+          "bytes": 2661
+        },
+        "tables/table_002_nemotron.json": {
+          "snapshot": "inputs/sample_22_artefacts/tables/table_002_nemotron.json",
+          "sha256": "2f261ce2f5818ddbdf2e9a2561fe964313c2fa96f249c30f7248a8d59c030b79",
+          "bytes": 6516
+        },
+        "tables/table_003_nemotron.json": {
+          "snapshot": "inputs/sample_22_artefacts/tables/table_003_nemotron.json",
+          "sha256": "ab33c705aa330800c6c97bf427b36043f5fc285f2f3adf4ae493223a270f3051",
+          "bytes": 3099
+        }
+      },
+      "saved_schema_checked": true
+    }
+  ],
+  "jobs": [
+    {
+      "article": 16,
+      "field_name": "year",
+      "job_id": "sample_16/01_year",
+      "request_sha256": "4c639f67b67111e4f1dc67eb0c82652dee9d6d61f1a788895c54da8d05d4f94e"
+    },
+    {
+      "article": 16,
+      "field_name": "age",
+      "job_id": "sample_16/02_age",
+      "request_sha256": "5102430bf858f7c88d5830161767712027310b832f77114b3b372009dd13a076"
+    },
+    {
+      "article": 16,
+      "field_name": "ethnicity",
+      "job_id": "sample_16/03_ethnicity",
+      "request_sha256": "4f7b73b306c3951076712531575e3191be9c441b9fa8ea5ed77896168d9712d0"
+    },
+    {
+      "article": 16,
+      "field_name": "cohort",
+      "job_id": "sample_16/04_cohort",
+      "request_sha256": "6a797b8d97d3db03e0ec1426f766013aa8a29a81effc6dc39f8c407e3b6889c5"
+    },
+    {
+      "article": 16,
+      "field_name": "mr_design",
+      "job_id": "sample_16/05_mr_design",
+      "request_sha256": "c1880920ab40c5f6b51d127ab34ccd48a91911e1bd9cf14785a7dc08114c2ead"
+    },
+    {
+      "article": 16,
+      "field_name": "genetic_instrument",
+      "job_id": "sample_16/06_genetic_instrument",
+      "request_sha256": "3707fa44e1a5bf3f9a613090a02352f0cc4f99939e4ce744d705bbf20f59ff75"
+    },
+    {
+      "article": 16,
+      "field_name": "exposure",
+      "job_id": "sample_16/07_exposure",
+      "request_sha256": "d67ae20b37e804f8a64caa04edce03e23e4bb4ddc2454d790d9eeccb68397f9f"
+    },
+    {
+      "article": 16,
+      "field_name": "sample_size",
+      "job_id": "sample_16/08_sample_size",
+      "request_sha256": "989ebfdd77ebce0299379f0e93669533cf37f580f817c41d6c9cc64aa0517e3f"
+    },
+    {
+      "article": 16,
+      "field_name": "findings",
+      "job_id": "sample_16/09_findings",
+      "request_sha256": "e26fd89d77a32f6883901e91f6544c130d70a1b740fbea1ed55e3c93bf7597f3"
+    },
+    {
+      "article": 17,
+      "field_name": "year",
+      "job_id": "sample_17/01_year",
+      "request_sha256": "c5021cfb089a3933b094a09886a974293e4c7f1c1da1c0cb0770cfae63a5e6d6"
+    },
+    {
+      "article": 17,
+      "field_name": "age",
+      "job_id": "sample_17/02_age",
+      "request_sha256": "484ab47856c79464252eb65d7171368c177064cc9696779582aa1886ea189033"
+    },
+    {
+      "article": 17,
+      "field_name": "ethnicity",
+      "job_id": "sample_17/03_ethnicity",
+      "request_sha256": "e2fbc3d657bd9bb3ff242549d8666db598f19c9d51b4ae81dc423cb7bd636a34"
+    },
+    {
+      "article": 17,
+      "field_name": "cohort",
+      "job_id": "sample_17/04_cohort",
+      "request_sha256": "ea1a2cb951072d0e521d11a982116fd2bfea3ca8724b11aec38bdd4ce221d3b5"
+    },
+    {
+      "article": 17,
+      "field_name": "mr_design",
+      "job_id": "sample_17/05_mr_design",
+      "request_sha256": "dfbc9287e4ff6b36804c9a4e0f3caf49b51ee5b721d0df92cefb0a402e857f86"
+    },
+    {
+      "article": 17,
+      "field_name": "genetic_instrument",
+      "job_id": "sample_17/06_genetic_instrument",
+      "request_sha256": "72639885f626439115d9a5c63a3af2448d5751249d867555e7b6abbfc3200fa2"
+    },
+    {
+      "article": 17,
+      "field_name": "exposure",
+      "job_id": "sample_17/07_exposure",
+      "request_sha256": "467fe28c9938fd4df5ce622ba9a3b7bff63ecc9a97e811437b6731c2e5e20454"
+    },
+    {
+      "article": 17,
+      "field_name": "sample_size",
+      "job_id": "sample_17/08_sample_size",
+      "request_sha256": "49a6fbebb33e99c53a638fe1a64cce665dd1056979c4e6c3cdcdc833c4745a8b"
+    },
+    {
+      "article": 17,
+      "field_name": "findings",
+      "job_id": "sample_17/09_findings",
+      "request_sha256": "e97091a2c22a3eb6015bee640046bbe88de9cad742f200cb47643c9666e6ad90"
+    },
+    {
+      "article": 18,
+      "field_name": "year",
+      "job_id": "sample_18/01_year",
+      "request_sha256": "f2259c1c93e3445ebc5bfc1d46f7513c15d199a4b42998aec278fe76abdd2da9"
+    },
+    {
+      "article": 18,
+      "field_name": "age",
+      "job_id": "sample_18/02_age",
+      "request_sha256": "1cca37d8ef4a1ac1fe417769f875547b5cd1b099393be61248cfae31f45736eb"
+    },
+    {
+      "article": 18,
+      "field_name": "ethnicity",
+      "job_id": "sample_18/03_ethnicity",
+      "request_sha256": "b7a3578bf9f250e1bb2c44e9cf75b2197fddf42bda7c37f0f54855be6fdc592a"
+    },
+    {
+      "article": 18,
+      "field_name": "cohort",
+      "job_id": "sample_18/04_cohort",
+      "request_sha256": "e18923ad4b3ded59ada85c3908de7e00aeed7f33608b977c614d91e4413803c6"
+    },
+    {
+      "article": 18,
+      "field_name": "mr_design",
+      "job_id": "sample_18/05_mr_design",
+      "request_sha256": "a59e5ac46ccd78893a19ea58c5a3d4ed366fbfb5cf02dea67d494d1bea51999f"
+    },
+    {
+      "article": 18,
+      "field_name": "genetic_instrument",
+      "job_id": "sample_18/06_genetic_instrument",
+      "request_sha256": "dad72562929bf63005efc09e0fcdc51130d774746b89d24e54bb70cf198f83f0"
+    },
+    {
+      "article": 18,
+      "field_name": "exposure",
+      "job_id": "sample_18/07_exposure",
+      "request_sha256": "6e63f4ed8e5307518cfa66e39143888b6a18e2be336aa69b2428f8be7bad5903"
+    },
+    {
+      "article": 18,
+      "field_name": "sample_size",
+      "job_id": "sample_18/08_sample_size",
+      "request_sha256": "30905dc807de896e302a15a54190eca10c94454a5ea83e788a3bc3413f129e8e"
+    },
+    {
+      "article": 18,
+      "field_name": "findings",
+      "job_id": "sample_18/09_findings",
+      "request_sha256": "1f1350f079674a251e01100ba4d505350e1369c7d0d910eccfeb4eb1e2909932"
+    },
+    {
+      "article": 19,
+      "field_name": "year",
+      "job_id": "sample_19/01_year",
+      "request_sha256": "04cb41d33e4b814837f6dd11b40113718a52bb63852ae9e719c22ff1b06f0313"
+    },
+    {
+      "article": 19,
+      "field_name": "age",
+      "job_id": "sample_19/02_age",
+      "request_sha256": "272553897b12628a68a9f6cc7db59ae927475fa38e9b21410a42c228d44fa950"
+    },
+    {
+      "article": 19,
+      "field_name": "ethnicity",
+      "job_id": "sample_19/03_ethnicity",
+      "request_sha256": "22220b5e252043986abca96caf09eaafc5f254e3f68108872fc0954e5b4daffb"
+    },
+    {
+      "article": 19,
+      "field_name": "cohort",
+      "job_id": "sample_19/04_cohort",
+      "request_sha256": "8a2ff29f58bce28397255628d1602018707a69ec9530734cbc556f3ff493089a"
+    },
+    {
+      "article": 19,
+      "field_name": "mr_design",
+      "job_id": "sample_19/05_mr_design",
+      "request_sha256": "81d1cc7a77099c6946b7f443cfaf09e197ccc5eaa75d8bf9d889d6a6a975a1d4"
+    },
+    {
+      "article": 19,
+      "field_name": "genetic_instrument",
+      "job_id": "sample_19/06_genetic_instrument",
+      "request_sha256": "ec16c9b9a761edd82fa910f9ecf289541c18baf78b229e61a3a262a7016f1796"
+    },
+    {
+      "article": 19,
+      "field_name": "exposure",
+      "job_id": "sample_19/07_exposure",
+      "request_sha256": "a02a7e1a8dd1691a2f4ce2db25b58df0194db062dde5d1d048f9551f2679cb07"
+    },
+    {
+      "article": 19,
+      "field_name": "sample_size",
+      "job_id": "sample_19/08_sample_size",
+      "request_sha256": "9d42ce66c464d0133c4db85d07a8ebb863142910ee6cca800ae8bd033a9c7939"
+    },
+    {
+      "article": 19,
+      "field_name": "findings",
+      "job_id": "sample_19/09_findings",
+      "request_sha256": "cdce0f527ee0ce82268b14b586a9885fe04de85a135d0f687adb10fd2236ff57"
+    },
+    {
+      "article": 22,
+      "field_name": "year",
+      "job_id": "sample_22/01_year",
+      "request_sha256": "e77b33d4831209a0e0c871bddabb5c59b1fd2db8adba76fa15e8d194044e9e7a"
+    },
+    {
+      "article": 22,
+      "field_name": "age",
+      "job_id": "sample_22/02_age",
+      "request_sha256": "19da53e67e4d106f6baef4bf197b0f066d0feb83aaef456579a64a32b9c91736"
+    },
+    {
+      "article": 22,
+      "field_name": "ethnicity",
+      "job_id": "sample_22/03_ethnicity",
+      "request_sha256": "0d9dd46d3403313612d4745dab1251c1fffea4e8ca5f33342dbb1f5228eea459"
+    },
+    {
+      "article": 22,
+      "field_name": "cohort",
+      "job_id": "sample_22/04_cohort",
+      "request_sha256": "27d7f6e57dd94e4f92941ce4c416d603de4429261702a2f169fc5afb175ef1ad"
+    },
+    {
+      "article": 22,
+      "field_name": "mr_design",
+      "job_id": "sample_22/05_mr_design",
+      "request_sha256": "4ab4ecc3a083c59ef7d62d72e6d49ecddea91c3ef3f5a493d658ca63595a4738"
+    },
+    {
+      "article": 22,
+      "field_name": "genetic_instrument",
+      "job_id": "sample_22/06_genetic_instrument",
+      "request_sha256": "592223a4054a12c003cb89e60fd575c1943ffcff91b2b1d14cc5588e7ab5819c"
+    },
+    {
+      "article": 22,
+      "field_name": "exposure",
+      "job_id": "sample_22/07_exposure",
+      "request_sha256": "d608143d2ce955f7dcb67a42b01abd28cc5a6209de29d426d2006a9b6745ee57"
+    },
+    {
+      "article": 22,
+      "field_name": "sample_size",
+      "job_id": "sample_22/08_sample_size",
+      "request_sha256": "6df721c683164328b1b1c9443bad7f6282991e10e0cb1e37825af56c8c3389ce"
+    },
+    {
+      "article": 22,
+      "field_name": "findings",
+      "job_id": "sample_22/09_findings",
+      "request_sha256": "28b48db3754b842cff6eec0811c76c74cd54c6e2bdf76f3e7e65d85e17caaec8"
+    }
+  ],
+  "method": "retained_ingestion_text_metadata_sections_all_tables_one_chat_call_per_field",
+  "scope": "Same retained textual ingestion sources, without ranked retrieval, field-specific passage selection, A/B, adjudication, recovery or gold values. No source image interpretation. Still a workflow comparison, not a retrieval-only causal ablation.",
+  "representation": {
+    "narrative": "exact text.txt",
+    "metadata": "exact metadata.json",
+    "sections": "exact sections.json",
+    "tables": "all exact tables/index.json and table_*.json",
+    "images": "not supplied",
+    "truncation": "disabled"
+  },
+  "manifest_sha256": "9c756060dab863015f812ba6148b96d5d21dfd5fa888652ba2fc5845c971798f"
+}

@@ -1,0 +1,72 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "These queries cover the most common verbatim phrases for reporting age ranges and summary statistics in scientific literature, including both range descriptions and summary statistic labels without assuming population or units.",
+        "search_dimensions": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in methods/results text (narrative) and baseline tables; 7 narrative chunks cover potential text mentions across cohorts, 4 table chunks accommodate multiple tables containing demographic data without assuming figure content."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "mean age",
+          "age range",
+          "baseline age",
+          "participant age distribution",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover statistical reporting variants (mean/median implied via 'mean age'), descriptive ranges ('age range'), cohort study terminology ('baseline age'), and population context ('participant age distribution') to capture non-literal phrasing in methods sections and tables without relying on 'age' as a standalone term.",
+        "search_dimensions": [
+          "statistical summary descriptors (mean/median)",
+          "age distribution reporting",
+          "cohort study baseline terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Participant age is typically reported in methods narrative (7 chunks) and characteristic tables (4 chunks); figures rarely contain statistical age descriptors per standard MR study reporting practices."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "median age",
+      "age (years)",
+      "age",
+      "age participants",
+      "baseline age",
+      "participant age distribution"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Participant age is typically reported in methods narrative (7 chunks) and characteristic tables (4 chunks); figures rarely contain statistical age descriptors per standard MR study reporting practices."
+    }
+  }
+}

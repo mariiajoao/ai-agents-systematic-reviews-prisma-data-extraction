@@ -1,0 +1,620 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2021",
+          "(2021)",
+          "2021.",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "Queries cover bare year string (2021), journal citation format ( (2021)), and DOI format (2021.) to capture publication year from primary source (journal citation) and fallback source (DOI) without assuming context.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in title/header (narrative) and DOI (narrative). Moderate narrative budget covers title block and header. Tables may contain citation metadata but are low-priority. Figures irrelevant for year."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "(20",
+          "doi:20",
+          "journal citation year",
+          "online publication date",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target journal citation pattern (parenthesized year after volume), DOI identifier structure, and semantic equivalents of publication year concepts to cover bibliographic metadata and fallback sources without relying on literal year strings.",
+        "search_dimensions": [
+          "journal citation volume-year format",
+          "DOI identifier year component",
+          "bibliographic metadata terminology",
+          "online publication context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Primary year source (journal citation) resides in narrative header; DOI and metadata require minimal table/figure scanning. Budget prioritizes narrative for core evidence with table fallback for metadata."
+        }
+      }
+    },
+    "queries": [
+      "2021",
+      "(2021)",
+      "2021.",
+      "year",
+      "year participants",
+      "year population",
+      "(20",
+      "doi:20"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Primary year source (journal citation) resides in narrative header; DOI and metadata require minimal table/figure scanning. Budget prioritizes narrative for core evidence with table fallback for metadata."
+    }
+  },
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "mean age",
+          "age range",
+          "age (years)",
+          "median age",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover core statistical representations of age (mean, range, median) and explicit unit specification, ensuring coverage of all required evidence types per normalisation rules without assuming population or inferring values.",
+        "search_dimensions": [
+          "summary statistics for age",
+          "age ranges",
+          "age with unit specification",
+          "median age representation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is predominantly reported in narrative text (methods section) and participant characteristic tables; figures rarely contain exact age statistics. Budget prioritizes text and tables where age metrics are standardly documented."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "mean age participants",
+          "median age cohort",
+          "age range distribution",
+          "age group categorization",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover statistical reporting (mean/median), population-level descriptors (cohort), distributional phrasing (range/distribution), and categorical framing (group categorization) to capture non-literal age reporting without relying on the term 'age' itself.",
+        "search_dimensions": [
+          "Statistical age summaries (mean/median)",
+          "Age distribution descriptors",
+          "Categorical age groupings"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely report raw age data. Budget avoids over-retrieval while covering standard reporting locations."
+        }
+      }
+    },
+    "queries": [
+      "mean age",
+      "age range",
+      "age (years)",
+      "median age",
+      "age",
+      "age participants",
+      "mean age participants",
+      "median age cohort"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely report raw age data. Budget avoids over-retrieval while covering standard reporting locations."
+    }
+  },
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "ethnicity",
+          "ancestry",
+          "race",
+          "ethnic group",
+          "ethnicity participants",
+          "ethnicity population"
+        ],
+        "query_rationale": "Queries target verbatim terminology for ethnicity/ancestry labels: 'ethnicity' (primary term), 'ancestry' (common genetic study alternative), 'race' (frequently used synonym), and 'ethnic group' (compound phrase in population descriptions). All are compact, evidence-bearing phrases likely to appear as section headers or table labels.",
+        "search_dimensions": [
+          "ethnicity/ancestry label",
+          "population reporting terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Covers typical text locations (methods/results sections) and table headers where ethnicity labels appear. 7 narrative chunks ensure coverage of paragraph-level mentions; 4 table chunks accommodates multiple tables reporting population characteristics without over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "ancestry",
+          "ethnic group",
+          "ethnic background",
+          "Chinese",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover direct synonyms (ancestry), common descriptive phrases (ethnic group, ethnic background), and a specific population label (Chinese) likely to appear in the paper's cohort description. Avoids literal terms while capturing semantic variations in genetic epidemiology reporting.",
+        "search_dimensions": [
+          "synonym for ethnicity (ancestry)",
+          "descriptive phrases for population composition (ethnic group, ethnic background)",
+          "specific population identifier (Chinese)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity descriptions primarily appear in narrative methods sections (7 chunks) and cohort tables (4 chunks). Figures rarely contain explicit ethnicity reports. Budget prioritizes narrative for contextual description and tables for structured population data."
+        }
+      }
+    },
+    "queries": [
+      "ethnicity",
+      "ancestry",
+      "race",
+      "ethnic group",
+      "ethnicity participants",
+      "ethnicity population",
+      "ethnic background",
+      "Chinese"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity descriptions primarily appear in narrative methods sections (7 chunks) and cohort tables (4 chunks). Figures rarely contain explicit ethnicity reports. Budget prioritizes narrative for contextual description and tables for structured population data."
+    }
+  },
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "FinnGen",
+          "CHARGE",
+          "UKB",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover the most common biobank names (UK Biobank, FinnGen), a prominent consortium (CHARGE), and the standard abbreviation for UK Biobank (UKB) to capture both full and abbreviated forms as they would appear verbatim in the paper.",
+        "search_dimensions": [
+          "Biobank names",
+          "Consortium names",
+          "Biobank abbreviations"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks cover standard methods section length) and may be listed in tables (4 chunks for potential cohort tables). Figures rarely contain cohort names."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank",
+          "FinnGen",
+          "CKB",
+          "China Kadoorie Biobank",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover major biobanks with international relevance (UK Biobank, FinnGen) and China-specific resources (CKB, China Kadoorie Biobank) reflecting institutional affiliations. Includes both full names and common abbreviations to capture citation variations without relying on literal terms like 'cohort' or 'biobank'.",
+        "search_dimensions": [
+          "biobank proper noun",
+          "biobank abbreviation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks) and may be tabulated (4 chunks); figures rarely contain dataset identifiers."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "FinnGen",
+      "CHARGE",
+      "UKB",
+      "cohort",
+      "cohort participants",
+      "CKB",
+      "China Kadoorie Biobank"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks) and may be tabulated (4 chunks); figures rarely contain dataset identifiers."
+    }
+  },
+  "mr_design": {
+    "field_name": "mr_design",
+    "plans": {
+      "A": {
+        "field_name": "mr_design",
+        "agent_id": "A",
+        "queries": [
+          "one-sample MR",
+          "two-sample MR",
+          "multivariable MR",
+          "bidirectional MR",
+          "mr design",
+          "mr design participants"
+        ],
+        "query_rationale": "These queries cover the four standard MR design terms explicitly listed in the field description, each representing a distinct verbatim phrase likely to appear in the methods section. They are complementary as they target the exact lexical forms without semantic expansion.",
+        "search_dimensions": [
+          "MR design terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires exhaustive text coverage (7 narrative chunks) for methods description and potential table summaries (4 table chunks), with no expected figure content for design terminology."
+        }
+      },
+      "B": {
+        "field_name": "mr_design",
+        "agent_id": "B",
+        "queries": [
+          "separate cohorts for exposure and outcome analysis",
+          "single cohort application for causal inference",
+          "simultaneous multiple exposure adjustment",
+          "causal directionality testing in both pathways",
+          "mr design",
+          "mr design participants"
+        ],
+        "query_rationale": "Queries cover cohort structure (one-sample vs two-sample), exposure multiplicity (multivariable), and directionality (bidirectional) through descriptive phrases matching scientific paraphrasing in methods sections, avoiding direct terminology repetition.",
+        "search_dimensions": [
+          "Cohort structure (single vs. separate samples)",
+          "Exposure multiplicity (univariate vs. multivariable)",
+          "Directionality (unidirectional vs. bidirectional)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Methods section (narrative) is primary for design description; tables may list analysis parameters; figures unlikely to contain design specifications."
+        }
+      }
+    },
+    "queries": [
+      "one-sample MR",
+      "two-sample MR",
+      "multivariable MR",
+      "bidirectional MR",
+      "mr design",
+      "mr design participants",
+      "separate cohorts for exposure and outcome analysis",
+      "single cohort application for causal inference"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Methods section (narrative) is primary for design description; tables may list analysis parameters; figures unlikely to contain design specifications."
+    }
+  },
+  "genetic_instrument": {
+    "field_name": "genetic_instrument",
+    "plans": {
+      "A": {
+        "field_name": "genetic_instrument",
+        "agent_id": "A",
+        "queries": [
+          "genetic instrument",
+          "genetic score",
+          "polygenic score",
+          "instrumental variable",
+          "genetic instrument participants",
+          "genetic instrument population"
+        ],
+        "query_rationale": "These queries cover the most common verbatim terms used in MR literature for genetic instruments: direct labels ('genetic instrument'), score-based descriptions ('genetic score', 'polygenic score'), and standard technical terminology ('instrumental variable'). Each query targets distinct lexical forms without assuming exposure context.",
+        "search_dimensions": [
+          "genetic instrument label",
+          "genetic score description",
+          "polygenic score description",
+          "instrumental variable term"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Genetic instruments are typically described in methods narrative (7 chunks) and may be tabulated (4 table chunks). Figures are irrelevant as instruments are textual/numerical, not visual."
+        }
+      },
+      "B": {
+        "field_name": "genetic_instrument",
+        "agent_id": "B",
+        "queries": [
+          "copper genetic score",
+          "zinc genetic score",
+          "copper instrumental variants",
+          "zinc instrumental variants",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "Queries cover both exposures (copper/zinc) and dual instrument forms (score vs. variants) using scientific synonyms ('instrumental' for 'instrument', 'score' for polygenic risk score) to capture non-literal descriptions. Avoids lexical repetition of 'genetic instrument' while targeting methodological context.",
+        "search_dimensions": [
+          "exposure-specific instrument description (copper/zinc)",
+          "instrument form (score vs. variant-based)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Instrument description typically appears in methods narrative (7 chunks) and may be tabulated (4 chunks); figures unlikely to contain instrument specifications per MR methodology conventions."
+        }
+      }
+    },
+    "queries": [
+      "genetic instrument",
+      "genetic score",
+      "polygenic score",
+      "instrumental variable",
+      "genetic instrument participants",
+      "genetic instrument population",
+      "copper genetic score",
+      "zinc genetic score"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Instrument description typically appears in methods narrative (7 chunks) and may be tabulated (4 chunks); figures unlikely to contain instrument specifications per MR methodology conventions."
+    }
+  },
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "copper",
+          "zinc",
+          "circulating copper",
+          "circulating zinc",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover base terms (copper/zinc) and title-derived descriptive phrases (circulating copper/zinc), ensuring retrieval of both simplified and contextually precise exposure names as reported in the paper without assuming additional terminology.",
+        "search_dimensions": [
+          "exposure trait names (e.g., 'copper', 'zinc')",
+          "exposure trait descriptions (e.g., 'circulating copper', 'circulating zinc')"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposures are typically named in narrative text (methods/results) and tabulated; figures rarely contain explicit exposure trait labels as standalone strings."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "circulating metal concentrations",
+          "trace element biomarker levels",
+          "Cu serum concentration metrics",
+          "Zn plasma concentration metrics",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries capture exposure traits through contextual biomarker terminology (circulating metal, trace element), alternative measurement terms (concentrations, metrics), and anatomical specificity (serum/plasma) to recover evidence where paper uses clinical/analytical phrasing instead of direct 'copper/zinc' references. Chemical symbols (Cu/Zn) are integrated with standard biomarker descriptors to cover table headers and methodological sections.",
+        "search_dimensions": [
+          "biomarker measurement context (serum/plasma, concentration metrics)",
+          "clinical terminology for trace elements (metal, biomarker, trace element)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure traits appear in methods narrative (7 chunks) for analytical descriptions and in tables (4 chunks) for instrument/exposure listings; avoids figure over-retrieval as tables contain primary exposure listings per MR study conventions."
+        }
+      }
+    },
+    "queries": [
+      "copper",
+      "zinc",
+      "circulating copper",
+      "circulating zinc",
+      "exposure",
+      "exposure participants",
+      "circulating metal concentrations",
+      "trace element biomarker levels"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposure traits appear in methods narrative (7 chunks) for analytical descriptions and in tables (4 chunks) for instrument/exposure listings; avoids figure over-retrieval as tables contain primary exposure listings per MR study conventions."
+    }
+  },
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "participants:",
+          "cases and controls",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "Queries cover standard lexical forms: 'sample size' (direct term), 'n =' (common abbreviation), 'participants: ' (explicit participant count reference), and 'cases and controls' (required by normalisation rules for case-control reporting). All are verbatim phrases likely to appear in MR methodology sections.",
+        "search_dimensions": [
+          "sample size",
+          "n =",
+          "participants",
+          "cases and controls"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Multiple sample size mentions expected across exposure/outcome/replication analyses (7 narrative chunks). Tables commonly report sample sizes (4 table chunks). Figures unlikely to contain verbatim participant counts."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "mr analysis participants",
+          "exposure analysis participants",
+          "outcome analysis participants",
+          "replication analysis participants",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target the overall MR analysis and labeled components (exposure, outcome, replication) using 'analysis' to avoid literal terms and 'participants' as a synonym for participant count. This covers the requirement to label each sample type when reported while using semantic variations common in genetic epidemiology literature.",
+        "search_dimensions": [
+          "participant count in MR analysis context",
+          "labeled sample types (exposure, outcome, replication)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is typically reported in methods (1-2 mentions), results (2-3 mentions), and tables (2-3 entries). Budget allocates 7 narrative chunks for multi-section text mentions and 4 table chunks to cover potential table entries with labeled sample sizes."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "participants:",
+      "cases and controls",
+      "sample size participants",
+      "sample size population",
+      "mr analysis participants",
+      "exposure analysis participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size is typically reported in methods (1-2 mentions), results (2-3 mentions), and tables (2-3 entries). Budget allocates 7 narrative chunks for multi-section text mentions and 4 table chunks to cover potential table entries with labeled sample sizes."
+    }
+  },
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "copper osteoarthritis",
+          "zinc osteoarthritis",
+          "copper rheumatoid arthritis",
+          "zinc rheumatoid arthritis",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover all four exposure-outcome pairs (copper/osteoarthritis, zinc/osteoarthritis, copper/rheumatoid arthritis, zinc/rheumatoid arthritis) as explicitly referenced in the title and required by the field description. Each query targets the most compact, verbatim phrase likely to appear in the paper's text or table headers for the main findings.",
+        "search_dimensions": [
+          "copper-osteoarthritis relationship",
+          "zinc-osteoarthritis relationship",
+          "copper-rheumatoid arthritis relationship",
+          "zinc-rheumatoid arthritis relationship"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Main findings summarized in text (7 narrative chunks) and detailed in results table (4 table chunks); figures not expected to contain primary numerical findings per study type."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "genetically determined copper zinc osteoarthritis significant link",
+          "genetically predicted zinc copper rheumatoid arthritis no effect",
+          "circulating copper zinc osteoarthritis effect size confidence interval",
+          "genetically influenced zinc copper rheumatoid arthritis null association",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Query 1 uses 'genetically determined' and 'significant link' to capture positive association alternative phrasing. Query 2 employs 'no effect' and 'zinc copper' order variation for negative finding. Query 3 targets effect size reporting with 'confidence interval' as key evidence dimension. Query 4 uses 'genetically influenced' and 'null association' to distinguish evidence of no effect from lack of evidence.",
+        "search_dimensions": [
+          "positive exposure-outcome relationship with non-lexical association terminology",
+          "negative exposure-outcome relationship with evidence of no effect phrasing",
+          "effect estimate reporting structure including uncertainty metrics",
+          "exposure-outcome pair ordering and negation variants for negative findings"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Main findings typically appear in narrative results text (7 chunks) and may be summarized in tables (4 chunks). Figures rarely contain primary association statements. Budget prioritizes text for semantic variations and tables for effect estimate presentation."
+        }
+      }
+    },
+    "queries": [
+      "copper osteoarthritis",
+      "zinc osteoarthritis",
+      "copper rheumatoid arthritis",
+      "zinc rheumatoid arthritis",
+      "findings",
+      "findings participants",
+      "genetically determined copper zinc osteoarthritis significant link",
+      "genetically predicted zinc copper rheumatoid arthritis no effect"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Main findings typically appear in narrative results text (7 chunks) and may be summarized in tables (4 chunks). Figures rarely contain primary association statements. Budget prioritizes text for semantic variations and tables for effect estimate presentation."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "agent_id": "B",
+  "field_name": "year",
+  "queries": [
+    "journal reference year",
+    "DOI publication year",
+    "online release year",
+    "citation year"
+  ],
+  "query_rationale": "Queries avoid literal terms like 'publication year' by focusing on contextual sources (journal reference, DOI, online release) and semantic synonyms ('citation year'). Each targets distinct evidence dimensions where the year might be embedded without explicit labeling.",
+  "search_dimensions": [
+    "journal citation metadata",
+    "DOI identifier structure",
+    "online publication timestamp",
+    "bibliographic citation context"
+  ],
+  "evidence_budget": {
+    "narrative_chunks": 7,
+    "table_chunks": 4,
+    "figure_chunks": 0,
+    "budget_rationale": "Year is primarily in narrative header (journal reference/DOI), so 7 narrative chunks cover header, abstract, and metadata. Tables are included as fallback despite low relevance (e.g., journal volume tables). Figures are irrelevant for year extraction."
+  }
+}

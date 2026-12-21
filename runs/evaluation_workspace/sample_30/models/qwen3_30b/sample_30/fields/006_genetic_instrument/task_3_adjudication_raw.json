@@ -1,0 +1,45 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "genetic_instrument",
+      "status": "found",
+      "selected_source": "B",
+      "selected_candidate_rank": 7,
+      "final_value": "calcium genetic score (calcium-GS)",
+      "verbatim": "tested for associations between calcium genetic score (calcium-GS) and 925 disease outcomes",
+      "confidence": 0.95,
+      "completeness_confidence": 0.95,
+      "needs_human_review": false,
+      "has_relevant_alternative": false,
+      "rationale": "The field requires the genetic instrument used in the analysis, not the variants themselves. The paper explicitly states the instrument is the calcium genetic score (calcium-GS), not the individual variants. Specialist B correctly identifies this instrument, while Specialist A incorrectly lists the variants as the instrument.",
+      "selection_reasoning": "Specialist B's candidate 7 (rank 7) correctly identifies 'calcium genetic score (calcium-GS)' as the instrument, directly supported by the Abstract: 'tested for associations between calcium genetic score (calcium-GS) and 925 disease outcomes'. The Methods section confirms the score is derived from the variants but states the instrument is the score: 'We derived a weighted genetic score for the serum calcium concentration (calcium-GS)'. Specialist A's candidate 2 incorrectly lists the variants as the instrument, when the paper states the variants are used to create the score (the actual instrument). The normalisation rule requires preserving the full reported description, and 'calcium genetic score (calcium-GS)' is the exact phrase used in the paper. Specialist B's candidate 7 has higher confidence (0.95) than Specialist A's candidate 2 (0.95), but the evidence quality and field fit make Specialist B's answer correct. The evidence is direct, explicit, and matches the field definition of 'genetic variants or scores used as instruments'.",
+      "answer_validation": {
+        "field_fit": "The value correctly identifies the instrument (score) rather than the variants, matching the field definition.",
+        "scope_fit": "The value refers to the instrument used in the main analysis, not background work or other studies.",
+        "value_supported": "The value is directly supported by the Abstract and Methods sections, which explicitly state 'calcium genetic score (calcium-GS)' as the instrument.",
+        "coverage_complete": "The value provides the complete instrument name as reported in the paper, including the full description required by normalisation rules.",
+        "unresolved_conflict": false,
+        "issues": [],
+        "components": [],
+        "assessment_target": {
+          "field_name": "genetic_instrument",
+          "description": "The genetic variants or scores used as instruments for each exposure.",
+          "normalisation_rules": "Preserve reported identifiers, counts and score descriptions. Distinguish instruments used from variants merely available or initially selected.",
+          "validation_constraints": {
+            "type": "string",
+            "required": true,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "enum": null,
+            "items": null,
+            "properties": null
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "MR findings",
+          "exposure-outcome relationship",
+          "95% CI",
+          "no significant association",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries target verbatim phrases for MR findings (section introduction), exposure-outcome context (relationship description), uncertainty metrics (effect estimate reporting), and evidence of no effect (distinguishing from lack of evidence). Each captures a distinct evidence dimension without overlap.",
+        "search_dimensions": [
+          "MR findings",
+          "exposure-outcome relationship",
+          "effect estimates with uncertainty",
+          "evidence of no effect"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires comprehensive narrative coverage of results text and table content; figures unlikely to contain primary findings. Budget prioritizes text-based evidence where findings are explicitly reported."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "schooling joint disease mendelian randomization causal estimate",
+          "educational attainment metabolic phenotype mr effect",
+          "metabolic trait osteoarthritis instrumental variable estimate",
+          "genetic score for education degenerative joint disease mr",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover distinct exposure-outcome relationships: 1) direct education-OA effect using 'schooling' and 'joint disease' synonyms; 2) education-metabolic trait relationship using 'educational attainment' and 'metabolic phenotype'; 3) metabolic trait-OA relationship using 'instrumental variable' (MR method synonym) and 'metabolic trait'; 4) direct effect with 'genetic score' (exposure proxy) and 'degenerative joint disease' (OA synonym). All avoid literal terms while capturing semantic variants of exposure, outcome, and MR methodology.",
+        "search_dimensions": [
+          "exposure: education (synonyms: schooling, educational attainment, genetic score)",
+          "outcome: osteoarthritis (synonyms: joint disease, degenerative joint disease, OA)",
+          "relationship: causal effect (synonyms: instrumental variable estimate, mr effect, causal estimate)",
+          "mediator: metabolic traits (synonyms: metabolic phenotype, metabolic trait)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires comprehensive coverage of text descriptions (7 narrative chunks for methodological context and effect interpretation) and tables (4 table chunks for effect estimates across relationships). Figures are irrelevant as findings are text/table-based. Budget balances thoroughness with efficiency for MR-specific evidence."
+        }
+      }
+    },
+    "queries": [
+      "MR findings",
+      "exposure-outcome relationship",
+      "95% CI",
+      "no significant association",
+      "findings",
+      "findings participants",
+      "schooling joint disease mendelian randomization causal estimate",
+      "educational attainment metabolic phenotype mr effect"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires comprehensive coverage of text descriptions (7 narrative chunks for methodological context and effect interpretation) and tables (4 table chunks for effect estimates across relationships). Figures are irrelevant as findings are text/table-based. Budget balances thoroughness with efficiency for MR-specific evidence."
+    }
+  }
+}

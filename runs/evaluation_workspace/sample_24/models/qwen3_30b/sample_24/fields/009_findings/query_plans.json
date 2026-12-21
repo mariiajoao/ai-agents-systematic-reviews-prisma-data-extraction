@@ -1,0 +1,69 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "MR analysis showed",
+          "significant causal effect",
+          "no significant association",
+          "effect estimate (95% CI",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover key verbatim phrases for introducing findings (MR analysis showed), positive direction (significant causal effect), negative direction (no significant association), and numerical reporting structure (effect estimate (95% CI). Each targets distinct lexical patterns in MR reporting without overlapping phrasing.",
+        "search_dimensions": [
+          "Direction of effect (positive/negative/no effect)",
+          "Effect estimate with confidence interval"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Main findings typically appear in narrative text (7 chunks) and summary tables (4 chunks); figures rarely contain verbatim effect estimates. Budget prioritizes text-based evidence matching lexical queries."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "causal relationship between body mass index and osteoarthritis",
+          "effect size of BMI on osteoarthritis risk",
+          "genetic evidence for BMI causing osteoarthritis",
+          "causal inference from genetic data on BMI and osteoarthritis",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover causal relationship (Query 1), quantitative effect estimate (Query 2), genetic evidence context (Query 3), and causal inference method (Query 4) without using 'MR' or literal terms. Each targets distinct evidence dimensions while avoiding lexical repetition of Planner A's approach.",
+        "search_dimensions": [
+          "causal relationship",
+          "effect estimate"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Main findings expected in results narrative and a results table; abstract may summarize but detailed estimates likely in results section and table. Narrative covers causal direction, table provides effect estimates with uncertainty."
+        }
+      }
+    },
+    "queries": [
+      "MR analysis showed",
+      "significant causal effect",
+      "no significant association",
+      "effect estimate (95% CI",
+      "findings",
+      "findings participants",
+      "causal relationship between body mass index and osteoarthritis",
+      "effect size of BMI on osteoarthritis risk"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Main findings expected in results narrative and a results table; abstract may summarize but detailed estimates likely in results section and table. Narrative covers causal direction, table provides effect estimates with uncertainty."
+    }
+  }
+}

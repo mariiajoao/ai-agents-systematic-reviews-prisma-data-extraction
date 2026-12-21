@@ -1,0 +1,69 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "hip replacement OR 95% CI",
+          "knee replacement OR 95% CI",
+          "smoking hip replacement",
+          "smoking knee replacement",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries 1-2 target effect estimates with uncertainty (OR, 95% CI) for each outcome; Queries 3-4 target exposure-outcome pairs in text to locate context for findings.",
+        "search_dimensions": [
+          "exposure-outcome relationship (smoking with hip/knee replacement)",
+          "effect estimate with uncertainty (OR, 95% CI)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Findings are primarily reported in results narrative (7 chunks) and results tables (4 chunks); figures unlikely to contain verbatim effect estimates."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "tobacco use association with hip replacement for osteoarthritis",
+          "cigarette smoking causal effect on knee replacement surgery",
+          "effect estimate for smoking on osteoarthritis joint replacement",
+          "smoking impact on risk of hip or knee replacement due to primary osteoarthritis",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries use semantic variations: exposure synonyms (tobacco use, cigarette smoking), outcome descriptors (hip/knee replacement, joint replacement, surgery), and MR-specific concepts (association, causal effect, effect estimate, impact) to capture findings without literal terms. They cover both joint types and explicitly include primary osteoarthritis context to avoid misattribution.",
+        "search_dimensions": [
+          "exposure and outcome terminology variations",
+          "MR effect estimate reporting conventions"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Results section narrative typically contains directional findings and effect descriptions; 7 chunks ensure coverage of key paragraphs. Tables likely hold effect estimates with uncertainty; 4 chunks accommodate potential tables of causal estimates without overfetching."
+        }
+      }
+    },
+    "queries": [
+      "hip replacement OR 95% CI",
+      "knee replacement OR 95% CI",
+      "smoking hip replacement",
+      "smoking knee replacement",
+      "findings",
+      "findings participants",
+      "tobacco use association with hip replacement for osteoarthritis",
+      "cigarette smoking causal effect on knee replacement surgery"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Results section narrative typically contains directional findings and effect descriptions; 7 chunks ensure coverage of key paragraphs. Tables likely hold effect estimates with uncertainty; 4 chunks accommodate potential tables of causal estimates without overfetching."
+    }
+  }
+}

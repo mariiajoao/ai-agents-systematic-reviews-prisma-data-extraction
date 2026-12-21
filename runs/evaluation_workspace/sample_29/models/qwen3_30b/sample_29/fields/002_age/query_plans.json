@@ -1,0 +1,72 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "mean age",
+          "age range",
+          "age (years)",
+          "median age",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover core statistical representations of age (mean, range, median) and explicit unit specification, ensuring coverage of all required evidence types per normalisation rules without assuming population or inferring values.",
+        "search_dimensions": [
+          "summary statistics for age",
+          "age ranges",
+          "age with unit specification",
+          "median age representation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is predominantly reported in narrative text (methods section) and participant characteristic tables; figures rarely contain exact age statistics. Budget prioritizes text and tables where age metrics are standardly documented."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "mean age participants",
+          "median age cohort",
+          "age range distribution",
+          "age group categorization",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover statistical reporting (mean/median), population-level descriptors (cohort), distributional phrasing (range/distribution), and categorical framing (group categorization) to capture non-literal age reporting without relying on the term 'age' itself.",
+        "search_dimensions": [
+          "Statistical age summaries (mean/median)",
+          "Age distribution descriptors",
+          "Categorical age groupings"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely report raw age data. Budget avoids over-retrieval while covering standard reporting locations."
+        }
+      }
+    },
+    "queries": [
+      "mean age",
+      "age range",
+      "age (years)",
+      "median age",
+      "age",
+      "age participants",
+      "mean age participants",
+      "median age cohort"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely report raw age data. Budget avoids over-retrieval while covering standard reporting locations."
+    }
+  }
+}

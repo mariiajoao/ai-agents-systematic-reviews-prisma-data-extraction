@@ -1,0 +1,69 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "UK Biobank cohort",
+          "cohort",
+          "cohort participants",
+          "cohort population",
+          "cohort cohort"
+        ],
+        "query_rationale": "The first query captures the direct name 'UK Biobank' as explicitly stated in the abstract. The second query targets the common phrase 'UK Biobank cohort' that may appear when describing the cohort's role in the analysis, ensuring coverage of both the bare name and its contextual usage.",
+        "search_dimensions": [
+          "cohort name",
+          "biobank name"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The cohort name is expected in abstract (narrative), methods (narrative), and potentially tables listing study cohorts. 7 narrative chunks cover multiple textual occurrences; 4 table chunks address possible cohort listings in tables. Figures rarely contain verbatim cohort names."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "UKB",
+          "UK-based biobank",
+          "large-scale population biobank",
+          "cohort",
+          "cohort participants",
+          "cohort population"
+        ],
+        "query_rationale": "Queries cover the common abbreviation (UKB), a descriptive phrase based on geographic and cohort type (UK-based biobank), and a scale/population descriptor (large-scale population biobank). These capture semantic variations where the paper might describe the cohort without using the exact name, avoiding literal repetition of 'UK Biobank'.",
+        "search_dimensions": [
+          "cohort name variations (including abbreviation and descriptive phrases)",
+          "cohort population context (UK-based)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Prioritizes comprehensive coverage of narrative text where cohort references typically appear (abstract, methods, results), with moderate table coverage for potential cohort listings. Figure analysis is excluded as cohort names are rarely depicted visually."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "UK Biobank cohort",
+      "cohort",
+      "cohort participants",
+      "cohort population",
+      "cohort cohort",
+      "UKB",
+      "UK-based biobank"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Prioritizes comprehensive coverage of narrative text where cohort references typically appear (abstract, methods, results), with moderate table coverage for potential cohort listings. Figure analysis is excluded as cohort names are rarely depicted visually."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "\"UK Biobank participants were of European ancestry\"",
+          "\"study population was of European descent\"",
+          "\"ethnicity: White British\"",
+          "\"ethnic group: European\"",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "The queries target exact phrases that the paper is likely to use to describe the ancestry of its participants. They cover the most common descriptors (European ancestry, White British) and generic labels (ethnicity, ethnic group) while anchoring them to the study context (UK Biobank, study population).",
+        "search_dimensions": [
+          "ethnicity terminology",
+          "population ancestry description"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The field is a textual attribute; narrative passages are expected to contain the key terms, while tables may list participant characteristics. No figures are anticipated to report ethnicity."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank cohort ethnicity composition",
+          "self‑reported ancestry of participants in coffee MR study",
+          "population ancestry reported in Mendelian randomisation analysis",
+          "ethnic background of study sample described in article",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Each query uses a distinct phrasing that targets the same concept: ethnicity or ancestry of the analysed population. The first focuses on the cohort name, the second on self‑reporting, the third on the methodological context, and the fourth on the general description. This diversity increases the chance of retrieving all relevant narrative and tabular evidence.",
+        "search_dimensions": [
+          "population ethnicity description",
+          "ancestry reporting"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in the methods or results text and in tables summarising cohort characteristics; figures rarely contain this detail. Allocating more narrative and table chunks maximises coverage while keeping the search focused."
+        }
+      }
+    },
+    "queries": [
+      "\"UK Biobank participants were of European ancestry\"",
+      "\"study population was of European descent\"",
+      "\"ethnicity: White British\"",
+      "\"ethnic group: European\"",
+      "ethnicity",
+      "ethnicity participants",
+      "UK Biobank cohort ethnicity composition",
+      "self‑reported ancestry of participants in coffee MR study"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity is typically reported in the methods or results text and in tables summarising cohort characteristics; figures rarely contain this detail. Allocating more narrative and table chunks maximises coverage while keeping the search focused."
+    }
+  }
+}

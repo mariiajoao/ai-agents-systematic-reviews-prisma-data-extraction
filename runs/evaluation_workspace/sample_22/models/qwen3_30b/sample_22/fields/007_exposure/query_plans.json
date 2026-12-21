@@ -1,0 +1,69 @@
+{
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "blood levels of iron",
+          "blood levels of copper",
+          "blood iron",
+          "blood copper",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover full descriptive phrases ('blood levels of iron/copper') and common shorthand ('blood iron/copper') as verified in the document context, ensuring lexical coverage of both explicit and compact evidence-bearing terms for each exposure trait.",
+        "search_dimensions": [
+          "exposure trait name for iron",
+          "exposure trait name for copper"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure traits are typically described in narrative text (methods/results) and may appear in tables; 7 narrative chunks cover main text sections while 4 table chunks address potential exposure listings in tables."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "blood iron concentration",
+          "serum copper levels",
+          "iron in circulation",
+          "copper plasma metrics",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "Queries cover semantic variations: 1) 'concentration' as alternative to 'levels' for quantification, 2) 'serum' as specific blood component (vs. general 'blood'), 3) 'in circulation' for physiological context of blood-borne traits, 4) 'plasma metrics' for technical measurement terminology. All avoid literal 'blood levels' while capturing the same exposure concepts.",
+        "search_dimensions": [
+          "quantitative measurement terminology (concentration, levels, metrics)",
+          "physiological context (circulation, serum, plasma)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposure terms primarily appear in methods narrative (7 chunks) and variable tables (4 chunks); figures unlikely to contain variable names. Prioritizes narrative for contextual phrasing variations."
+        }
+      }
+    },
+    "queries": [
+      "blood levels of iron",
+      "blood levels of copper",
+      "blood iron",
+      "blood copper",
+      "exposure",
+      "exposure participants",
+      "blood iron concentration",
+      "serum copper levels"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposure terms primarily appear in methods narrative (7 chunks) and variable tables (4 chunks); figures unlikely to contain variable names. Prioritizes narrative for contextual phrasing variations."
+    }
+  }
+}

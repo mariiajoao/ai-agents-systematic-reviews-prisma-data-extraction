@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2020",
+          "2020,",
+          "2020.",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "Queries cover the exact year string '2020' and common punctuation variants (comma/period) that may appear in journal citation or DOI contexts, ensuring coverage of the primary bibliographic source without overcomplicating the search.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 2,
+          "table_chunks": 0,
+          "figure_chunks": 0,
+          "budget_rationale": "The year is a single token in bibliographic metadata; two narrative chunks suffice to cover header citation and DOI without over-allocating for a simple field."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal reference year",
+          "DOI publication year",
+          "online release year",
+          "citation year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries avoid literal terms like 'publication year' by focusing on contextual sources (journal reference, DOI, online release) and semantic synonyms ('citation year'). Each targets distinct evidence dimensions where the year might be embedded without explicit labeling.",
+        "search_dimensions": [
+          "journal citation metadata",
+          "DOI identifier structure",
+          "online publication timestamp",
+          "bibliographic citation context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Year is primarily in narrative header (journal reference/DOI), so 7 narrative chunks cover header, abstract, and metadata. Tables are included as fallback despite low relevance (e.g., journal volume tables). Figures are irrelevant for year extraction."
+        }
+      }
+    },
+    "queries": [
+      "2020",
+      "2020,",
+      "2020.",
+      "year",
+      "year participants",
+      "year population",
+      "journal reference year",
+      "DOI publication year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Year is primarily in narrative header (journal reference/DOI), so 7 narrative chunks cover header, abstract, and metadata. Tables are included as fallback despite low relevance (e.g., journal volume tables). Figures are irrelevant for year extraction."
+    }
+  }
+}

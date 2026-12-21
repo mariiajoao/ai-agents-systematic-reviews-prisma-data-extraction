@@ -1,0 +1,73 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "Age",
+          "age:",
+          "age participants",
+          "age population"
+        ],
+        "query_rationale": "Queries cover core verbatim phrases: 'age range' for range reporting, 'mean age' for summary statistics, 'Age' for table headers (common in participant tables), and 'age:' for colon-delimited text formatting. All are compact, literal, and reflect standard medical reporting conventions without semantic assumptions.",
+        "search_dimensions": [
+          "Age range reporting",
+          "Mean age summary statistics",
+          "Age table header",
+          "Age colon-delimited text"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in methods narrative (7 chunks) and participant tables (4 chunks). Figures rarely contain demographic age data; budget prioritizes high-probability locations while avoiding over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "years of age participants",
+          "mean years participants",
+          "age range cohort",
+          "demographic age statistics",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries avoid literal 'age' by leveraging unit-based phrasing ('years of age'), statistical context ('mean years'), cohort-specific descriptors ('age range cohort'), and demographic framing ('demographic age statistics'). Each targets distinct evidence dimensions: unit-based reporting, statistical presentation, cohort characterization, and demographic categorization without assuming fixed terminology.",
+        "search_dimensions": [
+          "unit-based age reporting (years)",
+          "statistical presentation of age (mean/median)",
+          "cohort characterization (age range)",
+          "demographic context (age statistics)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in narrative methods sections (7 chunks) and baseline tables (4 chunks). Figures rarely contain age statistics. Budget prioritizes narrative for direct textual evidence and tables for structured demographic data."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "Age",
+      "age:",
+      "age participants",
+      "age population",
+      "years of age participants",
+      "mean years participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age is typically reported in narrative methods sections (7 chunks) and baseline tables (4 chunks). Figures rarely contain age statistics. Budget prioritizes narrative for direct textual evidence and tables for structured demographic data."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "number of participants in the MR analyses",
+          "sample size for exposure and outcome",
+          "cases and controls in the study",
+          "total participants in the cohort",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "These queries target the exact terminology likely to be used in the document to describe the number of participants in the Mendelian Randomization analyses. They cover direct mentions of sample size, as well as specific labels for exposure, outcome, cases, and controls.",
+        "search_dimensions": [
+          "participant counts",
+          "study sample labels"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The evidence budget prioritizes narrative chunks for descriptive text and table chunks for structured data, as sample sizes are likely to be reported in both text and tables."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "What is the number of individuals included in the Mendelian Randomization analysis?",
+          "How many participants were involved in the genetic association study?",
+          "What is the total number of subjects examined in the instrumental variable analysis?",
+          "Can you provide the count of individuals in the exposure and outcome groups?",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "These queries are designed to capture the sample size information using alternative scientific terminology and relationships. They target different aspects of the study design to ensure comprehensive recall of the relevant data.",
+        "search_dimensions": [
+          "Study population and design",
+          "Genetic association analysis",
+          "Instrumental variable methodology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The budget allocates more chunks to narrative text to capture detailed descriptions of the study population and analysis methods. Tables are also prioritized to extract structured data on sample sizes."
+        }
+      }
+    },
+    "queries": [
+      "number of participants in the MR analyses",
+      "sample size for exposure and outcome",
+      "cases and controls in the study",
+      "total participants in the cohort",
+      "sample size",
+      "sample size participants",
+      "What is the number of individuals included in the Mendelian Randomization analysis?",
+      "How many participants were involved in the genetic association study?"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "The budget allocates more chunks to narrative text to capture detailed descriptions of the study population and analysis methods. Tables are also prioritized to extract structured data on sample sizes."
+    }
+  }
+}
