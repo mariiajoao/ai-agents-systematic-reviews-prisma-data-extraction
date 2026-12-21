@@ -1,0 +1,606 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "\"June 2019\"",
+          "\"2019.71\"",
+          "\"Vol. 71, No. 6, June 2019\"",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The first query targets the plain four‑digit year that may appear in metadata or text. The second captures the month‑year format common in journal citations. The third uses the volume‑year notation often found in reference lists. The fourth includes the full citation phrase, ensuring retrieval of the exact bibliographic context where the year is explicitly stated.",
+        "search_dimensions": [
+          "publication year",
+          "journal citation year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The publication year is typically mentioned in the article’s narrative introduction or in the reference section; tables may also list the year in a citation column. Figures are unlikely to contain the year verbatim."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "issue year",
+          "online release year",
+          "DOI publication year",
+          "metadata year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Each query targets a distinct source that could contain the publication year: the journal issue’s year, the date the article appeared online, the year recorded in the DOI metadata, and the year listed in the article’s own metadata. This diversity maximizes the chance of retrieving the correct four‑digit year even if terminology varies across the document.",
+        "search_dimensions": [
+          "publication date",
+          "journal issue year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of the abstract, introduction, methods, results, discussion, and references, while four table chunks capture any tables that may list the publication year. No figure chunks are needed for this field."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "\"June 2019\"",
+      "\"2019.71\"",
+      "\"Vol. 71, No. 6, June 2019\"",
+      "year",
+      "year participants",
+      "issue year",
+      "online release year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of the abstract, introduction, methods, results, discussion, and references, while four table chunks capture any tables that may list the publication year. No figure chunks are needed for this field."
+    }
+  },
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "\"mean age (years)\"",
+          "\"age range\"",
+          "\"participants aged\"",
+          "\"age (years) (median, IQR)\"",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "The queries target distinct, verbatim phrasings commonly used to report participant ages in MR studies: overall mean, explicit age ranges, descriptive wording of participant ages, and median/IQR summaries. Together they maximize coverage of narrative and tabular age reporting.",
+        "search_dimensions": [
+          "age",
+          "participant demographics"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age data are typically presented in both the main text and in tables; allocating 7 narrative and 4 table chunks ensures sufficient coverage while avoiding unnecessary figure retrieval."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "average age Malmö Diet and Cancer Study cohort",
+          "age span UK Biobank osteoarthritis participants",
+          "baseline age distribution MR participants",
+          "age of participants in abstract",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "The four queries probe distinct age descriptors (mean, range, distribution, and abstract mention) across different subpopulations (Malmö Diet and Cancer Study, UK Biobank osteoarthritis cohort, overall MR participants) and document sections, ensuring comprehensive retrieval of all reported age information.",
+        "search_dimensions": [
+          "age metric (mean, range, distribution)",
+          "population context (study cohort, subcohort, overall participants)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of methods, results, and discussion passages where age is described; four table chunks capture any tabulated age statistics; no figure chunks are needed as age data are unlikely to be presented graphically."
+        }
+      }
+    },
+    "queries": [
+      "\"mean age (years)\"",
+      "\"age range\"",
+      "\"participants aged\"",
+      "\"age (years) (median, IQR)\"",
+      "age",
+      "age participants",
+      "average age Malmö Diet and Cancer Study cohort",
+      "age span UK Biobank osteoarthritis participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of methods, results, and discussion passages where age is described; four table chunks capture any tabulated age statistics; no figure chunks are needed as age data are unlikely to be presented graphically."
+    }
+  },
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "European ancestry",
+          "White participants",
+          "Swedish participants",
+          "UK Biobank participants",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "The queries target distinct, literal phrases that the article is likely to use when describing the ancestry of its study populations. \"European ancestry\" captures a broad descriptor; \"White participants\" and \"Swedish participants\" address specific national or ethnic labels; \"UK Biobank participants\" references the cohort’s geographic origin. Together they cover the main ways ethnicity may be reported in the text and tables.",
+        "search_dimensions": [
+          "ethnicity terminology",
+          "population descriptors"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow retrieval of multiple paragraph-level mentions, while four table chunks target any tabular summaries of participant characteristics. No figure chunks are needed as ethnicity is unlikely to be depicted graphically."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer Study ancestry",
+          "UK Biobank ethnicity composition",
+          "study population ethnicity",
+          "reported genetic ancestry",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "The first query targets the specific cohort from Malmö, the second focuses on the UK Biobank cohort, the third casts a broader net over any population description in the methods, and the fourth seeks any mention of genetic ancestry that may be reported under a different heading.",
+        "search_dimensions": [
+          "population ancestry description",
+          "study cohort ethnicity"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity information is typically presented in the methods narrative and in cohort tables; figures are unlikely to contain this detail."
+        }
+      }
+    },
+    "queries": [
+      "European ancestry",
+      "White participants",
+      "Swedish participants",
+      "UK Biobank participants",
+      "ethnicity",
+      "ethnicity participants",
+      "Malmö Diet and Cancer Study ancestry",
+      "UK Biobank ethnicity composition"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity information is typically presented in the methods narrative and in cohort tables; figures are unlikely to contain this detail."
+    }
+  },
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "\"Malmö Diet and Cancer Study\"",
+          "\"UK Biobank\"",
+          "\"Malmö Diet and Cancer Study (MDCS)\"",
+          "\"UK Biobank (UKB)\"",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "The queries target the exact cohort names and their common abbreviations as they are likely to appear verbatim in the manuscript’s methods, results, and tables. Each query is distinct: the first two capture the full names, while the latter two include the parenthetical abbreviations, ensuring retrieval of all possible mentions.",
+        "search_dimensions": [
+          "cohort name",
+          "cohort abbreviation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort information is typically reported in the narrative and in tables; allocating 7 narrative and 4 table chunks maximizes coverage while keeping the search focused."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer Study",
+          "UK Biobank",
+          "Malmö Diet and Cancer Study and UK Biobank",
+          "biobank resource for MR",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "The first two queries target the explicit cohort names likely listed in the methods or results. The third query captures any combined mention that may appear in a single sentence or table. The fourth query uses a generic phrase that can retrieve alternative wording such as \"genetic epidemiology cohort\" or \"population-based dataset\" that the authors might use when describing the data source for Mendelian randomization.",
+        "search_dimensions": [
+          "cohort names",
+          "role in MR analysis"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort information is typically presented in the text and in tables; figures are unlikely to contain cohort names. Allocating more narrative and table chunks maximizes the chance of capturing all relevant mentions."
+        }
+      }
+    },
+    "queries": [
+      "\"Malmö Diet and Cancer Study\"",
+      "\"UK Biobank\"",
+      "\"Malmö Diet and Cancer Study (MDCS)\"",
+      "\"UK Biobank (UKB)\"",
+      "cohort",
+      "cohort participants",
+      "Malmö Diet and Cancer Study",
+      "UK Biobank"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort information is typically presented in the text and in tables; figures are unlikely to contain cohort names. Allocating more narrative and table chunks maximizes the chance of capturing all relevant mentions."
+    }
+  },
+  "mr_design": {
+    "field_name": "mr_design",
+    "plans": {
+      "A": {
+        "field_name": "mr_design",
+        "agent_id": "A",
+        "queries": [
+          "two-sample Mendelian randomization",
+          "one-sample Mendelian randomization",
+          "multivariable Mendelian randomization",
+          "bidirectional Mendelian randomization",
+          "mr design",
+          "mr design participants"
+        ],
+        "query_rationale": "Each query targets a distinct MR design label that is likely to appear verbatim in the article. The four terms cover the common design categories (one‑sample, two‑sample, multivariable, bidirectional) and avoid overlap, ensuring comprehensive retrieval of all reported designs.",
+        "search_dimensions": [
+          "MR design terminology",
+          "study design description"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The article is a primary research paper with multiple sections and tables; allocating 7 narrative chunks captures introduction, methods, results, and discussion, while 4 table chunks cover key tables summarizing MR analyses. No figures are expected to contain design labels."
+        }
+      },
+      "B": {
+        "field_name": "mr_design",
+        "agent_id": "B",
+        "queries": [
+          "two-sample Mendelian randomization design",
+          "multivariable MR approach",
+          "bidirectional MR analysis",
+          "study design for MR in Cardiometabolic Polygenic Risk Scores and Osteoarthritis outcomes",
+          "mr design",
+          "mr design participants"
+        ],
+        "query_rationale": "The first three queries target the most common MR design categories (two‑sample, multivariable, bidirectional) using alternative terminology, while the fourth query anchors the search in the specific article title to capture any design description that may be embedded in the manuscript or supplementary material.",
+        "search_dimensions": [
+          "MR design terminology",
+          "study design context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Narrative sections and tables are the primary venues for reporting MR design; figures are unlikely to contain this information."
+        }
+      }
+    },
+    "queries": [
+      "two-sample Mendelian randomization",
+      "one-sample Mendelian randomization",
+      "multivariable Mendelian randomization",
+      "bidirectional Mendelian randomization",
+      "mr design",
+      "mr design participants",
+      "two-sample Mendelian randomization design",
+      "multivariable MR approach"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Narrative sections and tables are the primary venues for reporting MR design; figures are unlikely to contain this information."
+    }
+  },
+  "genetic_instrument": {
+    "field_name": "genetic_instrument",
+    "plans": {
+      "A": {
+        "field_name": "genetic_instrument",
+        "agent_id": "A",
+        "queries": [
+          "\"genetic instrument\"",
+          "\"polygenic risk score\"",
+          "\"instrumental variable\"",
+          "\"SNPs used as instruments\"",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "The first query targets the exact phrase likely used to describe the instruments. The second captures the common terminology for scores (PRS). The third focuses on the methodological term for instruments in MR. The fourth seeks explicit listings of SNPs identified as instruments. Together they cover variants, scores, and methodological descriptors.",
+        "search_dimensions": [
+          "instrument type (variants vs scores)",
+          "exposure context (cardiometabolic vs osteoarthritis)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Narrative sections are expected to describe instrument selection and characteristics; tables are likely to list SNPs or PRS details. A modest figure budget is set as the article probably contains few figures."
+        }
+      },
+      "B": {
+        "field_name": "genetic_instrument",
+        "agent_id": "B",
+        "queries": [
+          "SNPs reported as instrumental variables for cardiometabolic traits",
+          "polygenic risk score components used to instrument osteoarthritis exposure",
+          "genetic variant identifiers selected for Mendelian randomization of BMI",
+          "instrumental variable set described for waist circumference in the study",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "Each query targets the same concept—genetic instruments—but frames it with different terminology (SNPs vs. polygenic risk scores vs. instrumental variable set) and varying exposure contexts (cardiometabolic traits, osteoarthritis, BMI, waist circumference). This diversity increases the chance of retrieving all relevant evidence that may be described using alternative wording or in different sections of the article.",
+        "search_dimensions": [
+          "instrument identifiers and composition",
+          "instrument selection and reporting context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The budget allocates sufficient narrative chunks to capture detailed textual descriptions and four table chunks to cover any tabulated lists of variants or score components, while figures are unlikely to contain instrument details."
+        }
+      }
+    },
+    "queries": [
+      "\"genetic instrument\"",
+      "\"polygenic risk score\"",
+      "\"instrumental variable\"",
+      "\"SNPs used as instruments\"",
+      "genetic instrument",
+      "genetic instrument participants",
+      "SNPs reported as instrumental variables for cardiometabolic traits",
+      "polygenic risk score components used to instrument osteoarthritis exposure"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "The budget allocates sufficient narrative chunks to capture detailed textual descriptions and four table chunks to cover any tabulated lists of variants or score components, while figures are unlikely to contain instrument details."
+    }
+  },
+  "exposure": {
+    "field_name": "exposure",
+    "plans": {
+      "A": {
+        "field_name": "exposure",
+        "agent_id": "A",
+        "queries": [
+          "\"exposure traits\"",
+          "\"investigated exposures\"",
+          "\"exposure variables\"",
+          "\"cardiometabolic polygenic risk scores\" exposure",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "The queries target exact phrases that are likely to appear verbatim in the article when listing the exposures examined in the MR analyses. They cover the common labels used for exposure lists, the phrasing of the investigated exposures, the generic term for exposure variables, and the specific exposure of cardiometabolic polygenic risk scores, which is central to the study.",
+        "search_dimensions": [
+          "exposure traits",
+          "genetic instruments"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The narrative is expected to describe the exposures in the methods and results sections, while tables likely list the exposure variables and corresponding genetic instruments. A modest figure budget is set to zero as the article is unlikely to contain figures dedicated to exposure lists."
+        }
+      },
+      "B": {
+        "field_name": "exposure",
+        "agent_id": "B",
+        "queries": [
+          "cardiometabolic risk factors examined as exposures in Mendelian randomization analysis",
+          "polygenic risk scores for cardiovascular traits used as instrumental variables in MR study of osteoarthritis",
+          "exposures tested for causal effect on osteoarthritis in the Malmö Diet and Cancer Study and UK Biobank",
+          "Cardiometabolic Polygenic Risk Scores and Osteoarthritis Outcomes 2019 Arthritis & Rheumatology",
+          "exposure",
+          "exposure participants"
+        ],
+        "query_rationale": "The first three queries target the exposure concept through different linguistic lenses—direct mention of risk factors, use of polygenic scores, and the specific disease outcome—ensuring retrieval of all reported exposure traits. The fourth query anchors the search to the bibliographic record, guaranteeing that any exposure list embedded in tables or supplementary material is captured via the source document.",
+        "search_dimensions": [
+          "exposure traits investigated in MR",
+          "polygenic risk score instruments"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Exposures are typically enumerated in the methods narrative and in dedicated tables; figures are unlikely to contain this list. Allocating 7 narrative and 4 table chunks balances coverage of both prose and tabular presentations."
+        }
+      }
+    },
+    "queries": [
+      "\"exposure traits\"",
+      "\"investigated exposures\"",
+      "\"exposure variables\"",
+      "\"cardiometabolic polygenic risk scores\" exposure",
+      "exposure",
+      "exposure participants",
+      "cardiometabolic risk factors examined as exposures in Mendelian randomization analysis",
+      "polygenic risk scores for cardiovascular traits used as instrumental variables in MR study of osteoarthritis"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Exposures are typically enumerated in the methods narrative and in dedicated tables; figures are unlikely to contain this list. Allocating 7 narrative and 4 table chunks balances coverage of both prose and tabular presentations."
+    }
+  },
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "\"sample size (N)\"",
+          "\"exposure sample size\"",
+          "\"outcome sample size\"",
+          "\"cases and controls\"",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "The first query targets any explicit mention of the overall sample size, often presented as N. The second and third queries isolate the exposure and outcome sample sizes, which are frequently reported separately in MR studies. The fourth query captures case‑control breakdowns that may be listed in tables or the methods section. Together they cover the full spectrum of participant counts required for the field.",
+        "search_dimensions": [
+          "sample size",
+          "case-control composition"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Participant counts are usually reported in the main text and in tables; figures rarely contain raw counts. Allocating 7 narrative chunks and 4 table chunks ensures coverage of both prose descriptions and tabulated data."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer Study participants",
+          "UK Biobank osteoarthritis cohort size",
+          "MR analysis exposure sample size",
+          "replication cohort case-control numbers",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "The four queries target distinct yet overlapping aspects of the sample size information: the first focuses on the primary Malmö cohort, the second on the UK Biobank osteoarthritis subset, the third on the exposure group within the MR analysis, and the fourth on the replication cohort’s case‑control distribution. This breadth increases the likelihood of retrieving all explicitly reported participant counts.",
+        "search_dimensions": [
+          "exposure cohort size",
+          "outcome cohort size",
+          "replication cohort case-control distribution"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size data are typically reported in the main text or in tables; figures rarely contain numeric counts. Allocating more narrative and table chunks maximizes coverage of explicit participant numbers while keeping the search efficient."
+        }
+      }
+    },
+    "queries": [
+      "\"sample size (N)\"",
+      "\"exposure sample size\"",
+      "\"outcome sample size\"",
+      "\"cases and controls\"",
+      "sample size",
+      "sample size participants",
+      "Malmö Diet and Cancer Study participants",
+      "UK Biobank osteoarthritis cohort size"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size data are typically reported in the main text or in tables; figures rarely contain numeric counts. Allocating more narrative and table chunks maximizes coverage of explicit participant numbers while keeping the search efficient."
+    }
+  },
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "\"Mendelian randomization analysis showed an odds ratio of\"",
+          "\"MR‑Egger intercept\"",
+          "\"no evidence of a causal effect\"",
+          "\"observational association between\"",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "The first query targets explicit MR effect estimates expressed as odds ratios, a common reporting format. The second captures pleiotropy diagnostics via the MR‑Egger intercept, often cited in MR studies. The third seeks statements indicating null causal findings, which are crucial for distinguishing lack of evidence. The fourth retrieves observational associations to allow contrast with MR results, as required by the normalisation rules.",
+        "search_dimensions": [
+          "effect estimates and directionality",
+          "causal inference versus observational evidence"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks should cover the main text discussion of MR findings, while four table chunks are sufficient to capture detailed MR results tables. No figure chunks are expected to contain primary MR findings in this article."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "Mendelian randomization results linking cardiometabolic polygenic risk scores to osteoarthritis risk",
+          "effect size and confidence interval for MR analysis of metabolic traits on osteoarthritis",
+          "comparison of observational and MR evidence for cardiometabolic risk and osteoarthritis",
+          "absence of causal effect in MR between cardiometabolic scores and osteoarthritis",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Each query targets a distinct semantic facet of the MR findings: the first seeks the overall causal statement, the second focuses on quantitative estimates and uncertainty, the third contrasts MR with observational results, and the fourth captures reported null or lack‑of‑effect conclusions.",
+        "search_dimensions": [
+          "direction and magnitude of causal effect",
+          "statistical uncertainty (confidence intervals, p‑values)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative excerpts should capture the main text discussion, while four table excerpts are expected to contain the numeric MR estimates and confidence intervals. No figure evidence is anticipated for this field."
+        }
+      }
+    },
+    "queries": [
+      "\"Mendelian randomization analysis showed an odds ratio of\"",
+      "\"MR‑Egger intercept\"",
+      "\"no evidence of a causal effect\"",
+      "\"observational association between\"",
+      "findings",
+      "findings participants",
+      "Mendelian randomization results linking cardiometabolic polygenic risk scores to osteoarthritis risk",
+      "effect size and confidence interval for MR analysis of metabolic traits on osteoarthritis"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative excerpts should capture the main text discussion, while four table excerpts are expected to contain the numeric MR estimates and confidence intervals. No figure evidence is anticipated for this field."
+    }
+  }
+}

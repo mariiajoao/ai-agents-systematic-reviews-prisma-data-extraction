@@ -1,0 +1,69 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "mean age",
+          "average age",
+          "age range",
+          "aged",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "These queries cover the most common verbatim phrases for age reporting: 'mean age' and 'average age' for summary statistics, 'age range' for interval descriptions, and 'aged' for descriptive age ranges in participant contexts. They avoid semantic variations and focus on exact lexical patterns likely to appear in medical study text.",
+        "search_dimensions": [
+          "age summary statistics (mean/average)",
+          "age descriptive ranges (range/aged)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age may appear in multiple narrative sections (e.g., different cohorts) and tables; 7 narrative and 4 table chunks provide sufficient coverage for typical study reporting without over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "adult participants",
+          "middle-aged cohort",
+          "older adults",
+          "aged participants",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries target alternative population descriptors (adult, middle-aged, older) and contextual phrases ('aged participants') that imply age without using the word 'age', covering common scientific reporting styles for participant age in MR studies. Each query addresses distinct contextual angles: demographic classification, cohort characterization, population focus, and verb-based age description.",
+        "search_dimensions": [
+          "Population age group descriptors (e.g., adult, middle-aged, older)",
+          "Contextual phrases describing participant age without the term 'age'"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age information is typically reported in methods sections (narrative) and participant characteristic tables; 7 narrative chunks cover the full methods text, 4 table chunks cover potential tables listing demographic characteristics, with no figures expected to contain age data."
+        }
+      }
+    },
+    "queries": [
+      "mean age",
+      "average age",
+      "age range",
+      "aged",
+      "age",
+      "age participants",
+      "adult participants",
+      "middle-aged cohort"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age information is typically reported in methods sections (narrative) and participant characteristic tables; 7 narrative chunks cover the full methods text, 4 table chunks cover potential tables listing demographic characteristics, with no figures expected to contain age data."
+    }
+  }
+}

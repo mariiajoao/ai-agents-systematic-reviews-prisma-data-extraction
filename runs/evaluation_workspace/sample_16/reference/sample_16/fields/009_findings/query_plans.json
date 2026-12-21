@@ -1,0 +1,69 @@
+{
+  "findings": {
+    "field_name": "findings",
+    "plans": {
+      "A": {
+        "field_name": "findings",
+        "agent_id": "A",
+        "queries": [
+          "MR findings",
+          "Mendelian randomisation findings",
+          "MR results",
+          "Mendelian randomisation results",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover both abbreviation (MR) and full term (Mendelian randomisation) for the analysis type, and both 'findings' and 'results' as common verbatim phrases for reporting MR outcomes in scientific literature. This ensures coverage of the paper's likely terminology without semantic expansion.",
+        "search_dimensions": [
+          "MR terminology (abbreviation vs full form)",
+          "Result description terms (findings vs results)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "MR findings are typically reported in narrative text (e.g., results sections) and tables (e.g., phenome-wide result tables); figures are uncommon for primary MR result presentation in this study type."
+        }
+      },
+      "B": {
+        "field_name": "findings",
+        "agent_id": "B",
+        "queries": [
+          "causal effect estimates from genetic instrumental variable analysis",
+          "mendelian randomisation results for coffee consumption exposure and disease outcomes",
+          "effect sizes with confidence intervals for coffee intake associations",
+          "evidence of no causal association between coffee consumption and disease endpoints",
+          "findings",
+          "findings participants"
+        ],
+        "query_rationale": "Queries cover causal effect reporting (1), exposure-outcome context (2), statistical presentation (3), and negative findings distinction (4) to capture both significant associations and evidence of no effect without lexical repetition of 'MR findings'.",
+        "search_dimensions": [
+          "Causal effect estimates with uncertainty metrics for significant exposure-outcome pairs",
+          "Explicit statements of no causal association distinguishing evidence of no effect from lack of evidence"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requires coverage of statistical reporting in text (7 chunks) and primary results table (4 table chunks) to capture effect estimates, confidence intervals, and explicit negative statements without over-retrieval of supplementary materials."
+        }
+      }
+    },
+    "queries": [
+      "MR findings",
+      "Mendelian randomisation findings",
+      "MR results",
+      "Mendelian randomisation results",
+      "findings",
+      "findings participants",
+      "causal effect estimates from genetic instrumental variable analysis",
+      "mendelian randomisation results for coffee consumption exposure and disease outcomes"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requires coverage of statistical reporting in text (7 chunks) and primary results table (4 table chunks) to capture effect estimates, confidence intervals, and explicit negative statements without over-retrieval of supplementary materials."
+    }
+  }
+}

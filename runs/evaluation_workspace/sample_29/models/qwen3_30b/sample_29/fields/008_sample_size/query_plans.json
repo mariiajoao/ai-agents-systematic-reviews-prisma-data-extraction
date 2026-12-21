@@ -1,0 +1,71 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "participants:",
+          "cases and controls",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "Queries cover standard lexical forms: 'sample size' (direct term), 'n =' (common abbreviation), 'participants: ' (explicit participant count reference), and 'cases and controls' (required by normalisation rules for case-control reporting). All are verbatim phrases likely to appear in MR methodology sections.",
+        "search_dimensions": [
+          "sample size",
+          "n =",
+          "participants",
+          "cases and controls"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Multiple sample size mentions expected across exposure/outcome/replication analyses (7 narrative chunks). Tables commonly report sample sizes (4 table chunks). Figures unlikely to contain verbatim participant counts."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "mr analysis participants",
+          "exposure analysis participants",
+          "outcome analysis participants",
+          "replication analysis participants",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target the overall MR analysis and labeled components (exposure, outcome, replication) using 'analysis' to avoid literal terms and 'participants' as a synonym for participant count. This covers the requirement to label each sample type when reported while using semantic variations common in genetic epidemiology literature.",
+        "search_dimensions": [
+          "participant count in MR analysis context",
+          "labeled sample types (exposure, outcome, replication)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is typically reported in methods (1-2 mentions), results (2-3 mentions), and tables (2-3 entries). Budget allocates 7 narrative chunks for multi-section text mentions and 4 table chunks to cover potential table entries with labeled sample sizes."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "participants:",
+      "cases and controls",
+      "sample size participants",
+      "sample size population",
+      "mr analysis participants",
+      "exposure analysis participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size is typically reported in methods (1-2 mentions), results (2-3 mentions), and tables (2-3 entries). Budget allocates 7 narrative chunks for multi-section text mentions and 4 table chunks to cover potential table entries with labeled sample sizes."
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "exposure sample",
+          "outcome sample",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "Queries target literal terminology: 'sample size' for direct labeling, 'n =' for common statistical notation, and 'exposure sample'/'outcome sample' for dimension-specific labels per normalisation rules. Avoids redundant terms like 'cohort' or 'replication' to prevent irrelevant matches.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size typically appears in text descriptions and tables; figures rarely contain explicit numerical sample size labels. Budget prioritizes text (7) and tables (4) over figures (0) based on standard MR reporting patterns."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "coffee consumption cohort size",
+          "osteoarthritis number of subjects",
+          "exposure cohort size",
+          "outcome cohort number",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries 1-2 target disease-specific contexts (coffee consumption/osteoarthritis) using epidemiological synonyms for sample size. Queries 3-4 use standard MR methodology terms ('exposure cohort', 'outcome cohort') to capture methodological context without lexical repetition. All queries avoid 'sample size' while covering exposure/outcome dimensions through distinct conceptual angles.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample sizes typically appear in methods narrative (7 chunks) and tables (4 chunks). Figures rarely contain raw participant counts in MR studies. Budget avoids over-retrieval of SNP-related metrics by focusing on disease/methodology contexts."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "exposure sample",
+      "outcome sample",
+      "sample size participants",
+      "sample size population",
+      "coffee consumption cohort size",
+      "osteoarthritis number of subjects"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample sizes typically appear in methods narrative (7 chunks) and tables (4 chunks). Figures rarely contain raw participant counts in MR studies. Budget avoids over-retrieval of SNP-related metrics by focusing on disease/methodology contexts."
+    }
+  }
+}

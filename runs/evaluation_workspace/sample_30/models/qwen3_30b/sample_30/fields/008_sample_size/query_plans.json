@@ -1,0 +1,69 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "participants",
+          "UK Biobank",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "Queries cover direct terminology ('sample size'), common abbreviation ('n ='), alternative phrasing ('participants'), and cohort context ('UK Biobank') to ensure comprehensive retrieval of verbatim sample size reports without assuming labels or calculations.",
+        "search_dimensions": [
+          "sample size terminology",
+          "participant count phrasing"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is typically reported in multiple narrative sections (methods, results) and tables. Budgeting for 7 narrative chunks and 4 table chunks ensures coverage of all potential verbatim mentions while avoiding over-retrieval of non-relevant content."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "n=",
+          "MR-PheWAS analysis participants",
+          "UK Biobank MR analysis individuals",
+          "subjects in MR analysis",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target statistical notation (n=), specific analysis terminology (MR-PheWAS), cohort context (UK Biobank), and participant synonyms (participants/individuals/subjects) to capture numerical values without lexical repetition. Each query addresses distinct linguistic patterns used in MR literature to report sample sizes.",
+        "search_dimensions": [
+          "statistical notation (n=) for sample size",
+          "participant count synonyms (participants, individuals, subjects) in MR context"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Short communication format limits text volume; 7 narrative chunks cover full text for statistical notation and synonym patterns. 4 table chunks account for potential sample size tables in MR studies while avoiding over-allocation for a brief paper."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "participants",
+      "UK Biobank",
+      "sample size participants",
+      "sample size population",
+      "n=",
+      "MR-PheWAS analysis participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Short communication format limits text volume; 7 narrative chunks cover full text for statistical notation and synonym patterns. 4 table chunks account for potential sample size tables in MR studies while avoiding over-allocation for a brief paper."
+    }
+  }
+}

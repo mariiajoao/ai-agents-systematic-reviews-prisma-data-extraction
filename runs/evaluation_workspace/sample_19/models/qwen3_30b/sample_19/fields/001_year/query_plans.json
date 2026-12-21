@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "2018",
+          "Published online",
+          "Z Rheumatol",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target exact year strings (2019 for journal citation, 2018 for online publication), bibliographic context ('Z Rheumatol' for journal citation), and explicit publication phrase ('Published online') to capture verbatim evidence without semantic interpretation.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year",
+          "bibliographic header",
+          "publication timestamp"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in header (narrative), not tables/figures. Moderate narrative budget covers header and potential contextual mentions; table budget accounts for rare year mentions in reference tables."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal volume year",
+          "issue publication year",
+          "citable year",
+          "year of journal citation",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "These queries target the same evidence dimension through distinct academic phrasings: journal volume year (standard citation format), issue publication year (common alternative phrasing), citable year (formal bibliographic term), and year of journal citation (explicit reference to citation convention). Each avoids lexical repetition of numerical years while capturing contextually relevant terminology.",
+        "search_dimensions": [
+          "journal volume year",
+          "issue publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is a document-level attribute primarily located in journal header metadata (narrative) or reference tables. Header context requires 7 narrative chunks for comprehensive coverage of citation headers. Tables may contain year in reference lists (4 chunks), while figures are irrelevant for this attribute."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "2018",
+      "Published online",
+      "Z Rheumatol",
+      "year",
+      "year participants",
+      "journal volume year",
+      "issue publication year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is a document-level attribute primarily located in journal header metadata (narrative) or reference tables. Header context requires 7 narrative chunks for comprehensive coverage of citation headers. Tables may contain year in reference lists (4 chunks), while figures are irrelevant for this attribute."
+    }
+  }
+}

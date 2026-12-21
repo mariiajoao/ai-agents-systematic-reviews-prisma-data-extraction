@@ -1,0 +1,73 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "cases and controls",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target distinct evidence dimensions required by normalisation rules: exposure, outcome, replication, and case-control samples. Each query uses exact terminology likely to appear verbatim in MR methodology sections without assuming numerical values or semantic variations.",
+        "search_dimensions": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "cases and controls"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample sizes are typically reported in narrative text (methods/results) and tables; figures rarely contain explicit sample size labels. Budget prioritizes high-likelihood locations while avoiding figure analysis."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "number of participants in the mendelian randomization analysis",
+          "genetic instrument cohort size for hormone-binding globulin",
+          "arthritis outcome sample composition including cases and controls",
+          "GWAS-derived exposure sample count",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries cover distinct evidence dimensions: 1) General MR analysis participant count (avoids 'sample' terminology), 2) Exposure sample via genetic instrument context (focuses on SHBG exposure mechanism), 3) Outcome sample structure (specifies arthritis cases/controls as per normalisation), 4) Exposure sample via GWAS methodology (alternative to 'cohort' while respecting normalisation rules). All avoid literal terms and target different conceptual angles of the field's requirements.",
+        "search_dimensions": [
+          "MR analysis participant count (general)",
+          "Exposure sample size via genetic instruments",
+          "Outcome sample structure (case-control)",
+          "Exposure sample size via GWAS methodology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size typically appears in methods/results text (7 chunks) and table footnotes (4 chunks). Figures unlikely to contain raw participant counts per normalisation rules. Budget avoids over-retrieval of SNP counts or cohort totals."
+        }
+      }
+    },
+    "queries": [
+      "exposure sample size",
+      "outcome sample size",
+      "replication sample size",
+      "cases and controls",
+      "sample size",
+      "sample size participants",
+      "number of participants in the mendelian randomization analysis",
+      "genetic instrument cohort size for hormone-binding globulin"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size typically appears in methods/results text (7 chunks) and table footnotes (4 chunks). Figures unlikely to contain raw participant counts per normalisation rules. Budget avoids over-retrieval of SNP counts or cohort totals."
+    }
+  }
+}

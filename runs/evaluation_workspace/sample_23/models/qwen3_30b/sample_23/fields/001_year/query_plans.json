@@ -1,0 +1,70 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "October 2019",
+          "Vol. 71, No. 10, October 2019",
+          "© 2019",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target the most compact and verbatim year representations: '2019' (minimal numeric form), 'October 2019' (common month-year journal format), 'Vol. 71, No. 10, October 2019' (full journal citation phrase), and '© 2019' (copyright notice). These cover distinct publication metadata contexts without assuming fixed fields.",
+        "search_dimensions": [
+          "journal citation year",
+          "publication metadata"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in header/footer (7 narrative chunks), journal metadata tables (4 table chunks), and is absent from figures. Budget prioritizes primary text over tables per evidence_preference."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "October 2019",
+          "© 2019",
+          "2019.71",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "These queries target the publication year through distinct contextual expressions: the calendar month/year in journal issue metadata (October 2019), the copyright notice format (© 2019), and the journal citation pattern (2019.71), covering all standard scientific expressions of publication year without relying on literal term matching.",
+        "search_dimensions": [
+          "journal issue date context",
+          "copyright notice format",
+          "journal citation pattern"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 1,
+          "table_chunks": 0,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is explicitly stated in the document header (a single contiguous text block), requiring only one narrative chunk to capture all contextual expressions of the year without needing table or figure analysis."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "October 2019",
+      "Vol. 71, No. 10, October 2019",
+      "© 2019",
+      "year",
+      "year participants",
+      "2019.71",
+      "year population"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is explicitly stated in the document header (a single contiguous text block), requiring only one narrative chunk to capture all contextual expressions of the year without needing table or figure analysis."
+    }
+  }
+}

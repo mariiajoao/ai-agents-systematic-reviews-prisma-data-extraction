@@ -1,0 +1,73 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "mean age",
+          "median age",
+          "age range",
+          "age (years)",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover core statistical reporting forms (mean/median), range specification, and table header conventions. Each targets distinct lexical patterns likely to appear verbatim in methods/results sections or participant tables.",
+        "search_dimensions": [
+          "mean age statistic",
+          "median age statistic",
+          "age range specification",
+          "age unit in table header"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age typically appears in narrative text (methods/results) and tables (baseline characteristics). Narrative prioritized slightly over tables as summary statistics often appear in text, but tables require dedicated chunk coverage for column headers."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "participants aged",
+          "mean years of participants",
+          "median years in cohort",
+          "table age range",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries target semantic alternatives: 'aged' for range descriptions (avoiding 'age' noun), 'mean/median years' for statistical summaries (using 'years' as proxy), and 'table age range' for structural table headers. Covers textual, statistical, and tabular reporting without lexical repetition.",
+        "search_dimensions": [
+          "age range in participant descriptions",
+          "summary statistics (mean/median) using 'years'",
+          "table headers for age metrics",
+          "cohort age distribution"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age data primarily appears in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely contain demographic age metrics."
+        }
+      }
+    },
+    "queries": [
+      "mean age",
+      "median age",
+      "age range",
+      "age (years)",
+      "age",
+      "age participants",
+      "participants aged",
+      "mean years of participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age data primarily appears in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely contain demographic age metrics."
+    }
+  }
+}

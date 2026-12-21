@@ -1,0 +1,70 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "ethnicity",
+          "ancestry",
+          "race",
+          "ethnic group",
+          "ethnicity participants",
+          "ethnicity population"
+        ],
+        "query_rationale": "Queries target verbatim terminology for ethnicity/ancestry labels: 'ethnicity' (primary term), 'ancestry' (common genetic study alternative), 'race' (frequently used synonym), and 'ethnic group' (compound phrase in population descriptions). All are compact, evidence-bearing phrases likely to appear as section headers or table labels.",
+        "search_dimensions": [
+          "ethnicity/ancestry label",
+          "population reporting terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Covers typical text locations (methods/results sections) and table headers where ethnicity labels appear. 7 narrative chunks ensure coverage of paragraph-level mentions; 4 table chunks accommodates multiple tables reporting population characteristics without over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "ancestry",
+          "ethnic group",
+          "ethnic background",
+          "Chinese",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover direct synonyms (ancestry), common descriptive phrases (ethnic group, ethnic background), and a specific population label (Chinese) likely to appear in the paper's cohort description. Avoids literal terms while capturing semantic variations in genetic epidemiology reporting.",
+        "search_dimensions": [
+          "synonym for ethnicity (ancestry)",
+          "descriptive phrases for population composition (ethnic group, ethnic background)",
+          "specific population identifier (Chinese)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity descriptions primarily appear in narrative methods sections (7 chunks) and cohort tables (4 chunks). Figures rarely contain explicit ethnicity reports. Budget prioritizes narrative for contextual description and tables for structured population data."
+        }
+      }
+    },
+    "queries": [
+      "ethnicity",
+      "ancestry",
+      "race",
+      "ethnic group",
+      "ethnicity participants",
+      "ethnicity population",
+      "ethnic background",
+      "Chinese"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity descriptions primarily appear in narrative methods sections (7 chunks) and cohort tables (4 chunks). Figures rarely contain explicit ethnicity reports. Budget prioritizes narrative for contextual description and tables for structured population data."
+    }
+  }
+}

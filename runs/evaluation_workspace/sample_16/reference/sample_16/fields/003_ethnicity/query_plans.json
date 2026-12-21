@@ -1,0 +1,71 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "White",
+          "Mixed",
+          "South Asian",
+          "Black",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "These four terms represent the standard ethnicity categories used by the UK Biobank (the study population source), which are the most compact and verbatim phrases likely to appear in the paper's methods or participant characteristics table. They cover the primary categories reported in UK Biobank studies without inferring from country affiliation.",
+        "search_dimensions": [
+          "ethnicity category labels",
+          "population ethnicity descriptors"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in methods text (narrative) and participant tables. A budget of 7 narrative chunks covers potential mentions in text descriptions, while 4 table chunks accommodates multiple tables (e.g., participant characteristics, analysis subsets). Figures rarely contain ethnicity labels."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "ancestry",
+          "ethnic group",
+          "self-reported ethnicity",
+          "population ethnicity",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover primary synonym 'ancestry' (common in genetic studies), standard terminology 'ethnic group', specific reporting method 'self-reported ethnicity', and contextual phrase 'population ethnicity' to capture variations in how the study describes the analysed population's characteristics without inferring from UK Biobank context.",
+        "search_dimensions": [
+          "genetic ancestry descriptors",
+          "population classification terminology",
+          "self-report methodology for demographic data",
+          "contextual population description phrases"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in narrative text (methods/demographics) and participant tables; figures rarely contain demographic descriptors. Budget prioritizes narrative context for precise terminology capture over table structure."
+        }
+      }
+    },
+    "queries": [
+      "White",
+      "Mixed",
+      "South Asian",
+      "Black",
+      "ethnicity",
+      "ethnicity participants",
+      "ancestry",
+      "ethnic group"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity is typically reported in narrative text (methods/demographics) and participant tables; figures rarely contain demographic descriptors. Budget prioritizes narrative context for precise terminology capture over table structure."
+    }
+  }
+}

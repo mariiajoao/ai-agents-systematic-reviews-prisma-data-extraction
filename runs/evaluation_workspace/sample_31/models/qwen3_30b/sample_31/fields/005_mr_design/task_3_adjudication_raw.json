@@ -1,0 +1,29 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "mr_design",
+      "status": "found",
+      "selected_source": "VLM",
+      "selected_candidate_rank": 1,
+      "final_value": "two-sample",
+      "verbatim": "The study uses genetic risk scores (GRSs) for CRP derived from one set of GWAS (exposure data) and summary statistics for outcomes from separate GWAS consortia (outcome data). This separation of exposure and outcome datasets aligns with the definition of two-sample Mendelian Randomization.",
+      "confidence": 0.72,
+      "completeness_confidence": 0.95,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The VLM fallback provides a clear, direct statement of the two-sample design based on the separation of exposure (CRP) and outcome data from separate GWAS consortia. The evidence from the target study explicitly states they used 'summary statistics from GWAS consortia' for outcomes, which is the defining characteristic of two-sample MR. Materialised A and B both have null final values despite their top candidates pointing to two-sample MR, while the VLM fallback provides a grounded, explicit answer.",
+      "selection_reasoning": "The VLM fallback (final_value: 'two-sample') is the best-supported answer. The evidence from the target study consistently states they used 'summary statistics from GWAS consortia' for outcomes (e.g., 'we obtained summary association statistics from GWAS consortia for a panel of 32 common somatic and psychiatric outcomes'), which is the defining characteristic of two-sample MR. Materialised A and B both have null final values despite their top candidates explicitly supporting two-sample MR. The VLM fallback directly interprets this evidence as 'two-sample' with a clear explanation of the separation of exposure and outcome datasets. The evidence is explicit, directly from the target study, and matches the field definition without requiring inference beyond what's stated in the text. The VLM fallback's confidence (0.72) is reasonable given the clear evidence, and it's the only source that provides a concrete, grounded answer.",
+      "answer_validation": {
+        "field_fit": "The value 'two-sample' directly matches the field definition and the enum of possible values (one-sample, two-sample, multivariable, bidirectional).",
+        "scope_fit": "The evidence describes the overall study design, not a subgroup or specific analysis, matching the field's scope.",
+        "value_supported": "The evidence explicitly states the use of summary statistics from GWAS consortia for outcomes, which is the defining characteristic of two-sample MR. Multiple passages confirm this (e.g., 'we obtained summary association statistics from GWAS consortia', 'To optimize power, we used summary statistics from GWAS consortia').",
+        "coverage_complete": "The value 'two-sample' fully answers the field without needing additional components. The study used only two-sample MR for the main analysis (follow-up analyses using individual-level data are not the main design).",
+        "unresolved_conflict": "None. All evidence consistently supports two-sample MR.",
+        "issues": "None. The evidence is explicit and directly supports the value.",
+        "components": [],
+        "assessment_target": "mr_design"
+      }
+    }
+  ]
+}

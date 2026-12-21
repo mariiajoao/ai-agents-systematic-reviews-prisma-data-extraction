@@ -1,0 +1,816 @@
+{
+  "agents": {
+    "stage": "agents",
+    "unit": "seconds",
+    "measurement": "wall_clock_time",
+    "substeps": {
+      "load_ingestion_artifacts": {
+        "seconds": 0.001,
+        "status": "completed"
+      },
+      "schema_coercion": {
+        "seconds": 0.0,
+        "status": "completed"
+      },
+      "plan_construction": {
+        "seconds": 0.0,
+        "status": "completed"
+      },
+      "agent_initialization": {
+        "seconds": 9.725,
+        "status": "completed"
+      }
+    },
+    "fields": {
+      "year": {
+        "query_planning": {
+          "seconds": 213.818,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 12.588,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 334.768,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 284.858,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 280.532,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 154.329,
+          "status": "completed"
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 0.019,
+          "status": "completed",
+          "mode": "deterministic_skip_llm",
+          "reason": "safe_A_B_agreement"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.007,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 0.015,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.007,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 1281.397,
+          "status": "completed"
+        },
+        "fallback_triggered": false,
+        "fallback_agents": {
+          "A": false,
+          "B": false
+        },
+        "fallback_reasons": {
+          "A": [],
+          "B": []
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "deterministic_skip_llm",
+        "adjudicator_gate": {
+          "skipped_llm": true,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "age": {
+        "total": {
+          "seconds": 2440.929,
+          "status": "failed"
+        },
+        "failure": {
+          "error": "'NoneType' object has no attribute 'completeness_confidence'"
+        }
+      },
+      "ethnicity": {
+        "query_planning": {
+          "seconds": 101.621,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.294,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 204.724,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 283.674,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 304.659,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 350.98,
+          "status": "completed"
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 172.812,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.045,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 0.015,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.02,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 1419.901,
+          "status": "completed"
+        },
+        "fallback_triggered": false,
+        "fallback_agents": {
+          "A": false,
+          "B": false
+        },
+        "fallback_reasons": {
+          "A": [],
+          "B": []
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "cohort": {
+        "query_planning": {
+          "seconds": 146.431,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.206,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 395.471,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 384.446,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 398.407,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 243.118,
+          "status": "completed"
+        },
+        "fallback_preparation": {
+          "seconds": 0.102,
+          "status": "completed",
+          "agents": [
+            "A"
+          ],
+          "fields": [
+            "cohort"
+          ]
+        },
+        "fallback": {
+          "seconds": 167.979,
+          "status": "completed",
+          "mode": "broad_rag_then_full_document_window",
+          "agents": [
+            "A"
+          ],
+          "fields": [
+            "cohort"
+          ]
+        },
+        "deep_scan_fallback": {
+          "seconds": 1122.881,
+          "status": "completed",
+          "fields": {
+            "A:cohort": {
+              "seconds": 1122.88,
+              "status": "recovered"
+            }
+          }
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 662.692,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.489,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 0.015,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.007,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 3579.477,
+          "status": "completed"
+        },
+        "fallback_triggered": true,
+        "fallback_agents": {
+          "A": true,
+          "B": false
+        },
+        "fallback_reasons": {
+          "A": [
+            "ungrounded_or_incomplete_provenance",
+            "precision_risk"
+          ],
+          "B": []
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "mr_design": {
+        "query_planning": {
+          "seconds": 94.512,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.248,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 329.891,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 299.809,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 275.389,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 208.713,
+          "status": "completed"
+        },
+        "fallback_preparation": {
+          "seconds": 0.198,
+          "status": "completed",
+          "agents": [
+            "A",
+            "B"
+          ],
+          "fields": [
+            "mr_design",
+            "mr_design"
+          ]
+        },
+        "fallback": {
+          "seconds": 588.095,
+          "status": "completed",
+          "mode": "broad_rag_then_full_document_window",
+          "agents": [
+            "A",
+            "B"
+          ],
+          "fields": [
+            "mr_design",
+            "mr_design"
+          ]
+        },
+        "deep_scan_fallback": {
+          "seconds": 1078.359,
+          "status": "completed",
+          "fields": {
+            "A:mr_design": {
+              "seconds": 514.842,
+              "status": "recovered"
+            },
+            "B:mr_design": {
+              "seconds": 563.516,
+              "status": "recovered"
+            }
+          }
+        },
+        "vlm_fallback": {
+          "seconds": 22.842,
+          "status": "completed",
+          "triggered": true,
+          "textual_recovery_resolved": false,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 314.868,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.003,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 136.088,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.008,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 3350.406,
+          "status": "completed"
+        },
+        "fallback_triggered": true,
+        "fallback_agents": {
+          "A": true,
+          "B": true
+        },
+        "fallback_reasons": {
+          "A": [
+            "missing_value"
+          ],
+          "B": [
+            "missing_value"
+          ]
+        },
+        "vlm_triggered": true,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "genetic_instrument": {
+        "query_planning": {
+          "seconds": 118.962,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.262,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 338.211,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 258.635,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 241.916,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 226.895,
+          "status": "completed"
+        },
+        "fallback_preparation": {
+          "seconds": 0.21,
+          "status": "completed",
+          "agents": [
+            "A",
+            "B"
+          ],
+          "fields": [
+            "genetic_instrument",
+            "genetic_instrument"
+          ]
+        },
+        "fallback": {
+          "seconds": 100.226,
+          "status": "completed",
+          "mode": "broad_rag_then_full_document_window",
+          "agents": [
+            "A",
+            "B"
+          ],
+          "fields": [
+            "genetic_instrument",
+            "genetic_instrument"
+          ]
+        },
+        "deep_scan_fallback": {
+          "seconds": 1027.031,
+          "status": "completed",
+          "fields": {
+            "B:genetic_instrument": {
+              "seconds": 1027.021,
+              "status": "recovered"
+            }
+          }
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 440.135,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.066,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 0.015,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.009,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 2753.947,
+          "status": "completed"
+        },
+        "fallback_triggered": true,
+        "fallback_agents": {
+          "A": true,
+          "B": true
+        },
+        "fallback_reasons": {
+          "A": [
+            "low_confidence"
+          ],
+          "B": [
+            "ungrounded_or_incomplete_provenance"
+          ]
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "exposure": {
+        "query_planning": {
+          "seconds": 155.926,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.211,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 386.118,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 235.995,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 321.004,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 318.187,
+          "status": "completed"
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 181.415,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.042,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 0.015,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.025,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 1599.902,
+          "status": "completed"
+        },
+        "fallback_triggered": false,
+        "fallback_agents": {
+          "A": false,
+          "B": false
+        },
+        "fallback_reasons": {
+          "A": [],
+          "B": []
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "sample_size": {
+        "query_planning": {
+          "seconds": 142.056,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.214,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 292.88,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 468.01,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 291.494,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 266.653,
+          "status": "completed"
+        },
+        "fallback_preparation": {
+          "seconds": 0.11,
+          "status": "completed",
+          "agents": [
+            "A"
+          ],
+          "fields": [
+            "sample_size"
+          ]
+        },
+        "fallback": {
+          "seconds": 1863.198,
+          "status": "completed",
+          "mode": "broad_rag_then_full_document_window",
+          "agents": [
+            "A"
+          ],
+          "fields": [
+            "sample_size"
+          ]
+        },
+        "deep_scan_fallback": {
+          "seconds": 0.002,
+          "status": "completed",
+          "fields": {}
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 290.292,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.011,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 0.017,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.007,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 3615.513,
+          "status": "completed"
+        },
+        "fallback_triggered": true,
+        "fallback_agents": {
+          "A": true,
+          "B": false
+        },
+        "fallback_reasons": {
+          "A": [
+            "ungrounded_or_incomplete_provenance",
+            "precision_risk"
+          ],
+          "B": []
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      },
+      "findings": {
+        "query_planning": {
+          "seconds": 131.381,
+          "status": "completed"
+        },
+        "retrieval_and_evidence_packet": {
+          "seconds": 0.279,
+          "status": "completed"
+        },
+        "extractor_a": {
+          "seconds": 385.184,
+          "status": "completed"
+        },
+        "materialization_a": {
+          "seconds": 497.79,
+          "status": "completed"
+        },
+        "extractor_b": {
+          "seconds": 313.902,
+          "status": "completed"
+        },
+        "materialization_b": {
+          "seconds": 230.458,
+          "status": "completed"
+        },
+        "fallback_preparation": {
+          "seconds": 0.109,
+          "status": "completed",
+          "agents": [
+            "A"
+          ],
+          "fields": [
+            "findings"
+          ]
+        },
+        "fallback": {
+          "seconds": 293.916,
+          "status": "completed",
+          "mode": "broad_rag_then_full_document_window",
+          "agents": [
+            "A"
+          ],
+          "fields": [
+            "findings"
+          ]
+        },
+        "deep_scan_fallback": {
+          "seconds": 0.002,
+          "status": "completed",
+          "fields": {}
+        },
+        "vlm_fallback": {
+          "seconds": 0.0,
+          "status": "skipped",
+          "triggered": false,
+          "reason": "textual_recovery_sufficient",
+          "textual_recovery_resolved": true,
+          "completeness_threshold": 0.8
+        },
+        "adjudication": {
+          "seconds": 501.594,
+          "status": "completed",
+          "mode": "llm"
+        },
+        "provenance_repair_and_invariants": {
+          "seconds": 0.193,
+          "status": "completed"
+        },
+        "final_semantic_assessment": {
+          "seconds": 130.477,
+          "status": "completed"
+        },
+        "quality_gate": {
+          "seconds": 0.007,
+          "status": "completed"
+        },
+        "total": {
+          "seconds": 2492.644,
+          "status": "completed"
+        },
+        "fallback_triggered": true,
+        "fallback_agents": {
+          "A": true,
+          "B": false
+        },
+        "fallback_reasons": {
+          "A": [
+            "ungrounded_or_incomplete_provenance",
+            "precision_risk",
+            "low_confidence",
+            "suspect_transcription"
+          ],
+          "B": []
+        },
+        "vlm_triggered": false,
+        "adjudicator_mode": "llm",
+        "adjudicator_gate": {
+          "skipped_llm": false,
+          "confidence_threshold": 0.82,
+          "completeness_threshold": 0.8,
+          "requires_A_B_agreement": true,
+          "successful_fallback_presence_blocks_skip": true,
+          "vlm_presence_blocks_skip": true,
+          "llm_adjudicator_enabled": true
+        }
+      }
+    },
+    "total_seconds": 22544.978,
+    "status": "completed_with_field_failures",
+    "execution_status": "completed_with_field_failures",
+    "quality_status": "failed"
+  }
+}

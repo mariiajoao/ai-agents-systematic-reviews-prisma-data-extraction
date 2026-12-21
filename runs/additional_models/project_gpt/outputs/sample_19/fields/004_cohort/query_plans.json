@@ -1,0 +1,69 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "\"UK Biobank smoking exposure cohort\"",
+          "\"GIANT consortium osteoarthritis outcome cohort\"",
+          "\"biobank dataset MR analysis\"",
+          "\"replication cohort UK Biobank\"",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "The first two queries target specific cohort names combined with their likely exposure or outcome roles, ensuring literal matches for named cohorts. The third query captures generic mentions of biobank datasets used in MR analyses, while the fourth focuses on replication cohorts, covering all possible cohort references in the text.",
+        "search_dimensions": [
+          "cohort names and identifiers",
+          "role designation (exposure, outcome, replication)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sufficient narrative chunks to locate cohort mentions in prose and enough table chunks to capture cohort listings in tables, with no figures expected to contain cohort identifiers."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank cohort used in MR analysis of smoking and osteoarthritis",
+          "FinnGen consortium dataset for exposure MR on smoking behavior",
+          "Genome‑wide association study sample for osteoarthritis outcome",
+          "Replication population in Mendelian randomization of smoking and osteoarthritis",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Each query targets a distinct semantic facet of the cohort concept: the first seeks a specific biobank name, the second a consortium dataset, the third a GWAS sample linked to the outcome, and the fourth a replication cohort. This breadth maximizes recall across varied terminology used in the article.",
+        "search_dimensions": [
+          "cohort identity (biobank, consortium, dataset)",
+          "role in MR study (exposure, outcome, replication)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of multiple paragraphs where cohort names may appear, while four table chunks capture cohort listings in tables. No figure chunks are needed for this textual concept."
+        }
+      }
+    },
+    "queries": [
+      "\"UK Biobank smoking exposure cohort\"",
+      "\"GIANT consortium osteoarthritis outcome cohort\"",
+      "\"biobank dataset MR analysis\"",
+      "\"replication cohort UK Biobank\"",
+      "cohort",
+      "cohort participants",
+      "UK Biobank cohort used in MR analysis of smoking and osteoarthritis",
+      "FinnGen consortium dataset for exposure MR on smoking behavior"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of multiple paragraphs where cohort names may appear, while four table chunks capture cohort listings in tables. No figure chunks are needed for this textual concept."
+    }
+  }
+}

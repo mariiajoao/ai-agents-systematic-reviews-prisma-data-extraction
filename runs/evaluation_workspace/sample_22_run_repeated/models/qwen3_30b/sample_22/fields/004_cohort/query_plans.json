@@ -1,0 +1,68 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "cohort",
+          "cohort participants",
+          "cohort population",
+          "cohort cohort",
+          "cohort results"
+        ],
+        "query_rationale": "The exact phrase 'UK Biobank' appears verbatim in the document context as the named biobank source, matching the field's requirement for explicit cohort names without semantic interpretation.",
+        "search_dimensions": [
+          "cohort name"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names are primarily expected in narrative text; tables are included for completeness as cohort references may appear in table headers or footnotes; figures are excluded as they rarely contain verbatim cohort names."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "UKB",
+          "UK Biobank cohort",
+          "UK Biobank participants",
+          "the UK Biobank",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries capture semantic variations of the cohort name: abbreviation (UKB), common descriptive phrases (cohort/participants), and introductory phrasing (the UK Biobank). This avoids literal repetition of 'UK Biobank' while covering how the cohort might be referenced contextually in methods sections without assuming fixed terminology.",
+        "search_dimensions": [
+          "cohort name variations",
+          "contextual reference patterns"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort name is a textual attribute likely in methods section; 7 narrative chunks cover standard methodological text depth. Tables/figures rarely contain cohort names as primary attributes, so budget prioritizes narrative search."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "cohort",
+      "cohort participants",
+      "cohort population",
+      "cohort cohort",
+      "cohort results",
+      "UKB",
+      "UK Biobank cohort"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort name is a textual attribute likely in methods section; 7 narrative chunks cover standard methodological text depth. Tables/figures rarely contain cohort names as primary attributes, so budget prioritizes narrative search."
+    }
+  }
+}

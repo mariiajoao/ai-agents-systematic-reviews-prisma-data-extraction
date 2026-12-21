@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "(20",
+          "(19",
+          "2021",
+          "2020",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target the standard parentheses format for journal citation years (20xx/19xx) and the specific years from the document context (2021 journal year, 2020 DOI year) as evidence-bearing phrases. The DOI year serves as fallback evidence per field contract if journal citation is unavailable.",
+        "search_dimensions": [
+          "journal citation year in parentheses format",
+          "online publication year in DOI metadata"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Journal citation year is primarily in header narrative (7 chunks). Table chunks included as fallback for rare citation in tables. DOI year is metadata but required per field contract fallback, so no figure search needed."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "journal citation year",
+          "online publication year",
+          "copyright notice year",
+          "volume publication year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target distinct bibliographic contexts where publication year appears: journal citation (primary source), online publication date (DOI fallback), copyright notice (common metadata), and volume association (journal convention). Each avoids literal '2021' while covering semantic variations in scholarly metadata.",
+        "search_dimensions": [
+          "journal citation metadata",
+          "online publication metadata",
+          "copyright metadata",
+          "volume-year association"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is bibliographic metadata typically in header/narrative. Narrative budget (7) covers header variations; table budget (4) accounts for rare table-based metadata; figures irrelevant for year extraction."
+        }
+      }
+    },
+    "queries": [
+      "(20",
+      "(19",
+      "2021",
+      "2020",
+      "year",
+      "year participants",
+      "journal citation year",
+      "online publication year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is bibliographic metadata typically in header/narrative. Narrative budget (7) covers header variations; table budget (4) accounts for rare table-based metadata; figures irrelevant for year extraction."
+    }
+  }
+}

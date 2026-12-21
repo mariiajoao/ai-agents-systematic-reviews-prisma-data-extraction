@@ -1,0 +1,71 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "median age",
+          "age:",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Target verbatim phrases for age reporting: 'age range' for explicit ranges, 'mean age' and 'median age' for summary statistics (standard in medical literature), and 'age:' for table headers or colon-separated listings common in participant characteristics.",
+        "search_dimensions": [
+          "age range",
+          "mean age",
+          "median age",
+          "age: table header"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age characteristics typically appear in methods (7 narrative chunks) and cohort tables (4 table chunks); cross-consortium studies report age in multiple text sections and tables per cohort."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "participants were aged",
+          "years old",
+          "median years old",
+          "age",
+          "age participants",
+          "age population"
+        ],
+        "query_rationale": "Query 1 captures the verb form 'were aged' (e.g., 'participants were aged 18-65') which avoids the noun 'age' while describing participant age. Query 2 targets the standard phrase 'years old' (e.g., 'mean 45 years old') for numerical age reporting without using 'age'. Query 3 specifically addresses the median statistic when reported as 'median years old', covering cases where mean/median age is described without the term 'age'.",
+        "search_dimensions": [
+          "verb-based age description (e.g., 'were aged')",
+          "numerical age description using 'years old'"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age is typically reported in methods narrative (e.g., participant description paragraphs) and in characteristic tables. Narrative chunks cover descriptive text using 'aged' or 'years old', while table chunks target structured age ranges. Figures rarely contain age statistics for participant cohorts."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "median age",
+      "age:",
+      "age",
+      "age participants",
+      "participants were aged",
+      "years old"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age is typically reported in methods narrative (e.g., participant description paragraphs) and in characteristic tables. Narrative chunks cover descriptive text using 'aged' or 'years old', while table chunks target structured age ranges. Figures rarely contain age statistics for participant cohorts."
+    }
+  }
+}

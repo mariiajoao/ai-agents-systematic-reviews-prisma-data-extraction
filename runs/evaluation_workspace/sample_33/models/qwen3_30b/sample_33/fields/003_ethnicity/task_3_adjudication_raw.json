@@ -1,0 +1,66 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "ethnicity",
+      "status": "found",
+      "selected_source": "A",
+      "selected_candidate_rank": 10,
+      "final_value": "white European",
+      "verbatim": "a large population-based cohort of white European adults",
+      "confidence": 0.9,
+      "completeness_confidence": 1.0,
+      "needs_human_review": true,
+      "has_relevant_alternative": false,
+      "rationale": "The Discussion section (primary section, high section_prior 0.95) explicitly states 'a large population-based cohort of white European adults' for the MR analysis population. This is the most direct, highest quality evidence matching the field definition. The Acknowledgements section evidence ('white European ancestry') is less precise and comes from an excluded section (low section_prior 0.05). The table shows the entire UK Biobank population, not the restricted MR analysis population.",
+      "selection_reasoning": "Specialist A's candidate 10 (Discussion section) provides the most direct, highest quality evidence for the field definition. It explicitly states 'white European' (not 'white European ancestry' or 'White') for the analysed population in a primary section (section_prior 0.95). Specialist B's evidence ('white European ancestry') is less precise and comes from an excluded section (section_prior 0.05). The table evidence describes the entire UK Biobank population, not the restricted MR analysis population. The Discussion section is the primary location for reporting main findings, making it the strongest evidence.",
+      "answer_validation": {
+        "field_fit": "exact",
+        "scope_fit": "exact",
+        "value_supported": "direct",
+        "coverage_complete": "complete",
+        "unresolved_conflict": false,
+        "issues": [],
+        "components": [
+          {
+            "value": "white European",
+            "source": "A",
+            "source_id": "task_2a_extractor_a",
+            "candidate_rank": 10,
+            "original_candidate_rank": 10,
+            "context": "Discussion section, page 7",
+            "evidence_excerpt": "a large population-based cohort of white European adults",
+            "location": {
+              "page": 7,
+              "section": "Discussion",
+              "source_file": "text.txt",
+              "chunk_index": 23,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          }
+        ],
+        "assessment_target": {
+          "field_name": "ethnicity",
+          "description": "The reported ethnicity or ancestry of the analysed populations.",
+          "normalisation_rules": "Preserve source terminology and distinguish populations. Do not infer ancestry from country or affiliation.",
+          "validation_constraints": {
+            "type": "string",
+            "required": true,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "enum": null,
+            "items": null,
+            "properties": null
+          }
+        }
+      }
+    }
+  ]
+}

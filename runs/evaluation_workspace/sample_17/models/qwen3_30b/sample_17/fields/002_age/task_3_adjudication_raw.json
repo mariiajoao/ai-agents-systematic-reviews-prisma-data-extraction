@@ -1,0 +1,88 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "age",
+      "status": "found",
+      "selected_source": "synthesis",
+      "selected_candidate_rank": null,
+      "final_value": "58.5 ± 7.3§, 60.2 ± 7.3§, 59.2 ± 7.4§, 57.8 ± 7.6 (MDCS), 40–69 years (UK Biobank)",
+      "verbatim": "Age, years (n = 27,691) 58.5 ± 7.3§ 60.2 ± 7.3§ 59.2 ± 7.4§ 57.8 ± 7.6\nages 40–69 years",
+      "confidence": 0.95,
+      "completeness_confidence": 0.9,
+      "needs_human_review": false,
+      "has_relevant_alternative": true,
+      "rationale": "The field asks for 'the ages of participants in the MR analyses.' The document explicitly reports age information for both cohorts used in the MR analyses: MDCS (with subgroup means) and UK Biobank (with age range). Specialist A provides the correct MDCS subgroup means (58.5 ± 7.3§, 60.2 ± 7.3§, 59.2 ± 7.4§, 57.8 ± 7.6), while Specialist B provides the correct UK Biobank age range (40–69 years). The fallback incorrectly states a range for MDCS (45-64) when the document only reports mean ± SD for subgroups. The complete answer requires both components, so synthesis is appropriate.",
+      "selection_reasoning": "The field definition requires 'the ages of participants in the MR analyses' (plural), and the MR analyses used both MDCS and UK Biobank cohorts. The document explicitly reports: (1) mean ± SD for MDCS subgroups in Table 1 (58.5 ± 7.3§, 60.2 ± 7.3§, 59.2 ± 7.4§, 57.8 ± 7.6), and (2) age range for UK Biobank (40–69 years) in MATERIALS AND METHODS. Specialist A's answer is correct for MDCS but incomplete (missing UK Biobank), while Specialist B's answer is correct for UK Biobank but incomplete (missing MDCS). The fallback incorrectly infers a range for MDCS (45-64) when the document only reports mean ± SD. Synthesis is required to provide the complete answer as the field definition implies both cohorts should be included. The evidence is directly reported, no inference is needed beyond combining the two correct components.",
+      "answer_validation": {
+        "field_fit": "The answer provides the explicitly reported age characteristics for both cohorts used in the MR analyses, matching the field definition.",
+        "scope_fit": "The answer covers both cohorts (MDCS and UK Biobank) used in the MR analyses, as required by the field definition.",
+        "value_supported": "The values are directly supported by the document: mean ± SD for MDCS subgroups in Table 1, and age range for UK Biobank in MATERIALS AND METHODS.",
+        "coverage_complete": "The answer includes all requested components: MDCS subgroup means and UK Biobank age range, with proper population labeling.",
+        "unresolved_conflict": false,
+        "issues": [
+          "The fallback incorrectly stated a range for MDCS (45-64) when the document only reports mean ± SD for subgroups."
+        ],
+        "components": [
+          {
+            "source": "A",
+            "source_id": "A",
+            "candidate_rank": 9,
+            "original_candidate_rank": 9,
+            "value": "58.5 ± 7.3§, 60.2 ± 7.3§, 59.2 ± 7.4§, 57.8 ± 7.6",
+            "context": "Age, years (n = 27,691) 58.5 ± 7.3§ 60.2 ± 7.3§ 59.2 ± 7.4§ 57.8 ± 7.6",
+            "evidence_excerpt": "Age, years (n = 27,691) 58.5 ± 7.3§ 60.2 ± 7.3§ 59.2 ± 7.4§ 57.8 ± 7.6",
+            "location": {
+              "page": 4,
+              "section": "RESULTS",
+              "source_file": "text.txt",
+              "chunk_index": 16,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          },
+          {
+            "source": "B",
+            "source_id": "B",
+            "candidate_rank": 2,
+            "original_candidate_rank": 2,
+            "value": "40–69 years",
+            "context": "ages 40–69 years",
+            "evidence_excerpt": "ages 40–69 years",
+            "location": {
+              "page": 2,
+              "section": "MATERIALS AND METHODS | Baseline assessments of subjects in the MDCS. BP was",
+              "source_file": "text.txt",
+              "chunk_index": 4,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          }
+        ],
+        "assessment_target": {
+          "field_name": "age",
+          "description": "The ages of participants in the MR analyses.",
+          "normalisation_rules": "Preserve reported ranges or summary statistics. Identify the population when ages differ; do not infer missing ages.",
+          "validation_constraints": {
+            "type": "string",
+            "required": true,
+            "minimum": null,
+            "maximum": null,
+            "min_length": null,
+            "max_length": null,
+            "pattern": null,
+            "enum": null,
+            "items": null,
+            "properties": null
+          }
+        }
+      }
+    }
+  ]
+}

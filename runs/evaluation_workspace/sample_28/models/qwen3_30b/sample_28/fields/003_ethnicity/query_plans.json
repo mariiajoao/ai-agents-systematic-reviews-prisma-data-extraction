@@ -1,0 +1,73 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "Caucasian",
+          "White",
+          "Asian",
+          "African",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover the four most prevalent verbatim ethnicity terms in medical literature for major population groups, avoiding country-based inferences per normalisation rules. 'Caucasian' and 'White' address European ancestry reporting common in genetic studies, while 'Asian' and 'African' cover major non-European categories without assuming regional or country-based terms.",
+        "search_dimensions": [
+          "Caucasian",
+          "White",
+          "Asian",
+          "African"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically documented in methods narrative (7 chunks) and participant demographic tables (4 chunks). Tables are prioritized for structured population reporting, while figures rarely contain ethnicity data. Budget avoids over-retrieval of non-relevant narrative sections."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "ancestry",
+          "race",
+          "ethnic group",
+          "ethnic background",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover core semantic alternatives to 'ethnicity' used in genetic epidemiology: 'ancestry' (common in MR studies), 'race' (historical but still reported term), and two natural phrasings ('ethnic group', 'ethnic background') that describe population characteristics without inferring from location. Avoids literal 'ethnicity' to capture paraphrased terminology.",
+        "search_dimensions": [
+          "genetic ancestry terminology",
+          "population descriptor synonyms",
+          "methodology section phrasing",
+          "study population characterization"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity descriptions typically appear in methods text (narrative) and population tables; 7 narrative chunks cover multiple contextual mentions while 4 table chunks address potential summary tables without over-retrieving figures."
+        }
+      }
+    },
+    "queries": [
+      "Caucasian",
+      "White",
+      "Asian",
+      "African",
+      "ethnicity",
+      "ethnicity participants",
+      "ancestry",
+      "race"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity descriptions typically appear in methods text (narrative) and population tables; 7 narrative chunks cover multiple contextual mentions while 4 table chunks address potential summary tables without over-retrieving figures."
+    }
+  }
+}

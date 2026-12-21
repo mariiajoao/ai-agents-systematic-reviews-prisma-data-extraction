@@ -1,0 +1,71 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "participants",
+          "subjects",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "Queries cover core verbatim phrases for sample size reporting: 'sample size' (common heading), 'n =' (standard statistical notation), and participant terms 'participants'/'subjects' (direct count references). Each targets distinct lexical patterns without semantic assumptions.",
+        "search_dimensions": [
+          "sample size reporting phrases",
+          "participant count terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size typically appears in text (methods/results) and tables; figures rarely contain explicit counts. Budget prioritizes text (7) and tables (4) based on standard MR study reporting patterns."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "uk biobank mendelian randomization participants count",
+          "mr analysis number of individuals uk biobank",
+          "uk biobank phenome-wide association study participants count",
+          "cohort size for mendelian randomization in uk biobank",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries 1 and 4 target MR analysis with 'participants count' and 'cohort size' respectively, while query 2 uses 'number of individuals' for the same context. Query 3 leverages the PheWAS framework context to capture sample size as reported in the study's overarching methodology, avoiding direct lexical repetition of 'sample size' or 'participants'.",
+        "search_dimensions": [
+          "participants count in MR context",
+          "number of individuals in MR context",
+          "PheWAS framework sample reporting",
+          "cohort size in MR analysis"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is typically reported in methods (narrative) and summary tables. Moderate narrative budget covers contextual variations in terminology; table budget targets structured cohort characteristics tables common in MR studies."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "participants",
+      "subjects",
+      "sample size participants",
+      "sample size population",
+      "uk biobank mendelian randomization participants count",
+      "mr analysis number of individuals uk biobank"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size is typically reported in methods (narrative) and summary tables. Moderate narrative budget covers contextual variations in terminology; table budget targets structured cohort characteristics tables common in MR studies."
+    }
+  }
+}

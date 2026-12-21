@@ -1,0 +1,21 @@
+{
+  "agent_id": "B",
+  "field_name": "sample_size",
+  "queries": [
+    "participants in the type 2 diabetes analysis",
+    "individuals for osteoarthritis outcome",
+    "cohort size for exposure and outcome",
+    "subjects in two-sample mendelian randomization"
+  ],
+  "query_rationale": "Queries target exposure (T2D) and outcome (OA) samples separately using semantic synonyms (participants, individuals) and MR-specific context (analysis, outcome). Query 3 covers both samples with 'cohort size' (common alternative term), while Query 4 leverages the study's explicit design ('two-sample mendelian randomization') to capture contextualized participant counts without literal terminology.",
+  "search_dimensions": [
+    "exposure sample size",
+    "outcome sample size"
+  ],
+  "evidence_budget": {
+    "narrative_chunks": 7,
+    "table_chunks": 4,
+    "figure_chunks": 0,
+    "budget_rationale": "Sample size typically appears in methods text (multiple narrative mentions) and tables. Budget accommodates standard reporting variations without over-retrieval, prioritizing text where numbers are embedded in context rather than isolated tables."
+  }
+}

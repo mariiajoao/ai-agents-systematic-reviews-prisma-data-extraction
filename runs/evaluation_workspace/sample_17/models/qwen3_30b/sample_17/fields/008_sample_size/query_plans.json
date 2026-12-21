@@ -1,0 +1,71 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "exposure sample size",
+          "outcome sample size",
+          "replication sample size",
+          "case-control sample size",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target the four key contexts (exposure, outcome, replication, case-control) where sample sizes are explicitly labeled in MR literature, using the most common verbatim phrasing from normalisation rules and standard reporting conventions.",
+        "search_dimensions": [
+          "exposure",
+          "outcome",
+          "replication",
+          "case-control"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample sizes are typically reported in narrative text (methods/results) and tables; narrative allocation prioritizes contextual labeling while table allocation captures structured cohort reporting, avoiding figures as they rarely contain raw sample size data."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer Study n=",
+          "UK Biobank participants",
+          "Mendelian Randomization subjects",
+          "replication sample",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target cohort-specific reporting (Malmö/UK Biobank), analysis context (Mendelian Randomization), and replication terminology to capture semantic variations beyond literal 'sample size' while avoiding SNP/cohort total pitfalls. Each query uses distinct evidence dimensions: cohort identifiers, participant synonyms, analysis type, and replication context.",
+        "search_dimensions": [
+          "Cohort-specific participant counts (Malmö Diet and Cancer Study, UK Biobank)",
+          "Analysis context with alternative participant terminology (subjects, participants)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is core to MR methodology and typically appears in methods narrative (7 chunks) and study population tables (4 chunks). Figures rarely report raw counts; budget avoids over-retrieval while covering standard reporting locations."
+        }
+      }
+    },
+    "queries": [
+      "exposure sample size",
+      "outcome sample size",
+      "replication sample size",
+      "case-control sample size",
+      "sample size",
+      "sample size participants",
+      "Malmö Diet and Cancer Study n=",
+      "UK Biobank participants"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size is core to MR methodology and typically appears in methods narrative (7 chunks) and study population tables (4 chunks). Figures rarely report raw counts; budget avoids over-retrieval while covering standard reporting locations."
+    }
+  }
+}

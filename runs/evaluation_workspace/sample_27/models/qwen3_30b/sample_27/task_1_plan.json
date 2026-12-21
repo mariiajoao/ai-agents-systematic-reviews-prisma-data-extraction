@@ -1,0 +1,207 @@
+{
+  "agent_id": "orchestrator",
+  "schema_name": "Mendelian_Randomization_Study_Extraction",
+  "schema_version": "1.1",
+  "paper_id": "sample_27",
+  "description": "Extract explicitly reported characteristics of the MR analyses conducted in the article.",
+  "fields": [
+    {
+      "field_name": "year",
+      "description": "The publication year of the article.",
+      "normalisation_rules": "Return a four-digit integer. Use the journal citation year; if unavailable, use the online publication year.",
+      "validation_constraints": {
+        "type": "integer",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "age",
+      "description": "The ages of participants in the MR analyses.",
+      "normalisation_rules": "Preserve reported ranges or summary statistics. Identify the population when ages differ; do not infer missing ages.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "standard",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "ethnicity",
+      "description": "The reported ethnicity or ancestry of the analysed populations.",
+      "normalisation_rules": "Preserve source terminology and distinguish populations. Do not infer ancestry from country or affiliation.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "standard",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "cohort",
+      "description": "The named cohorts, biobanks, consortia or datasets used in the MR analyses.",
+      "normalisation_rules": "Preserve names and identify their exposure, outcome or replication role when reported.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "mr_design",
+      "description": "The MR design, such as one-sample, two-sample, multivariable or bidirectional MR.",
+      "normalisation_rules": "Include all reported designs and distinguish analyses when needed. Do not substitute estimation methods for study design.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "genetic_instrument",
+      "description": "The genetic variants or scores used as instruments for each exposure.",
+      "normalisation_rules": "Preserve reported identifiers, counts and score descriptions. Distinguish instruments used from variants merely available or initially selected.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "exposure",
+      "description": "The traits investigated as potentially causal variables in the MR analyses.",
+      "normalisation_rules": "Preserve reported names and include all investigated exposures. Distinguish exposure traits from genetic instruments.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "sample_size",
+      "description": "The numbers of participants in the MR analyses.",
+      "normalisation_rules": "Label exposure, outcome and replication samples, including cases and controls when reported. Do not use SNP counts, substitute cohort totals or calculate missing values.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    },
+    {
+      "field_name": "findings",
+      "description": "The main MR findings for the investigated exposure-outcome relationships.",
+      "normalisation_rules": "Summarise direction and reported effect estimates with uncertainty when available. Distinguish MR from observational findings and lack of evidence from evidence of no effect.",
+      "validation_constraints": {
+        "type": "string",
+        "required": true,
+        "minimum": null,
+        "maximum": null,
+        "min_length": null,
+        "max_length": null,
+        "pattern": null,
+        "enum": null,
+        "items": null,
+        "properties": null
+      },
+      "priority_level": "critical",
+      "evidence_preference": "auto",
+      "depends_on": [],
+      "extraction_strategy": "use_schema_description_and_evidence_only",
+      "review_policy": "flag low-confidence or missing evidence for human review"
+    }
+  ]
+}

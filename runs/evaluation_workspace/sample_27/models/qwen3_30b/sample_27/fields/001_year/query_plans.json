@@ -1,0 +1,70 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "1 (2019)",
+          "(2019)",
+          "2019)",
+          "2019",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries cover the exact journal citation format (volume-year), parentheses variants, and standalone year as they appear verbatim in the document context. '1 (2019)' is the primary citation string, while alternatives address potential spacing/parenthesis variations in the bibliographic source.",
+        "search_dimensions": [
+          "journal citation year",
+          "bibliographic source format"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 1,
+          "table_chunks": 0,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is exclusively in journal header (first narrative chunk); no table/figure evidence required per schema scope."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "volume year",
+          "DOI year",
+          "journal issue year",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "Queries target three distinct bibliographic contexts where publication year appears: volume year (standard in journal citations), DOI year (embedded in identifier), and journal issue year (common in academic metadata). Avoids literal terms while covering primary document locations.",
+        "search_dimensions": [
+          "journal volume year",
+          "DOI identifier year",
+          "journal issue publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is a document-level attribute primarily in narrative bibliographic context (7 chunks) and occasionally in reference tables (4 chunks). Figures are irrelevant for year extraction."
+        }
+      }
+    },
+    "queries": [
+      "1 (2019)",
+      "(2019)",
+      "2019)",
+      "2019",
+      "year",
+      "year participants",
+      "volume year",
+      "DOI year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year is a document-level attribute primarily in narrative bibliographic context (7 chunks) and occasionally in reference tables (4 chunks). Figures are irrelevant for year extraction."
+    }
+  }
+}

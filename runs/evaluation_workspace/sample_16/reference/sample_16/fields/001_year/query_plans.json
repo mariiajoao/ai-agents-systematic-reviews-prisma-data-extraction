@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "(2020)",
+          "2020",
+          "year",
+          "year participants",
+          "year population",
+          "year cohort"
+        ],
+        "query_rationale": "Query 1 targets the exact parenthesized year format in journal citations (e.g., '39 (2020)'). Query 2 covers the bare year format likely appearing in DOI strings or alternative bibliographic contexts, serving as fallback evidence.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Journal citation year appears in header metadata; 7 narrative chunks cover standard document structure. Tables may contain metadata but are less likely; 4 table chunks provide minimal coverage without over-allocating."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "Clinical Nutrition 39",
+          "doi:10.1016/j.clnu.2020.03.009",
+          "journal citation 39 (2020)",
+          "online publication identifier 2020",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Query 1 targets the journal citation format (volume 39) where year appears parenthetically. Query 2 directly references the DOI string containing the publication year. Query 3 uses the parenthetical citation pattern common in academic references. Query 4 focuses on the DOI's role as an online publication identifier without numerical emphasis.",
+        "search_dimensions": [
+          "journal citation context",
+          "digital object identifier pattern",
+          "academic citation formatting",
+          "online publication metadata"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in header text (narrative) and DOI. Budget prioritizes narrative chunks for citation context (7) and reserves table chunks for potential year references in supplementary materials (4), though tables are unlikely to contain primary publication year."
+        }
+      }
+    },
+    "queries": [
+      "(2020)",
+      "2020",
+      "year",
+      "year participants",
+      "year population",
+      "year cohort",
+      "Clinical Nutrition 39",
+      "doi:10.1016/j.clnu.2020.03.009"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year appears in header text (narrative) and DOI. Budget prioritizes narrative chunks for citation context (7) and reserves table chunks for potential year references in supplementary materials (4), though tables are unlikely to contain primary publication year."
+    }
+  }
+}

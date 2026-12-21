@@ -1,0 +1,21 @@
+{
+  "agent_id": "PlannerA",
+  "field_name": "findings",
+  "queries": [
+    "genetically predicted higher blood levels of iron and copper are associated with lower risks of iron deficiency anemia (odds ratio (OR) = 0.75, 95% confidence interval (CI): 0.67–0.85, p = 1.90 10-6 for iron; OR = 0.88, 95% CI: 0.78–0.98, p = 0.032 for copper)",
+    "hyperlipidemia (OR = 0.90, 95% CI:",
+    "lower risks of lipid metabolism disorders",
+    "lower risks of iron deficiency anemia"
+  ],
+  "query_rationale": "The first query captures the full, verbatim MR effect estimate for iron and copper on iron deficiency anemia, including odds ratios, confidence intervals, and p‑values. The second query targets the specific hyperlipidemia result, ensuring the OR and CI are retrieved. The third query seeks any broader mention of lipid metabolism disorders, which may appear without numeric detail. The fourth query provides a fallback for any additional statements about iron deficiency anemia risk that might be phrased differently.",
+  "search_dimensions": [
+    "effect estimates",
+    "MR findings"
+  ],
+  "evidence_budget": {
+    "narrative_chunks": 7,
+    "table_chunks": 4,
+    "figure_chunks": 0,
+    "budget_rationale": "The findings are reported both in the main text and in tables; allocating 7 narrative chunks and 4 table chunks maximises coverage of all explicit effect estimates while avoiding unnecessary figure retrieval."
+  }
+}

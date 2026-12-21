@@ -1,0 +1,69 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "Published online:",
+          "Published:",
+          "Journal of",
+          "year",
+          "year participants",
+          "year population"
+        ],
+        "query_rationale": "Queries target primary contexts for publication year: 'Published online: ' for online year (secondary source), 'Published: ' for standard citation year, and 'Journal of ' for journal citation year (primary source). These capture verbatim phrases likely to precede the year in bibliographic areas.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year is a document-level attribute typically found in bibliographic areas (header/footer) and references tables. 7 narrative chunks cover header/footer text at document start; 4 table chunks cover reference tables where journal citations appear."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "citation year",
+          "online publication date",
+          "copyright notice year",
+          "year of article release",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries cover distinct contextual anchors: journal citation (primary source), online availability (fallback), copyright metadata (common technical marker), and article lifecycle terminology (academic phrasing). Avoids literal 'publication year' while targeting how the year manifests in scholarly contexts.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Publication year appears in narrative text (headers, abstracts, references) and tables (citation lists, metadata tables). 7 narrative chunks cover primary text locations; 4 table chunks address potential citation tables without over-retrieving figures."
+        }
+      }
+    },
+    "queries": [
+      "Published online:",
+      "Published:",
+      "Journal of",
+      "year",
+      "year participants",
+      "year population",
+      "citation year",
+      "online publication date"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Publication year appears in narrative text (headers, abstracts, references) and tables (citation lists, metadata tables). 7 narrative chunks cover primary text locations; 4 table chunks address potential citation tables without over-retrieving figures."
+    }
+  }
+}

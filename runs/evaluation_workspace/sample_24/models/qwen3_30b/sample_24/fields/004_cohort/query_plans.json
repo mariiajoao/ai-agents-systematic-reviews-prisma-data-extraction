@@ -1,0 +1,68 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "FinnGen",
+          "CHARGE",
+          "GIANT",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries cover standard compact names of major biobanks/consortia used in MR studies, mirroring exact terminology likely to appear verbatim in methods sections (e.g., 'UK Biobank' not 'UK Biobank cohort'). Each query targets a distinct evidence dimension without semantic expansion.",
+        "search_dimensions": [
+          "entity name"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods text (narrative) and may be tabulated; figures rarely contain verbatim entity names. Budget prioritizes text coverage for primary evidence."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "genome-wide association data",
+          "obtained via",
+          "GWAS data from",
+          "using the dataset",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries capture data source context through paper-specific terminology (genome-wide association data), methodological phrasing (obtained via), common abbreviation (GWAS), and alternative data source description (using the dataset). Avoids literal terms like 'cohort' or 'biobank' while covering how sources are introduced in MR methodology.",
+        "search_dimensions": [
+          "data source introduction context",
+          "methodological phrasing for data acquisition"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks) and may be listed in data source tables (4 chunks); figures rarely contain dataset identifiers."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "FinnGen",
+      "CHARGE",
+      "GIANT",
+      "cohort",
+      "cohort participants",
+      "genome-wide association data",
+      "obtained via"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks) and may be listed in data source tables (4 chunks); figures rarely contain dataset identifiers."
+    }
+  }
+}

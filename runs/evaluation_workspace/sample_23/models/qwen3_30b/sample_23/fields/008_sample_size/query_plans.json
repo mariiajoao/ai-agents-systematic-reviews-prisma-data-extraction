@@ -1,0 +1,72 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "sample size",
+          "n =",
+          "participants:",
+          "number of participants",
+          "sample size participants",
+          "sample size population"
+        ],
+        "query_rationale": "These queries target the most common verbatim phrases for reporting participant counts in MR studies: direct terminology ('sample size'), standard abbreviation ('n = '), and explicit participant descriptors ('participants: ', 'number of participants'). They cover text, table headers, and methodological descriptions without semantic interpretation.",
+        "search_dimensions": [
+          "sample size",
+          "n =",
+          "participants:",
+          "number of participants"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size is typically reported in methods/results text (7 chunks) and summary tables (4 chunks). Figures rarely contain explicit participant counts, so figure chunks are excluded. Budget ensures coverage of multiple analysis types (exposure/outcome/replication) without over-retrieval."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank participants for mendelian randomization analysis",
+          "exposure analysis subjects count",
+          "outcome analysis individuals included",
+          "replication cohort participants",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "Queries target exposure/outcome/replication samples using distinct terminology (participants/subjects/individuals/cohort) to capture paper's phrasing variations. Avoids 'sample size' repetition while covering all required evidence dimensions through contextual relationships (e.g., 'cohort' for replication context).",
+        "search_dimensions": [
+          "exposure analysis participants",
+          "outcome analysis individuals",
+          "replication cohort participants"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample sizes typically appear in methods/results text (narrative) and summary tables; figures rarely contain numerical participant counts. Budget prioritizes text for contextual labeling and tables for direct reporting."
+        }
+      }
+    },
+    "queries": [
+      "sample size",
+      "n =",
+      "participants:",
+      "number of participants",
+      "sample size participants",
+      "sample size population",
+      "UK Biobank participants for mendelian randomization analysis",
+      "exposure analysis subjects count"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample sizes typically appear in methods/results text (narrative) and summary tables; figures rarely contain numerical participant counts. Budget prioritizes text for contextual labeling and tables for direct reporting."
+    }
+  }
+}

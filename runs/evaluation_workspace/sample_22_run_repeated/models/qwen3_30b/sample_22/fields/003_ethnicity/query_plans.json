@@ -1,0 +1,68 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "European ancestry",
+          "ethnicity",
+          "ethnicity participants",
+          "ethnicity population",
+          "ethnicity cohort",
+          "ethnicity results"
+        ],
+        "query_rationale": "The document context explicitly states 'European ancestry' as the descriptor for the population. This is the exact terminology used verbatim in the source text, matching the normalisation rule to preserve source terminology without inference.",
+        "search_dimensions": [
+          "European ancestry"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The phrase 'European ancestry' is a direct, verbatim descriptor of the study population in the main text. A budget of 7 narrative chunks ensures full document coverage for this single-term evidence, while 4 table chunks accounts for potential demographic tables without over-allocating for a single population descriptor."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "European descent",
+          "White European population",
+          "European origin cohort",
+          "Caucasian ancestry",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "These queries capture the same population descriptor through distinct scientific synonyms (descent/origin), common field-specific terminology (White European), contextual cohort references, and historically used demographic terms (Caucasian). They avoid literal repetition of 'European ancestry' while covering semantic variations in population reporting.",
+        "search_dimensions": [
+          "Ancestry synonymy (descent/origin)",
+          "Demographic terminology evolution (Caucasian/White European)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Population descriptors typically appear in methods sections (7 narrative chunks) and supplementary tables (4 table chunks). The abstract contains the core descriptor but requires contextual verification in full methods. Budget accounts for potential variations in terminology across document sections without over-indexing on metadata."
+        }
+      }
+    },
+    "queries": [
+      "European ancestry",
+      "ethnicity",
+      "ethnicity participants",
+      "ethnicity population",
+      "ethnicity cohort",
+      "ethnicity results",
+      "European descent",
+      "White European population"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Population descriptors typically appear in methods sections (7 narrative chunks) and supplementary tables (4 table chunks). The abstract contains the core descriptor but requires contextual verification in full methods. Budget accounts for potential variations in terminology across document sections without over-indexing on metadata."
+    }
+  }
+}

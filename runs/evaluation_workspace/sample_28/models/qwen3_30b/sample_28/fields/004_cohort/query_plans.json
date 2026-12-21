@@ -1,0 +1,71 @@
+{
+  "cohort": {
+    "field_name": "cohort",
+    "plans": {
+      "A": {
+        "field_name": "cohort",
+        "agent_id": "A",
+        "queries": [
+          "UK Biobank",
+          "WTCCC",
+          "Wellcome Trust Case Control Consortium",
+          "Sanger Institute cohort",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries target exact verbatim strings likely to appear in the paper: 'UK Biobank' (standard biobank name), 'WTCCC' (common abbreviation for the consortium), 'Wellcome Trust Case Control Consortium' (full name), and 'Sanger Institute cohort' (institutional reference matching author affiliation). These cover both standard abbreviations and full names while avoiding semantic variations.",
+        "search_dimensions": [
+          "cohort_name",
+          "institutional_affiliation_reference"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods text (narrative) and may be tabulated. Prioritizing narrative chunks aligns with standard reporting of cohort identifiers in MR studies, while table chunks account for potential dataset listings. Figures are excluded as cohort names are not typically visualized."
+        }
+      },
+      "B": {
+        "field_name": "cohort",
+        "agent_id": "B",
+        "queries": [
+          "biobank",
+          "consortium",
+          "dataset",
+          "study population",
+          "cohort",
+          "cohort participants"
+        ],
+        "query_rationale": "Queries target common alternative descriptors for cohort resources (biobank, consortium, dataset) and contextual phrasing ('study population') to capture named resources even when paper avoids 'cohort' terminology. Each query represents distinct evidence dimensions: resource type (biobank/consortium), data format (dataset), and methodological context (study population).",
+        "search_dimensions": [
+          "resource type descriptors (biobank, consortium)",
+          "data format references (dataset)",
+          "methodological context (study population)",
+          "population-specific terminology"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks) and may be tabulated (4 table chunks); figures rarely contain resource names. Budget prioritizes text over tables based on MR study conventions."
+        }
+      }
+    },
+    "queries": [
+      "UK Biobank",
+      "WTCCC",
+      "Wellcome Trust Case Control Consortium",
+      "Sanger Institute cohort",
+      "cohort",
+      "cohort participants",
+      "biobank",
+      "consortium"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Cohort names typically appear in methods narrative (7 chunks) and may be tabulated (4 table chunks); figures rarely contain resource names. Budget prioritizes text over tables based on MR study conventions."
+    }
+  }
+}

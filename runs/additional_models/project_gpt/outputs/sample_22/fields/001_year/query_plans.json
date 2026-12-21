@@ -1,0 +1,69 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2023",
+          "Published 2023",
+          "2023;",
+          "2023-01-01",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "These queries cover the most common literal representations of a publication year in scientific articles: the standalone year, the phrase with \"Published\", a semicolon‑separated year, and a full ISO date format.",
+        "search_dimensions": [
+          "publication_year",
+          "journal_citation_year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The publication year is typically found in the article narrative or metadata; tables rarely contain this information, and figures are unlikely to hold the year."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "publication year of the article",
+          "online release year of the study",
+          "citation year in the journal reference",
+          "first online availability year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "These queries target the publication year from multiple semantic perspectives: the formal bibliographic citation, the date the article first appeared online, the year recorded in the journal reference, and the earliest online availability. This breadth ensures retrieval of the correct four‑digit year even if the article presents the date in different formats or sections.",
+        "search_dimensions": [
+          "publication date",
+          "online release date"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The publication year is typically found in the article’s front matter or metadata; a moderate number of narrative chunks (7) covers title, abstract, and bibliographic sections, while a few table chunks (4) account for any tables that list publication details. No figure chunks are needed as figures rarely contain year information."
+        }
+      }
+    },
+    "queries": [
+      "2023",
+      "Published 2023",
+      "2023;",
+      "2023-01-01",
+      "year",
+      "year participants",
+      "publication year of the article",
+      "online release year of the study"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "The publication year is typically found in the article’s front matter or metadata; a moderate number of narrative chunks (7) covers title, abstract, and bibliographic sections, while a few table chunks (4) account for any tables that list publication details. No figure chunks are needed as figures rarely contain year information."
+    }
+  }
+}

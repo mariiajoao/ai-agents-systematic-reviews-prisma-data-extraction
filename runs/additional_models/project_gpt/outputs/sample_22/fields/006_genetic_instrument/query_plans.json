@@ -1,0 +1,69 @@
+{
+  "genetic_instrument": {
+    "field_name": "genetic_instrument",
+    "plans": {
+      "A": {
+        "field_name": "genetic_instrument",
+        "agent_id": "A",
+        "queries": [
+          "blood iron genetic instruments",
+          "blood copper genetic instruments",
+          "instrument SNPs list",
+          "instrument score description",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "The first two queries target exposure‑specific instrument sets, ensuring capture of any exposure‑level identifiers or counts. The third query seeks a literal list of SNP identifiers, while the fourth looks for any score or composite instrument description. Together they cover both variant‑level and score‑level evidence.",
+        "search_dimensions": [
+          "instrument identifiers",
+          "instrument description"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Instrument details are typically reported in the main text and supplementary tables; allocating more narrative and table chunks maximizes retrieval of explicit identifiers and descriptions while excluding figures, which are unlikely to contain instrument lists."
+        }
+      },
+      "B": {
+        "field_name": "genetic_instrument",
+        "agent_id": "B",
+        "queries": [
+          "SNPs used as instruments for blood iron in MR",
+          "Polygenic score components for copper exposure in MR",
+          "GWAS loci curated to instrument iron and copper levels",
+          "Genetic variants selected as proxies for iron and copper",
+          "genetic instrument",
+          "genetic instrument participants"
+        ],
+        "query_rationale": "The four queries target distinct semantic facets: (1) explicit SNP lists for iron, (2) score constituents for copper, (3) the GWAS-derived loci underpinning both exposures, and (4) a general inventory of proxy variants. Together they cover variant identifiers, score construction, source studies, and exposure specificity, ensuring comprehensive retrieval of instrument information.",
+        "search_dimensions": [
+          "genetic variants",
+          "instrument selection"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative segments allow extraction of methodological descriptions and variant lists; four table segments capture the detailed SNP or score tables; no figures are expected to contain instrument data."
+        }
+      }
+    },
+    "queries": [
+      "blood iron genetic instruments",
+      "blood copper genetic instruments",
+      "instrument SNPs list",
+      "instrument score description",
+      "genetic instrument",
+      "genetic instrument participants",
+      "SNPs used as instruments for blood iron in MR",
+      "Polygenic score components for copper exposure in MR"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative segments allow extraction of methodological descriptions and variant lists; four table segments capture the detailed SNP or score tables; no figures are expected to contain instrument data."
+    }
+  }
+}

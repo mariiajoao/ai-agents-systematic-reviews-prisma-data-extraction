@@ -1,0 +1,71 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries target distinct verbatim phrases for age reporting: range descriptors, mean/median statistics, and standard column labeling. Each avoids semantic interpretation and focuses on exact lexical patterns likely in methods/results sections.",
+        "search_dimensions": [
+          "age range",
+          "mean age",
+          "median age",
+          "age (years)"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age statistics typically appear in narrative text (methods/results) and tables; figures rarely contain explicit age values. Budget accommodates multiple cohort mentions (e.g., T2D/OA samples) and table structures without over-allocating to figures."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "years old",
+          "years of age",
+          "middle-aged participants",
+          "elderly cohort",
+          "age",
+          "age participants"
+        ],
+        "query_rationale": "Queries cover numerical age reporting (via 'years old' and 'years of age' patterns) and categorical age descriptors (via 'middle-aged participants' and 'elderly cohort'), capturing both explicit numerical ranges and population-based age classifications without relying on the term 'age' itself.",
+        "search_dimensions": [
+          "Numerical age reporting patterns",
+          "Categorical age population descriptors"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely contain age ranges per study design conventions."
+        }
+      }
+    },
+    "queries": [
+      "age range",
+      "mean age",
+      "median age",
+      "age (years)",
+      "age",
+      "age participants",
+      "years old",
+      "years of age"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age characteristics typically appear in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely contain age ranges per study design conventions."
+    }
+  }
+}

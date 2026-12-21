@@ -1,0 +1,71 @@
+{
+  "age": {
+    "field_name": "age",
+    "plans": {
+      "A": {
+        "field_name": "age",
+        "agent_id": "A",
+        "queries": [
+          "age",
+          "mean age",
+          "median age",
+          "age range",
+          "age participants",
+          "age population"
+        ],
+        "query_rationale": "Cover core verbatim phrases for age reporting: general term (to capture table headers/text), mean/median statistics (common summary metrics), and range (explicit range reporting). Each query targets distinct lexical patterns without overlap.",
+        "search_dimensions": [
+          "age terminology",
+          "mean age statistic",
+          "median age statistic",
+          "age range"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age typically appears in methods narrative (7 chunks) and participant tables (4 chunks); figures rarely contain age data. Budget avoids over-retrieval while covering text and table contexts where age is reported."
+        }
+      },
+      "B": {
+        "field_name": "age",
+        "agent_id": "B",
+        "queries": [
+          "UK Biobank participants 40-69",
+          "UK Biobank middle-aged adults",
+          "Study Population 40-69",
+          "age",
+          "age participants",
+          "age population"
+        ],
+        "query_rationale": "Queries avoid lexical 'age' by using explicit range (40-69), descriptive demographic term ('middle-aged adults'), and section context ('Study Population') to capture evidence through contextual phrasing and population framing.",
+        "search_dimensions": [
+          "Explicit age range in participant description",
+          "Descriptive demographic characterization of cohort"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Age ranges typically appear in text descriptions and participant tables; figures rarely contain demographic ranges. Moderate narrative budget covers textual mentions, table budget targets characteristic tables."
+        }
+      }
+    },
+    "queries": [
+      "age",
+      "mean age",
+      "median age",
+      "age range",
+      "age participants",
+      "age population",
+      "UK Biobank participants 40-69",
+      "UK Biobank middle-aged adults"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Age ranges typically appear in text descriptions and participant tables; figures rarely contain demographic ranges. Moderate narrative budget covers textual mentions, table budget targets characteristic tables."
+    }
+  }
+}

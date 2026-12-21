@@ -1,0 +1,69 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2019",
+          "\"June 2019\"",
+          "\"2019.71\"",
+          "\"Vol. 71, No. 6, June 2019\"",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The first query targets the plain four‑digit year that may appear in metadata or text. The second captures the month‑year format common in journal citations. The third uses the volume‑year notation often found in reference lists. The fourth includes the full citation phrase, ensuring retrieval of the exact bibliographic context where the year is explicitly stated.",
+        "search_dimensions": [
+          "publication year",
+          "journal citation year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The publication year is typically mentioned in the article’s narrative introduction or in the reference section; tables may also list the year in a citation column. Figures are unlikely to contain the year verbatim."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "issue year",
+          "online release year",
+          "DOI publication year",
+          "metadata year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Each query targets a distinct source that could contain the publication year: the journal issue’s year, the date the article appeared online, the year recorded in the DOI metadata, and the year listed in the article’s own metadata. This diversity maximizes the chance of retrieving the correct four‑digit year even if terminology varies across the document.",
+        "search_dimensions": [
+          "publication date",
+          "journal issue year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow coverage of the abstract, introduction, methods, results, discussion, and references, while four table chunks capture any tables that may list the publication year. No figure chunks are needed for this field."
+        }
+      }
+    },
+    "queries": [
+      "2019",
+      "\"June 2019\"",
+      "\"2019.71\"",
+      "\"Vol. 71, No. 6, June 2019\"",
+      "year",
+      "year participants",
+      "issue year",
+      "online release year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Seven narrative chunks allow coverage of the abstract, introduction, methods, results, discussion, and references, while four table chunks capture any tables that may list the publication year. No figure chunks are needed for this field."
+    }
+  }
+}

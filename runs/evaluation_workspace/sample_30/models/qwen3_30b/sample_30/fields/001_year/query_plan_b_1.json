@@ -1,0 +1,23 @@
+{
+  "agent_id": "planner_b",
+  "field_name": "year",
+  "queries": [
+    "online publication date year",
+    "doi publication year component",
+    "copyright notice year",
+    "journal citation year"
+  ],
+  "query_rationale": "Queries target distinct publication metadata sources: online publication date (capturing 'published online' contexts), DOI structure (extracting year from DOI string), copyright notice (identifying copyright year), and journal citation (locating year in formal citation format). Each avoids literal terminology while covering standard publication metadata channels.",
+  "search_dimensions": [
+    "online publication timestamp",
+    "DOI year encoding",
+    "copyright attribution year",
+    "journal citation year"
+  ],
+  "evidence_budget": {
+    "narrative_chunks": 7,
+    "table_chunks": 4,
+    "figure_chunks": 0,
+    "budget_rationale": "Publication year resides in bibliographic metadata (header/abstract), requiring moderate narrative coverage (7 chunks) to capture date strings across document sections. Tables/figures rarely contain publication metadata, so table_chunks set to 4 as minimal precaution without over-allocating."
+  }
+}

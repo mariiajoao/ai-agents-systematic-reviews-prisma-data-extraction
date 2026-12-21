@@ -1,0 +1,70 @@
+{
+  "sample_size": {
+    "field_name": "sample_size",
+    "plans": {
+      "A": {
+        "field_name": "sample_size",
+        "agent_id": "A",
+        "queries": [
+          "\"sample size (N)\"",
+          "\"exposure sample size\"",
+          "\"outcome sample size\"",
+          "\"cases and controls\"",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "The first query targets any explicit mention of the overall sample size, often presented as N. The second and third queries isolate the exposure and outcome sample sizes, which are frequently reported separately in MR studies. The fourth query captures case‑control breakdowns that may be listed in tables or the methods section. Together they cover the full spectrum of participant counts required for the field.",
+        "search_dimensions": [
+          "sample size",
+          "case-control composition"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Participant counts are usually reported in the main text and in tables; figures rarely contain raw counts. Allocating 7 narrative chunks and 4 table chunks ensures coverage of both prose descriptions and tabulated data."
+        }
+      },
+      "B": {
+        "field_name": "sample_size",
+        "agent_id": "B",
+        "queries": [
+          "Malmö Diet and Cancer Study participants",
+          "UK Biobank osteoarthritis cohort size",
+          "MR analysis exposure sample size",
+          "replication cohort case-control numbers",
+          "sample size",
+          "sample size participants"
+        ],
+        "query_rationale": "The four queries target distinct yet overlapping aspects of the sample size information: the first focuses on the primary Malmö cohort, the second on the UK Biobank osteoarthritis subset, the third on the exposure group within the MR analysis, and the fourth on the replication cohort’s case‑control distribution. This breadth increases the likelihood of retrieving all explicitly reported participant counts.",
+        "search_dimensions": [
+          "exposure cohort size",
+          "outcome cohort size",
+          "replication cohort case-control distribution"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Sample size data are typically reported in the main text or in tables; figures rarely contain numeric counts. Allocating more narrative and table chunks maximizes coverage of explicit participant numbers while keeping the search efficient."
+        }
+      }
+    },
+    "queries": [
+      "\"sample size (N)\"",
+      "\"exposure sample size\"",
+      "\"outcome sample size\"",
+      "\"cases and controls\"",
+      "sample size",
+      "sample size participants",
+      "Malmö Diet and Cancer Study participants",
+      "UK Biobank osteoarthritis cohort size"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Sample size data are typically reported in the main text or in tables; figures rarely contain numeric counts. Allocating more narrative and table chunks maximizes coverage of explicit participant numbers while keeping the search efficient."
+    }
+  }
+}

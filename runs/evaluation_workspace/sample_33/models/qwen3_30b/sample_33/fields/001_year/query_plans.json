@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "2020",
+          "2020;",
+          "2020,",
+          "2020.",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries target the most common four-digit year format in academic citations (2020) with typical punctuation (semicolon, comma, period) found in journal citation years. These represent the literal string patterns likely to appear verbatim in the publication year field of the document's citation or header, avoiding semantic interpretation.",
+        "search_dimensions": [
+          "journal citation year format",
+          "four-digit year with punctuation"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Prioritize narrative text where publication year typically appears in headers/citations; avoid tables/figures as year is not a tabular data point. 7 narrative chunks cover header/footer/abstract contexts; 4 table chunks for rare citation tables."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "publication date in journal citation",
+          "online release year of article",
+          "cited year in reference list",
+          "journal issue year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Queries cover distinct bibliographic contexts: journal citation (primary source), online release (fallback), reference list (explicit citation), and journal issue (structural metadata). Avoids literal 'year' while targeting semantic equivalents used in academic publishing.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year",
+          "reference list citation year",
+          "journal issue year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Critical field requiring comprehensive bibliographic coverage. Narrative chunks target main text (abstract, headers, body) where publication context appears. Table chunks cover reference lists and journal metadata tables. Figures excluded as publication year is not visually represented."
+        }
+      }
+    },
+    "queries": [
+      "2020",
+      "2020;",
+      "2020,",
+      "2020.",
+      "year",
+      "year participants",
+      "publication date in journal citation",
+      "online release year of article"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Critical field requiring comprehensive bibliographic coverage. Narrative chunks target main text (abstract, headers, body) where publication context appears. Table chunks cover reference lists and journal metadata tables. Figures excluded as publication year is not visually represented."
+    }
+  }
+}

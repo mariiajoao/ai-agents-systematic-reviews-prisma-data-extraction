@@ -1,0 +1,71 @@
+{
+  "ethnicity": {
+    "field_name": "ethnicity",
+    "plans": {
+      "A": {
+        "field_name": "ethnicity",
+        "agent_id": "A",
+        "queries": [
+          "ethnicity",
+          "ancestry",
+          "European ancestry",
+          "White",
+          "ethnicity participants",
+          "ethnicity population"
+        ],
+        "query_rationale": "Queries cover heading terms (ethnicity, ancestry), common descriptive phrases (European ancestry), and prevalent UK-specific ethnicity terminology (White) as reported in epidemiological studies. Each query targets distinct lexical patterns without inferring from country or affiliation.",
+        "search_dimensions": [
+          "ethnicity label",
+          "ancestry label",
+          "European ancestry descriptor",
+          "White ethnicity term"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in text (methods/results) and tables of population characteristics; figures rarely contain ethnicity data. Budget prioritizes text for heading terms and tables for population descriptors."
+        }
+      },
+      "B": {
+        "field_name": "ethnicity",
+        "agent_id": "B",
+        "queries": [
+          "population ancestry",
+          "ethnic background",
+          "racial classification",
+          "ethnic group",
+          "ethnicity",
+          "ethnicity participants"
+        ],
+        "query_rationale": "Queries cover semantic variations: 'population ancestry' (common in genetic studies for reported ancestry), 'ethnic background' (standard descriptive phrase), 'racial classification' (historical epidemiological usage), and 'ethnic group' (frequent population descriptor). These avoid literal terminology while capturing how studies describe population characteristics without inferring from country or affiliation.",
+        "search_dimensions": [
+          "Ancestry terminology in genetic context",
+          "Population description phrases using ethnic/racial descriptors"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Ethnicity is typically reported in methods narrative (7 chunks for full context) and demographic tables (4 chunks for multi-row population data). Figures rarely contain explicit ethnicity descriptions, so budget excludes figure chunks."
+        }
+      }
+    },
+    "queries": [
+      "ethnicity",
+      "ancestry",
+      "European ancestry",
+      "White",
+      "ethnicity participants",
+      "ethnicity population",
+      "population ancestry",
+      "ethnic background"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "Ethnicity is typically reported in methods narrative (7 chunks for full context) and demographic tables (4 chunks for multi-row population data). Figures rarely contain explicit ethnicity descriptions, so budget excludes figure chunks."
+    }
+  }
+}

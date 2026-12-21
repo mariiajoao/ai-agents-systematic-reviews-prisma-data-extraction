@@ -1,0 +1,46 @@
+services:
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    container_name: thesis_ollama
+    runtime: nvidia
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+    volumes:
+      - thesis_ollama_data:/root/.ollama
+    command: serve
+    networks:
+      - thesis_network
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build: .
+    container_name: thesis_app
+    runtime: nvidia
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      NVIDIA_VISIBLE_DEVICES: "all"
+      NVIDIA_DRIVER_CAPABILITIES: "compute,utility"
+      OLLAMA_MODEL: "qwen2.5:14b"
+      OLLAMA_BASE_URL: "http://ollama:11434"
+    volumes:
+      - .:/app
+    stdin_open: true
+    tty: true
+    networks:
+      - thesis_network
+
+volumes:
+  thesis_ollama_data:
+    name: thesis_ollama_data
+
+networks:
+  thesis_network:
+    name: thesis_network

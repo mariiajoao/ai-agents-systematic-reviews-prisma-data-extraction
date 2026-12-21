@@ -1,0 +1,70 @@
+{
+  "adjudicator_id": "Adjudication Agent",
+  "fields": [
+    {
+      "field_name": "sample_size",
+      "status": "found",
+      "selected_source": "A",
+      "selected_candidate_rank": 4,
+      "final_value": "exposure: 3,339,224; outcome: 462,933",
+      "verbatim": "462,933\n\n3,339,224",
+      "confidence": 0.8011,
+      "completeness_confidence": 0.9,
+      "needs_human_review": false,
+      "has_relevant_alternative": false,
+      "rationale": "Materialized A provides the correct values with the exact terminology requested by the field definition ('exposure' and 'outcome' instead of 'BMI' and 'Osteoarthritis'). The narrative evidence directly states 'The consortium included 3,339,224 participants' for BMI (exposure) and 'The sample size was 462,933' for osteoarthritis (outcome). Materialized B uses incorrect labels ('BMI' and 'Osteoarthritis') that don't match the field definition's requirement to label as 'exposure' and 'outcome'. Fallback A only provides exposure size, and fallback B uses incorrect labels. Materialized A has a slightly higher confidence score (0.8011 vs 0.7996 for B) and uses the precise terminology required by the field definition.",
+      "selection_reasoning": "Materialized A's answer 'exposure: 3,339,224; outcome: 462,933' matches the field definition's requirement to label exposure and outcome samples. The narrative evidence directly states 'The consortium included 3,339,224 participants' for BMI (exposure) and 'The sample size was 462,933' for osteoarthritis (outcome). Materialized B uses 'BMI' and 'Osteoarthritis' as labels instead of the required 'exposure' and 'outcome', making it less precise. Fallback A only provides exposure size, and fallback B uses incorrect labels. Materialized A has a higher confidence score (0.8011 vs 0.7996) and uses the exact terminology requested by the field definition.",
+      "answer_validation": {
+        "field_fit": "The answer uses 'exposure' and 'outcome' as requested by the field definition, not 'BMI' and 'Osteoarthritis'.",
+        "scope_fit": "The values refer to the overall sample sizes for the MR analyses (exposure for BMI, outcome for osteoarthritis), matching the field's scope.",
+        "value_supported": "The values are directly supported by narrative evidence: 'The consortium included 3,339,224 participants' (BMI exposure) and 'The sample size was 462,933' (osteoarthritis outcome).",
+        "coverage_complete": "Both exposure and outcome sample sizes are provided with correct labels, covering all required components.",
+        "unresolved_conflict": "None - Materialized A and B are semantically equivalent but A uses correct terminology.",
+        "issues": "None - The narrative evidence explicitly states the values without ambiguity.",
+        "components": [
+          {
+            "source": "A",
+            "source_id": "A",
+            "candidate_rank": 4,
+            "original_candidate_rank": 4,
+            "value": "3,339,224",
+            "context": "Genetic Variants Associated with BMI",
+            "evidence_excerpt": "The consortium included 3,339,224 participants",
+            "location": {
+              "page": 2,
+              "section": "Materials and Methods | Genetic Variants Associated with BMI",
+              "source_file": "text.txt",
+              "chunk_index": 3,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          },
+          {
+            "source": "A",
+            "source_id": "A",
+            "candidate_rank": 2,
+            "original_candidate_rank": 2,
+            "value": "462,933",
+            "context": "Genetic Variants Associated with Osteoarthritis",
+            "evidence_excerpt": "The sample size was 462,933",
+            "location": {
+              "page": 2,
+              "section": "Genetic Variants Associated with BMI",
+              "source_file": "text.txt",
+              "chunk_index": 6,
+              "table_id": null,
+              "table_row": null,
+              "table_column": null,
+              "fig_id": null,
+              "content_type": "narrative"
+            }
+          }
+        ],
+        "assessment_target": "exposure: 3,339,224; outcome: 462,933"
+      }
+    }
+  ]
+}

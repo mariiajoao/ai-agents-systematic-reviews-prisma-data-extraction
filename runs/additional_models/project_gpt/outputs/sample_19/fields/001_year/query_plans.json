@@ -1,0 +1,71 @@
+{
+  "year": {
+    "field_name": "year",
+    "plans": {
+      "A": {
+        "field_name": "year",
+        "agent_id": "A",
+        "queries": [
+          "\"Published online: 5 July 2018\"",
+          "\"2019 · 78:461–466\"",
+          "\"Originalien Z Rheumatol 2019\"",
+          "\"doi.org/10.1007/s00393-018-0505-7\"",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "The queries target distinct, verbatim expressions that are likely to contain the publication year: the online publication date, the journal citation year with volume/issue, the journal name with year, and the DOI prefix that encodes the year. Together they cover both the online and print citation years.",
+        "search_dimensions": [
+          "journal citation year",
+          "online publication year"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "Seven narrative chunks allow retrieval of the year from the abstract, introduction, and metadata sections, while four table chunks cover any year listed in tables. No figure chunks are needed for a year field."
+        }
+      },
+      "B": {
+        "field_name": "year",
+        "agent_id": "B",
+        "queries": [
+          "print issue year",
+          "online release year",
+          "citation year",
+          "DOI year",
+          "year",
+          "year participants"
+        ],
+        "query_rationale": "Each query targets a distinct source of the publication year: the print issue (journal citation), the online release date, the year explicitly stated in the citation line, and the year encoded in the DOI or citation metadata. This diversity maximizes the chance of retrieving the correct four‑digit year even if terminology varies across the document.",
+        "search_dimensions": [
+          "publication date",
+          "journal issue year",
+          "online release date",
+          "citation metadata"
+        ],
+        "evidence_budget": {
+          "narrative_chunks": 7,
+          "table_chunks": 4,
+          "figure_chunks": 0,
+          "budget_rationale": "The publication year is typically mentioned in the article’s narrative (e.g., title, abstract, or first paragraph) and in the bibliographic header. Tables may contain a reference list with the year, but figures are unlikely to hold this information. Allocating 7 narrative and 4 table chunks ensures coverage of all plausible locations while respecting the limited figure presence."
+        }
+      }
+    },
+    "queries": [
+      "\"Published online: 5 July 2018\"",
+      "\"2019 · 78:461–466\"",
+      "\"Originalien Z Rheumatol 2019\"",
+      "\"doi.org/10.1007/s00393-018-0505-7\"",
+      "year",
+      "year participants",
+      "print issue year",
+      "online release year"
+    ],
+    "evidence_budgets": {
+      "narrative_chunks": 7,
+      "table_chunks": 4,
+      "figure_chunks": 0,
+      "budget_rationale": "The publication year is typically mentioned in the article’s narrative (e.g., title, abstract, or first paragraph) and in the bibliographic header. Tables may contain a reference list with the year, but figures are unlikely to hold this information. Allocating 7 narrative and 4 table chunks ensures coverage of all plausible locations while respecting the limited figure presence."
+    }
+  }
+}
